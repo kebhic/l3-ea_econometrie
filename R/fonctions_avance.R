@@ -20,3 +20,39 @@ garch11 <- function(r) {
   o <- optim(c(log(var(r) / 3), -1, 0, mean(r)), f, control = list(maxit = 5000))
   o <- optim(o$par, f, method = "BFGS"); v(o$par)
 }
+
+# Panel : MCO, inter, effets fixes (intra), effets aléatoires, test de Hausman
+# y : vecteur ; X : variables explicatives (data.frame ou matrice) ; id : les unités
+panel_base <- function(y, X, id) {
+  X <- as.matrix(X); id <- as.character(id); k <- ncol(X); n <- length(y); N <- length(unique(id))
+  Ti <- c(table(id)[id]); stopifnot(length(unique(Ti)) == 1); Te <- Ti[[1]]      # panel complet
+  moy <- function(v) ave(v, id); Xm <- apply(X, 2, moy); ym <- moy(y)
+  Xw <- X - Xm; yw <- y - ym; W <- solve(crossprod(Xw)); bw <- c(W %*% crossprod(Xw, yw))
+  ew <- c(yw - Xw %*% bw); s2e <- sum(ew^2) / (n - N - k)
+  u <- !duplicated(id); mb <- lm(ym[u] ~ Xm[u, ]); s21 <- Te * sum(residuals(mb)^2) / (N - k - 1)
+  theta <- max(0, 1 - sqrt(s2e / s21))
+  Z <- cbind(1 - theta, X - theta * Xm); G <- solve(crossprod(Z)); br <- c(G %*% crossprod(Z, y - theta * ym))[-1]
+  Vw <- s2e * W; Vr <- s2e * G[-1, -1, drop = FALSE]; d <- bw - br
+  S <- rowsum(Xw * ew, id); Vc <- W %*% crossprod(S) %*% W * N / (N - 1)           # groupé par unité
+  H <- c(t(d) %*% solve(Vw - Vr) %*% d)
+  tab <- cbind(MCO = coef(lm(y ~ X))[-1], inter = coef(mb)[-1], fixes = bw, et_fixes = sqrt(diag(Vw)), et_groupe = sqrt(diag(Vc)),
+               aleatoires = br, et_aleat = sqrt(diag(Vr))); rownames(tab) <- colnames(X)
+  list(table = tab, s2e = s2e, s21 = s21, theta = theta, hausman = c(H = H, ddl = k, p = pchisq(H, k, lower.tail = FALSE)), residus = ew)
+}
+
+# Effets fixes « pays » et « année » : on retire les deux moyennes (panel complet)
+deux_dimensions <- function(y, x, id, temps) {
+  f <- function(v) v - ave(v, id) - ave(v, temps) + mean(v)
+  Y <- f(y); X <- f(x); b <- sum(X * Y) / sum(X^2); e <- Y - b * X; N <- length(unique(id))
+  c(b = b, et_groupe = sqrt(sum(tapply(X * e, id, sum)^2) * N / (N - 1)) / sum(X^2))
+}
+
+# Panel dynamique simulé : y = a_i + rho y(-1) + e ; MCO, effets fixes, instrument y(-2)
+panel_dynamique <- function(Te, N = 200, rho = 0.5) {
+  a <- rnorm(N); Y <- matrix(a / (1 - rho), N, Te + 51)
+  for (t in 2:(Te + 51)) Y[, t] <- a + rho * Y[, t - 1] + rnorm(N)
+  Y <- Y[, 51:(Te + 51)]; y <- Y[, -1]; l <- Y[, -(Te + 1)]                       # y et y(-1)
+  yw <- y - rowMeans(y); lw <- l - rowMeans(l); z <- Y[, 1:(Te - 1)]
+  dy <- Y[, 3:(Te + 1)] - Y[, 2:Te]; dl <- Y[, 2:Te] - z
+  c(MCO = cov(c(l), c(y)) / var(c(l)), fixes = sum(lw * yw) / sum(lw^2), instrument = sum(z * dy) / sum(z * dl))
+}
