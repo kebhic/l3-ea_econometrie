@@ -56,3 +56,26 @@ panel_dynamique <- function(Te, N = 200, rho = 0.5) {
   dy <- Y[, 3:(Te + 1)] - Y[, 2:Te]; dl <- Y[, 2:Te] - z
   c(MCO = cov(c(l), c(y)) / var(c(l)), fixes = sum(lw * yw) / sum(lw^2), instrument = sum(z * dy) / sum(z * dl))
 }
+
+# Écart standardisé entre traités et témoins (w : poids des témoins)
+ecart_std <- function(x, d, w = rep(1, length(x)))
+  (mean(x[d == 1]) - weighted.mean(x[d == 0], w[d == 0])) / sd(x[d == 1])
+
+# Appariement : le témoin au score le plus proche, avec remise ; effet sur les traités
+apparier <- function(y, d, score) {
+  i1 <- which(d == 1); i0 <- which(d == 0)
+  j <- i0[sapply(score[i1], function(s) which.min(abs(score[i0] - s)))]
+  list(effet = mean(y[i1] - y[j]), temoins = j, poids = tabulate(j, length(y)))
+}
+
+# Pondération : un témoin compte p / (1 - p) ; effet sur les traités
+ponderer <- function(y, d, score) {
+  w <- ifelse(d == 1, 1, score / (1 - score))
+  c(effet = mean(y[d == 1]) - weighted.mean(y[d == 0], w[d == 0]))
+}
+
+# Discontinuité : une droite de chaque côté du seuil, dans une fenêtre h
+saut <- function(y, x, seuil = 0, h = Inf) {
+  k <- abs(x - seuil) <= h; z <- x[k] - seuil; D <- as.numeric(z >= 0)
+  s <- summary(lm(y[k] ~ D * z))$coefficients["D", ]; c(saut = s[[1]], et = s[[2]], n = sum(k))
+}
