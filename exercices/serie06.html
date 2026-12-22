@@ -1,0 +1,1709 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="fr" xml:lang="fr"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.6.42">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="description" content="Trois exercices sur le chapitre 7. Cherchez d’abord seul, puis ouvrez le corrigé.">
+
+<title>Série n°06&nbsp;: les variables instrumentales – Économétrie I · L3 EA</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { display: inline-block; text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../images/icone.svg" rel="icon" type="image/svg+xml">
+<script src="../site_libs/quarto-html/quarto.js"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-d3171720e8545d602b215ccc65b338b8.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-e56162eb7cb0487cf4283c95f7c43c47.css" rel="prefetch" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-0ed447d0ddae8587bb635271576daedc.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-8d9ff6c18a349d243193f03885ba6245.min.css" rel="prefetch" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "language": {
+    "search-no-results-text": "Pas de résultats",
+    "search-matching-documents-text": "documents trouvés",
+    "search-copy-link-title": "Copier le lien vers la recherche",
+    "search-hide-matches-text": "Cacher les correspondances additionnelles",
+    "search-more-match-text": "correspondance de plus dans ce document",
+    "search-more-matches-text": "correspondances de plus dans ce document",
+    "search-clear-button-title": "Effacer",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Annuler",
+    "search-submit-button-title": "Envoyer",
+    "search-label": "Recherche"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+<script>
+window.MathJax = {
+  loader: {load: ['[tex]/html']},
+  tex: {
+    inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']], packages: {'[+]': ['html']},
+    macros: {
+      cy: ['\\class{cy}{#1}', 1], cc: ['\\class{cc}{#1}', 1], cg: ['\\class{cg}{#1}', 1], cp: ['\\class{cp}{#1}', 1], cv: ['\\class{cv}{#1}', 1],
+      R: '\\mathbb{R}', E: '\\operatorname{E}', Var: '\\operatorname{Var}', Cov: '\\operatorname{Cov}', se: '\\widehat{\\mathrm{se}}', Tr: '\\operatorname{tr}', tr: "'",
+      symbf: ['\\boldsymbol{#1}', 1], mI: '\\mathbf{I}', mX: '\\mathbf{X}', mZ: '\\mathbf{Z}', mB: '\\mathbf{B}', vy: '\\mathbf{y}', ve: '\\mathbf{e}', vx: '\\mathbf{x}',
+      vbeta: '\\boldsymbol{\\beta}', veps: '\\boldsymbol{\\varepsilon}', mOmega: '\\boldsymbol{\\Omega}', mPi: '\\boldsymbol{\\Pi}', mGam: '\\boldsymbol{\\Gamma}',
+      SCT: '\\mathrm{SCT}', SCE: '\\mathrm{SCE}', SCR: '\\mathrm{SCR}'
+    }
+  },
+  chtml: {scale: 1.02, displayAlign: 'center'}, options: {enableMenu: false}
+};
+</script>
+
+
+</head>
+
+<body class="nav-fixed page-serie">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a href="../index.html" class="navbar-brand navbar-brand-logo">
+    <img src="../images/icone.svg" alt="Une droite et trois points" class="navbar-logo">
+    </a>
+    <a class="navbar-brand" href="../index.html">
+    <span class="navbar-title">Économétrie I</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Recherche"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Basculer la navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-cours" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">β Cours</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-cours">    
+        <li>
+    <a class="dropdown-item" href="../cours/ch01.html">
+ <span class="dropdown-text">1. Introduction à l’économétrie</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../cours/ch02.html">
+ <span class="dropdown-text">2. La régression simple</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../cours/ch03.html">
+ <span class="dropdown-text">3. La régression multiple</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../cours/ch04.html">
+ <span class="dropdown-text">4. Les diagnostics</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../cours/ch05.html">
+ <span class="dropdown-text">5. Indicatrices et formes</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../cours/ch06.html">
+ <span class="dropdown-text">6. Choisir un modèle</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../cours/ch07.html">
+ <span class="dropdown-text">7. Les variables instrumentales</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../cours/ch08.html">
+ <span class="dropdown-text">8. Plusieurs équations</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../cours/ch09.html">
+ <span class="dropdown-text">9. Les séries temporelles</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../cours/ch10.html">
+ <span class="dropdown-text">10. Mener une étude</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-exercices" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">ε Exercices</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-exercices">    
+        <li>
+    <a class="dropdown-item" href="../exercices/serie00.html">
+ <span class="dropdown-text">Série n°00&nbsp;: révision et premiers pas dans R</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../exercices/serie01.html">
+ <span class="dropdown-text">Série n°01&nbsp;: la régression simple</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../exercices/serie02.html">
+ <span class="dropdown-text">Série n°02&nbsp;: la régression multiple</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../exercices/serie03.html">
+ <span class="dropdown-text">Série n°03&nbsp;: les diagnostics</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../exercices/serie04.html">
+ <span class="dropdown-text">Série n°04&nbsp;: indicatrices et formes</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../exercices/serie05.html">
+ <span class="dropdown-text">Série n°05&nbsp;: choisir un modèle</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../exercices/serie06.html">
+ <span class="dropdown-text">Série n°06&nbsp;: les variables instrumentales</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../exercices/serie07.html">
+ <span class="dropdown-text">Série n°07&nbsp;: les équations simultanées</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../exercices/serie08.html">
+ <span class="dropdown-text">Série n°08&nbsp;: les séries temporelles</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../exercices/serie09.html">
+ <span class="dropdown-text">Série n°09&nbsp;: mener une étude complète</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link" href="../laboratoire.html"> 
+<span class="menu-text">ŷ Laboratoire</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../donnees.html"> 
+<span class="menu-text">X Données</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../r.html"> 
+<span class="menu-text">R</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../documents.html"> 
+<span class="menu-text">Documents</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Basculer le mode sombre"><i class="bi"></i></a>
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active" data-toc-expanded="1">
+    <h2 id="toc-title">Dans cette page</h2>
+   
+  <ul>
+  <li><a href="#la-formation-rend-elle-les-employés-plus-productifs-données-fictives" id="toc-la-formation-rend-elle-les-employés-plus-productifs-données-fictives" class="nav-link active" data-scroll-target="#la-formation-rend-elle-les-employés-plus-productifs-données-fictives">1. La formation rend-elle les employés plus productifs&nbsp;? (données fictives)</a></li>
+  <li><a href="#un-marché-puis-un-revenu-mal-déclaré-données-fictives" id="toc-un-marché-puis-un-revenu-mal-déclaré-données-fictives" class="nav-link" data-scroll-target="#un-marché-puis-un-revenu-mal-déclaré-données-fictives">2. Un marché, puis un revenu mal déclaré (données fictives)</a></li>
+  <li><a href="#le-rendement-des-études-pour-428-femmes-salariées" id="toc-le-rendement-des-études-pour-428-femmes-salariées" class="nav-link" data-scroll-target="#le-rendement-des-études-pour-428-femmes-salariées">3. Le rendement des études pour 428 femmes salariées</a></li>
+  <li><a href="#pour-aller-plus-loin" id="toc-pour-aller-plus-loin" class="nav-link" data-scroll-target="#pour-aller-plus-loin">Pour aller plus loin</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Série n°06&nbsp;: les variables instrumentales</h1>
+</div>
+
+<div>
+  <div class="description">
+    Trois exercices sur le chapitre 7. Cherchez d’abord seul, puis ouvrez le corrigé.
+  </div>
+</div>
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<!-- PAGE FABRIQUÉE par outils/preparer.R : ne pas modifier à la main. -->
+<div class="notations">
+<p><span> MCO&nbsp;: moindres carrés ordinaires. IV&nbsp;: variables instrumentales. Seuil&nbsp;: 5&nbsp;%. Valeurs critiques&nbsp;: <span class="math inline">\(t_{0{,}975}(6)=2{,}447\)</span>&nbsp;; <span class="math inline">\(\chi^{2}_{0{,}95}(1)=3{,}84\)</span>&nbsp;; grand échantillon&nbsp;: 1,96. Règle usuelle&nbsp;: un instrument est faible si <span class="math inline">\(F&lt;10\)</span> à la première étape. Fonctions R du cours&nbsp;: <code>R/fonctions_iv.R</code>.</span></p>
+</div>
+<section id="la-formation-rend-elle-les-employés-plus-productifs-données-fictives" class="level2">
+<h2 class="anchored" data-anchor-id="la-formation-rend-elle-les-employés-plus-productifs-données-fictives">1. La formation rend-elle les employés plus productifs&nbsp;? (données fictives)</h2>
+<div class="enonce">
+<p><span class="math inline">\(x\)</span>&nbsp;: heures de formation&nbsp;; <span class="math inline">\(y\)</span>&nbsp;: production&nbsp;; <span class="math inline">\(z=1\)</span> si l’employé a été <strong>tiré au sort</strong> pour recevoir une invitation.</p>
+<div class="t-cadre">
+<table class="t-cours caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: center;"><span class="math inline">\(i\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(z_{i}\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(x_{i}\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(y_{i}\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">9</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">13</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">19</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">5</td>
+<td style="text-align: center;">23</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">5</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">13</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">6</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">5</td>
+<td style="text-align: center;">17</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">7</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">5</td>
+<td style="text-align: center;">23</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">8</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">7</td>
+<td style="text-align: center;">27</td>
+</tr>
+</tbody>
+</table>
+</div>
+<ol>
+<li><p>Estimer <span class="math inline">\(y=\beta_{1}+\beta_{2}x+\varepsilon\)</span> par les MCO. La formation est-elle significative&nbsp;? Pourquoi peut-on douter de ce résultat&nbsp;?</p></li>
+<li><p>L’invitation est-elle un bon instrument&nbsp;? Discuter les deux conditions.</p></li>
+<li><p>Calculer l’estimateur IV avec quatre moyennes, puis avec les matrices <span class="math inline">\(\mZ\tr\mX\)</span> et <span class="coller"><span class="math inline">\(\mZ\tr\vy\)</span>.</span></p></li>
+<li><p>Refaire le calcul en deux étapes. Calculer la bonne erreur-type, puis celle que donne la seconde régression seule.</p></li>
+<li><p>Calculer le <span class="math inline">\(F\)</span> de la première étape. Conclure.</p></li>
+<li><p>On apprend enfin la motivation <span class="coller"><span class="math inline">\(u=-1,-1,1,1,-1,-1,1,1\)</span>.</span> Vérifier que <span class="coller"><span class="math inline">\(y=10+2x+3u\)</span>.</span> Retrouver le biais des MCO. <strong>TP</strong>&nbsp;: tout vérifier avec R.</p></li>
+</ol>
+</div>
+</section>
+<section id="un-marché-puis-un-revenu-mal-déclaré-données-fictives" class="level2">
+<h2 class="anchored" data-anchor-id="un-marché-puis-un-revenu-mal-déclaré-données-fictives">2. Un marché, puis un revenu mal déclaré (données fictives)</h2>
+<div class="enonce">
+<p><strong>A.</strong> Marché de la pomme de terre, sur quatre saisons. <strong>B.</strong> Quatre ménages (dizaines de milliers de DA).</p>
+<div class="t-cadre">
+<table class="t-cours caption-top table">
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Météo <span class="math inline">\(z_{1}\)</span> (indice)</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;"><span class="math inline">\(-3\)</span></td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;"><span class="math inline">\(-3\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Revenus <span class="math inline">\(z_{2}\)</span> (indice)</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;"><span class="math inline">\(-3\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-3\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Prix <span class="math inline">\(p\)</span></td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">6</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Quantité <span class="math inline">\(q\)</span></td>
+<td style="text-align: right;">11</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">5</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="t-cadre">
+<table class="t-cours caption-top table">
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Vrai revenu <span class="math inline">\(x\)</span></td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">10</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Revenu déclaré <span class="math inline">\(x^{*}\)</span></td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">11</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Consommation <span class="math inline">\(y\)</span></td>
+<td style="text-align: right;">5,2</td>
+<td style="text-align: right;">5,2</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">10</td>
+</tr>
+</tbody>
+</table>
+</div>
+<ol>
+<li><p><strong>A.</strong> Calculer la pente des MCO de <span class="math inline">\(q\)</span> sur <span class="coller"><span class="math inline">\(p\)</span>.</span> Est-ce la demande ou l’offre&nbsp;?</p></li>
+<li><p><strong>A.</strong> Utiliser la météo comme instrument. Quelle courbe trouve-t-on&nbsp;? Pourquoi&nbsp;? Calculer l’élasticité au point moyen.</p></li>
+<li><p><strong>A.</strong> Utiliser les revenus comme instrument. Quelle courbe trouve-t-on&nbsp;?</p></li>
+<li><p><strong>B.</strong> Calculer la pente de <span class="math inline">\(y\)</span> sur <span class="coller"><span class="math inline">\(x\)</span>,</span> puis de <span class="math inline">\(y\)</span> sur <span class="coller"><span class="math inline">\(x^{*}\)</span>.</span> Retrouver le second résultat avec la fiabilité <span class="coller"><span class="math inline">\(\lambda\)</span>.</span> Que deviendrait la pente avec des erreurs de <span class="math inline">\(\pm 3\)</span>&nbsp;?</p></li>
+</ol>
+</div>
+</section>
+<section id="le-rendement-des-études-pour-428-femmes-salariées" class="level2">
+<h2 class="anchored" data-anchor-id="le-rendement-des-études-pour-428-femmes-salariées">3. Le rendement des études pour 428 femmes salariées</h2>
+<div class="enonce">
+<p>Fichier <code>data/femmes_actives_1975.csv</code> (enquête américaine de 1975, données réelles). Variables&nbsp;: <code>lsalaire</code> (logarithme du salaire horaire), <code>educ</code>, <code>exper</code>, <code>educ_mere</code> et <code>educ_pere</code> (années d’études des parents).</p>
+<ol>
+<li><p>Estimer par les MCO le modèle <code>lsalaire ~ educ + exper + I(exper^2)</code>. Pourquoi <code>educ</code> peut-elle être endogène&nbsp;?</p></li>
+<li><p>On utilise l’éducation du père et de la mère comme instruments. Donner un argument pour, et un argument contre.</p></li>
+<li><p>Première étape&nbsp;: les deux instruments sont-ils assez forts&nbsp;? (test <span class="math inline">\(F\)</span> sur les deux ensemble)</p></li>
+<li><p>Estimer par les doubles moindres carrés. Comparer avec les MCO.</p></li>
+<li><p>Faire le test de Sargan, puis le test de Hausman. Rédiger une conclusion de cinq lignes.</p></li>
+</ol>
+</div>
+<div class="enc enc-okbox">
+<div class="enc-titre">
+Comment utiliser ce corrigé
+</div>
+<p>La méthode est celle des séries précédentes&nbsp;: (A) <strong>à la main</strong>, (B) <strong>en R de base</strong> avec les mêmes matrices, (C) avec les <strong>fonctions du cours</strong>. Dans les exercices 1 et 2, les données sont fabriquées&nbsp;: on connaît la vraie réponse, et l’on peut donc voir quelle méthode la trouve. Dans l’exercice 3, personne ne connaît la vraie réponse. Il faut argumenter.</p>
+</div>
+<div class="corrige-boite">
+<details class="corrige"><summary>Rappels utiles : vocabulaire, théorèmes, méthodes</summary>
+<div>
+<section id="trois-causes-dendogénéité" class="level4 unlisted">
+<h4 class="unlisted anchored" data-anchor-id="trois-causes-dendogénéité">Trois causes d’endogénéité</h4>
+<div class="t-cadre">
+<table class="t-cours caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;"><span class="cc"><strong>Cause</strong></span></th>
+<th style="text-align: left;"><span class="cc"><strong>Mécanisme</strong></span></th>
+<th style="text-align: left;"><span class="cc"><strong>Sens du biais</strong></span></th>
+<th style="text-align: left;"><span class="cc"><strong>Exercice</strong></span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Variable oubliée</td>
+<td style="text-align: left;">un facteur agit sur <span class="math inline">\(x\)</span> et sur <span class="math inline">\(y\)</span></td>
+<td style="text-align: left;">signe de <span class="math inline">\(\Cov(x,\varepsilon)\)</span></td>
+<td style="text-align: left;">1 et 3</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Simultanéité</td>
+<td style="text-align: left;"><span class="math inline">\(x\)</span> et <span class="math inline">\(y\)</span> se déterminent ensemble</td>
+<td style="text-align: left;">mélange des deux courbes</td>
+<td style="text-align: left;">2A</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Erreur de mesure</td>
+<td style="text-align: left;">on observe <span class="math inline">\(x^{*}=x+w\)</span></td>
+<td style="text-align: left;">vers zéro</td>
+<td style="text-align: left;">2B</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="théorèmes-utilisés" class="level4 unlisted">
+<h4 class="unlisted anchored" data-anchor-id="théorèmes-utilisés">Théorèmes utilisés</h4>
+<div class="enc enc-thmbox">
+<div class="enc-titre">
+Théorème 1 — Le biais des MCO
+</div>
+<p>Quand <span class="math inline">\(n\)</span> augmente, <span class="math inline">\(\hat{\beta}_{2}\)</span> se rapproche de <span class="coller"><span class="math inline">\(\beta_{2}+\dfrac{\Cov(x,\varepsilon)}{\Var(x)}\)</span>.</span> Le biais ne diminue pas avec <span class="coller"><span class="math inline">\(n\)</span>.</span></p>
+</div>
+<div class="enc enc-thmbox">
+<div class="enc-titre">
+Théorème 2 — L’estimateur IV
+</div>
+<p>Si <span class="math inline">\(z\)</span> est lié à <span class="math inline">\(x\)</span> (<strong>pertinence</strong>) et n’est pas lié à <span class="math inline">\(\varepsilon\)</span> (<strong>exogénéité</strong>), alors <span class="math inline">\(\hat{\beta}_{2}^{\text{IV}}=\dfrac{\Cov(z,y)}{\Cov(z,x)}\)</span> se rapproche de <span class="coller"><span class="math inline">\(\beta_{2}\)</span>.</span> En matrices, <span class="coller"><span class="math inline">\(\hat{\vbeta}_{\text{IV}}=(\mZ\tr\mX)^{-1}\mZ\tr\vy\)</span>.</span> <em>Preuve.</em> <span class="coller"><span class="math inline">\(\Cov(z,y)=\beta_{2}\Cov(z,x)+\Cov(z,\varepsilon)\)</span>,</span> et le dernier terme tend vers 0. Si <span class="math inline">\(z\)</span> vaut 0 ou 1, la formule devient <span class="math inline">\(\dfrac{\bar{y}_{1}-\bar{y}_{0}}{\bar{x}_{1}-\bar{x}_{0}}\)</span> (Wald).</p>
+</div>
+<div class="enc enc-thmbox">
+<div class="enc-titre">
+Théorème 3 — Doubles moindres carrés
+</div>
+<p>Étape 1&nbsp;: on régresse <span class="math inline">\(x\)</span> sur toutes les variables exogènes, et on garde <span class="coller"><span class="math inline">\(\hat{x}\)</span>.</span> Étape 2&nbsp;: on régresse <span class="math inline">\(y\)</span> sur <span class="coller"><span class="math inline">\(\hat{x}\)</span>.</span> Avec autant d’instruments que de variables endogènes, on retrouve l’estimateur IV. L’erreur-type est <span class="coller"><span class="math inline">\(\se(\hat{\beta}_{2})=\hat{\sigma}/\sqrt{\sum(\hat{x}_{i}-\bar{x})^{2}}\)</span>,</span> où <span class="math inline">\(\hat{\sigma}^{2}\)</span> se calcule avec les résidus <span class="math inline">\(y_{i}-\hat{\beta}_{1}-\hat{\beta}_{2}x_{i}\)</span> (<strong>le vrai</strong> <span class="coller"><span class="math inline">\(x\)</span>).</span></p>
+</div>
+<div class="enc enc-thmbox">
+<div class="enc-titre">
+Théorème 4 — Atténuation
+</div>
+<p>Si l’on observe <span class="coller"><span class="math inline">\(x^{*}=x+w\)</span>,</span> avec une erreur <span class="math inline">\(w\)</span> sans lien avec <span class="coller"><span class="math inline">\(x\)</span>,</span> la pente se rapproche de <span class="coller"><span class="math inline">\(\lambda\beta_{2}\)</span>,</span> où <span class="coller"><span class="math inline">\(\lambda=\dfrac{\sigma_{x}^{2}}{\sigma_{x}^{2}+\sigma_{w}^{2}}&lt;1\)</span>.</span></p>
+</div>
+</section>
+<section id="méthode-de-calcul" class="level4 unlisted">
+<h4 class="unlisted anchored" data-anchor-id="méthode-de-calcul">Méthode de calcul</h4>
+<div class="enc enc-okbox">
+<div class="enc-titre">
+Méthode A — Les trois vérifications, dans l’ordre
+</div>
+(1) <strong>Force</strong>&nbsp;: tester ensemble les instruments dans la première étape&nbsp;; il faut <span class="coller"><span class="math inline">\(F&gt;10\)</span>.</span> (2) <strong>Validité</strong>&nbsp;: donner des arguments&nbsp;; s’il y a plus d’instruments (<span class="coller"><span class="math inline">\(m\)</span>)</span> que de variables endogènes (<span class="coller"><span class="math inline">\(g\)</span>),</span> calculer <span class="math inline">\(J=nR^{2}\)</span> de la régression des résidus de l’IV sur toutes les variables exogènes, et comparer à <span class="coller"><span class="math inline">\(\chi^{2}_{0{,}95}(m-g)\)</span>.</span> (3) <strong>Utilité</strong> (Hausman)&nbsp;: ajouter au modèle de départ les résidus <span class="math inline">\(\hat{\nu}\)</span> de la première étape&nbsp;; si leur <span class="math inline">\(t\)</span> est significatif, <span class="math inline">\(x\)</span> est endogène.
+</div>
+</section>
+</div>
+</details>
+</div>
+<div class="corrige-boite">
+<details class="corrige"><summary>Corrigé de l’exercice 1 : la formation</summary>
+<div>
+<section id="a.-résolution-à-la-main" class="level4 unlisted">
+<h4 class="unlisted anchored" data-anchor-id="a.-résolution-à-la-main">A. Résolution à la main</h4>
+<p><span class="question">Question 1</span> Les MCO. <span class="math inline">\(\bar{x}=4\)</span> et <span class="coller"><span class="math inline">\(\bar{y}=18\)</span>.</span></p>
+<div class="t-cadre">
+<table class="t-cours caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;"><span class="math inline">\(i\)</span></th>
+<th style="text-align: right;">1</th>
+<th style="text-align: right;">2</th>
+<th style="text-align: right;">3</th>
+<th style="text-align: right;">4</th>
+<th style="text-align: right;">5</th>
+<th style="text-align: right;">6</th>
+<th style="text-align: right;">7</th>
+<th style="text-align: right;">8</th>
+<th style="text-align: right;"><span class="math inline">\(\sum\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(x_{i}-4\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-3\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-1\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-1\)</span></td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;"><span class="math inline">\(-1\)</span></td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(y_{i}-18\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-9\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-5\)</span></td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;"><span class="math inline">\(-5\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-1\)</span></td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">produit</td>
+<td style="text-align: right;">27</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;"><span class="math inline">\(-1\)</span></td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;"><span class="math inline">\(-1\)</span></td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">27</td>
+<td style="text-align: right;"><span class="cy">72</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\((x_{i}-4)^{2}\)</span></td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;"><span class="cy">24</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\((y_{i}-18)^{2}\)</span></td>
+<td style="text-align: right;">81</td>
+<td style="text-align: right;">25</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">25</td>
+<td style="text-align: right;">25</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">25</td>
+<td style="text-align: right;">81</td>
+<td style="text-align: right;"><span class="cy">264</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><span class="math display">\[
+\hat{\beta}_{2}^{\text{MCO}}=\frac{72}{24}=\cy{3},\quad \hat{\beta}_{1}=18-3\times 4=6,\quad \SCR=264-3\times 72=48,\quad \hat{\sigma}^{2}=\frac{48}{6}=8,\quad t=\frac{3}{\sqrt{8/24}}=\cy{5{,}20}.
+\]</span> La formation semble très efficace. Mais <strong>qui</strong> suit beaucoup d’heures de formation&nbsp;? Peut-être les employés les plus <strong>motivés</strong>. Ils produiraient plus, même sans formation. La motivation est dans l’erreur, et elle est liée à <span class="coller"><span class="math inline">\(x\)</span>.</span></p>
+<p><span class="question">Question 2</span> L’invitation tirée au sort.</p>
+<ul>
+<li><strong>Pertinence.</strong> Les invités suivent en moyenne 5 heures, les autres 3 heures. Le lien existe. On mesure sa force à la question 5.</li>
+<li><strong>Exogénéité.</strong> Le tirage au sort n’a pas de lien avec la motivation. Il reste une condition&nbsp;: l’invitation ne doit pas agir sur la production par un autre chemin. Par exemple, si l’employé invité se sent reconnu et travaille plus, l’instrument n’est plus valide.</li>
+</ul>
+<p><span class="question">Question 3</span> L’estimateur IV.</p>
+<div class="t-cadre">
+<table class="t-cours caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Groupe</th>
+<th style="text-align: center;">Moyenne de <span class="math inline">\(x\)</span></th>
+<th style="text-align: center;">Moyenne de <span class="math inline">\(y\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Non invités (<span class="coller"><span class="math inline">\(z=0\)</span>)</span></td>
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">16</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Invités (<span class="coller"><span class="math inline">\(z=1\)</span>)</span></td>
+<td style="text-align: center;">5</td>
+<td style="text-align: center;">20</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Différence</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">4</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><span class="math inline">\(\hat{\beta}_{2}^{\text{IV}}=\dfrac{4}{2}=\cy {2}\)</span></p>
+<p>Avec les matrices, <span class="coller"><span class="math inline">\(\sum x_{i}=32\)</span>,</span> <span class="coller"><span class="math inline">\(\sum y_{i}=144\)</span>,</span> <span class="math inline">\(\sum z_{i}x_{i}=20\)</span> et <span class="math inline">\(\sum z_{i}y_{i}=80\)</span>&nbsp;: <span class="math display">\[
+\mZ\tr\mX=\begin{pmatrix}8&amp;32\\4&amp;20\end{pmatrix},\quad \det=32,\quad
+\hat{\vbeta}_{\text{IV}}=\frac{1}{32}\begin{pmatrix}20&amp;-32\\-4&amp;8\end{pmatrix}\begin{pmatrix}144\\80\end{pmatrix}=\frac{1}{32}\begin{pmatrix}320\\64\end{pmatrix}=\begin{pmatrix}\cy{10}\\ \cy{2}\end{pmatrix}.
+\]</span></p>
+<p><span class="question">Question 4</span> Les deux étapes. À l’étape 1, <span class="math inline">\(\hat{x}\)</span> est la moyenne du groupe&nbsp;: 3 ou 5. À l’étape 2, <span class="math inline">\(\sum(\hat{x}_{i}-4)^{2}=8\)</span> et <span class="coller"><span class="math inline">\(\sum(\hat{x}_{i}-4)(y_{i}-18)=(-1)(-8)+(1)(8)=16\)</span>,</span> donc la pente est <span class="coller"><span class="math inline">\(\frac{16}{8}=2\)</span>.</span></p>
+<div class="t-cadre">
+<table class="t-cours caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;"><span class="math inline">\(i\)</span></th>
+<th style="text-align: right;">1</th>
+<th style="text-align: right;">2</th>
+<th style="text-align: right;">3</th>
+<th style="text-align: right;">4</th>
+<th style="text-align: right;">5</th>
+<th style="text-align: right;">6</th>
+<th style="text-align: right;">7</th>
+<th style="text-align: right;">8</th>
+<th style="text-align: right;"><span class="math inline">\(\SCR\)</span></th>
+<th style="text-align: left;">Erreur-type</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(y-10-2x\)</span> (juste)</td>
+<td style="text-align: right;"><span class="math inline">\(-3\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-3\)</span></td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;"><span class="math inline">\(-3\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-3\)</span></td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">72</td>
+<td style="text-align: left;"><span class="math inline">\(\sqrt{\frac{72/6}{8}}=\cy {1{,}22}\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(y-10-2\hat{x}\)</span> (faux)</td>
+<td style="text-align: right;"><span class="math inline">\(-7\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-3\)</span></td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;"><span class="math inline">\(-7\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-3\)</span></td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">232</td>
+<td style="text-align: left;"><span class="math inline">\(\sqrt{\frac{232/6}{8}}=\cp {2{,}20}\)</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Le bon test est <span class="math inline">\(t=\frac{2}{1{,}22}=\cy{1{,}63}&lt;2{,}447\)</span>&nbsp;: l’effet n’est <strong>pas significatif</strong>.</p>
+<p><span class="question">Question 5</span> La première étape. On a <span class="coller"><span class="math inline">\(S_{xx}=24\)</span>,</span> dont <span class="math inline">\(8\)</span> expliqués par <span class="math inline">\(z\)</span> et <span class="math inline">\(16\)</span> de résidus&nbsp;: <span class="math display">\[
+F=\frac{8/1}{16/6}=\cy{3}&lt;10.
+\]</span></p>
+<div class="enc enc-warnbox">
+<div class="enc-titre">
+Juste, mais imprécis
+</div>
+<p>L’instrument trouve la vraie valeur, 2. Mais avec huit employés, il est <strong>faible</strong>, et le résultat n’est pas significatif. C’est le prix de la méthode&nbsp;: elle utilise seulement la partie de <span class="math inline">\(x\)</span> qui vient du tirage au sort. Dans la réalité, on ne saurait pas que 2 est la bonne réponse. Il faudrait inviter beaucoup plus d’employés.</p>
+</div>
+<p><span class="question">Question 6</span> La motivation. Par exemple, pour <span class="math inline">\(i=1\)</span>&nbsp;: <span class="coller"><span class="math inline">\(10+2\times 1+3\times(-1)=9\)</span>.</span> L’erreur est <span class="coller"><span class="math inline">\(\varepsilon=3u\)</span>,</span> et <span class="coller"><span class="math inline">\(\sum(x_{i}-4)\varepsilon_{i}=3\,(3+1-1+1+1-1+1+3)=24\)</span>.</span> Donc <span class="math display">\[
+\text{biais}=\frac{\sum(x_{i}-\bar{x})\varepsilon_{i}}{S_{xx}}=\frac{24}{24}=\cy{1},\qquad 3=2+1.
+\]</span> Et <span class="math inline">\(\sum z_{i}u_{i}=-1-1+1+1=0\)</span>&nbsp;: dans cet échantillon, l’invitation n’est pas liée à la motivation. C’est pourquoi l’IV tombe exactement sur 2.</p>
+</section>
+<section id="b.-vérification-en-r-de-base" class="level4 unlisted">
+<h4 class="unlisted anchored" data-anchor-id="b.-vérification-en-r-de-base">B. Vérification en R de base</h4>
+<div class="bloc-r">
+<div class="r-code">
+<div class="r-nom">
+ex1_01_matrices.R
+</div>
+<div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>D <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"data/formation8.csv"</span>)</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>X <span class="ot">&lt;-</span> <span class="fu">cbind</span>(<span class="dv">1</span>, D<span class="sc">$</span>heures); Z <span class="ot">&lt;-</span> <span class="fu">cbind</span>(<span class="dv">1</span>, D<span class="sc">$</span>invite); y <span class="ot">&lt;-</span> D<span class="sc">$</span>production</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">drop</span>(<span class="fu">solve</span>(<span class="fu">t</span>(X) <span class="sc">%*%</span> X) <span class="sc">%*%</span> <span class="fu">t</span>(X) <span class="sc">%*%</span> y)                    <span class="co"># MCO</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="fu">drop</span>(<span class="fu">solve</span>(<span class="fu">t</span>(Z) <span class="sc">%*%</span> X) <span class="sc">%*%</span> <span class="fu">t</span>(Z) <span class="sc">%*%</span> y)                    <span class="co"># IV</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>Xc <span class="ot">&lt;-</span> Z <span class="sc">%*%</span> <span class="fu">solve</span>(<span class="fu">t</span>(Z) <span class="sc">%*%</span> Z) <span class="sc">%*%</span> <span class="fu">t</span>(Z) <span class="sc">%*%</span> X              <span class="co"># etape 1</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>b  <span class="ot">&lt;-</span> <span class="fu">solve</span>(<span class="fu">t</span>(Xc) <span class="sc">%*%</span> Xc) <span class="sc">%*%</span> <span class="fu">t</span>(Xc) <span class="sc">%*%</span> y                 <span class="co"># etape 2</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>s2 <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="at">juste =</span> <span class="fu">sum</span>((y <span class="sc">-</span> X <span class="sc">%*%</span> b)<span class="sc">^</span><span class="dv">2</span>), <span class="at">faux =</span> <span class="fu">sum</span>((y <span class="sc">-</span> Xc <span class="sc">%*%</span> b)<span class="sc">^</span><span class="dv">2</span>)) <span class="sc">/</span> <span class="dv">6</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">sqrt</span>(s2 <span class="sc">*</span> <span class="fu">solve</span>(<span class="fu">t</span>(Xc) <span class="sc">%*%</span> Xc)[<span class="dv">2</span>, <span class="dv">2</span>]), <span class="dv">3</span>)            <span class="co"># les deux erreurs-types</span></span></code><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<div class="r-sortie">
+<div class="r-nom">
+R répond
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 6 3
+[1] 10  2
+juste  faux 
+1.225 2.198 </code></pre>
+</div>
+</div>
+</div>
+</section>
+<section id="c.-contrôle-avec-les-fonctions-du-cours" class="level4 unlisted">
+<h4 class="unlisted anchored" data-anchor-id="c.-contrôle-avec-les-fonctions-du-cours">C. Contrôle avec les fonctions du cours</h4>
+<div class="bloc-r">
+<div class="r-code">
+<div class="r-nom">
+ex1_02_dmc.R
+</div>
+<div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">summary</span>(<span class="fu">lm</span>(production <span class="sc">~</span> heures, <span class="at">data =</span> D))<span class="sc">$</span>coefficients, <span class="dv">3</span>)</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">dmc</span>(production <span class="sc">~</span> heures, <span class="sc">~</span> invite, <span class="at">data =</span> D)<span class="sc">$</span>table, <span class="dv">3</span>)</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>etape1 <span class="ot">&lt;-</span> <span class="fu">lm</span>(heures <span class="sc">~</span> invite, <span class="at">data =</span> D); <span class="fu">anova</span>(etape1)[<span class="dv">1</span>, <span class="st">"F value"</span>]</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>D<span class="sc">$</span>u <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="sc">-</span><span class="dv">1</span>, <span class="sc">-</span><span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">1</span>)                                    <span class="co"># la motivation</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">coef</span>(<span class="fu">lm</span>(production <span class="sc">~</span> heures <span class="sc">+</span> u, <span class="at">data =</span> D)), <span class="dv">3</span>)     <span class="co"># avec elle, les MCO sont justes</span></span></code><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<div class="r-sortie">
+<div class="r-nom">
+R répond
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>            Estimate Std. Error t value Pr(&gt;|t|)
+(Intercept)        6      2.517   2.384    0.054
+heures             3      0.577   5.196    0.002
+             b    se     t
+(Intercept) 10 5.050 1.980
+heures       2 1.225 1.633
+[1] 3
+(Intercept)      heures           u 
+         10           2           3 </code></pre>
+</div>
+</div>
+</div>
+<p>La dernière ligne est importante&nbsp;: si l’on pouvait <strong>observer</strong> la motivation, les MCO suffiraient. L’instrument sert quand la variable oubliée est impossible à mesurer.</p>
+</section>
+</div>
+</details>
+</div>
+<div class="corrige-boite">
+<details class="corrige"><summary>Corrigé de l’exercice 2 : un marché, un revenu mal déclaré</summary>
+<div>
+<section id="a.-résolution-à-la-main-1" class="level4 unlisted">
+<h4 class="unlisted anchored" data-anchor-id="a.-résolution-à-la-main-1">A. Résolution à la main</h4>
+<p><span class="question">Question 1</span> Les MCO. <span class="math inline">\(\bar{p}=6\)</span> et <span class="coller"><span class="math inline">\(\bar{q}=8\)</span>.</span> Les écarts sont <span class="math inline">\((0\,;2\,;-2\,;0)\)</span> pour le prix et <span class="math inline">\((3\,;-1\,;1\,;-3)\)</span> pour la quantité. <span class="math display">\[
+\hat{\beta}_{2}=\frac{0-2-2+0}{0+4+4+0}=\frac{-4}{8}=\cy{-0{,}5}.
+\]</span> On ne peut pas dire si c’est la demande ou l’offre. Chaque point est l’<strong>équilibre</strong> des deux courbes, et les deux bougent.</p>
+<p><span class="question">Question 2</span> La météo comme instrument.</p>
+<div class="t-cadre">
+<table class="t-cours caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Météo</th>
+<th style="text-align: center;">Prix moyen</th>
+<th style="text-align: center;">Quantité moyenne</th>
+<th style="text-align: left;">Revenus</th>
+<th style="text-align: center;">Prix moyen</th>
+<th style="text-align: center;">Quantité moyenne</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">bonne (<span class="coller"><span class="math inline">\(z_{1}=3\)</span>)</span></td>
+<td style="text-align: center;">5</td>
+<td style="text-align: center;">10</td>
+<td style="text-align: left;">élevés (<span class="coller"><span class="math inline">\(z_{2}=3\)</span>)</span></td>
+<td style="text-align: center;">7</td>
+<td style="text-align: center;">9</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">mauvaise (<span class="coller"><span class="math inline">\(z_{1}=-3\)</span>)</span></td>
+<td style="text-align: center;">7</td>
+<td style="text-align: center;">6</td>
+<td style="text-align: left;">faibles (<span class="coller"><span class="math inline">\(z_{2}=-3\)</span>)</span></td>
+<td style="text-align: center;">5</td>
+<td style="text-align: center;">7</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Différence</td>
+<td style="text-align: center;"><span class="math inline">\(-2\)</span></td>
+<td style="text-align: center;">4</td>
+<td style="text-align: left;">Différence</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">2</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><span class="math display">\[
+\hat{\beta}^{\text{IV}}(z_{1})=\frac{4}{-2}=\cy{-2} :\quad\text{la \textbf{demande}, } \hat{q}=20-2p.
+\]</span> Une bonne météo augmente la récolte. L’offre se déplace, mais les acheteurs, eux, ne changent pas&nbsp;: les points glissent <strong>le long de la demande</strong>. Au point moyen, l’élasticité est <span class="math inline">\(-2\times\frac{6}{8}=\cy{-1{,}5}\)</span>&nbsp;: la demande est sensible au prix.</p>
+<p><span class="question">Question 3</span> Les revenus comme instrument. <span class="math display">\[
+\hat{\beta}^{\text{IV}}(z_{2})=\frac{2}{2}=\cy{1} :\quad\text{l'\textbf{offre}, } \hat{q}=2+p.
+\]</span> Quand les revenus augmentent, la demande se déplace, mais pas l’offre&nbsp;: les points glissent <strong>le long de l’offre</strong>.</p>
+<div class="bloc-r">
+<div class="figure-r">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="serie06_files/figure-html/unnamed-chunk-4-1.svg" class="img-fluid quarto-figure quarto-figure-center figure-img" width="576"></p>
+</figure>
+</div>
+</div>
+</div>
+<div class="enc enc-exbox">
+<div class="enc-titre">
+La règle à retenir
+</div>
+<p>Pour trouver la <strong>demande</strong>, on utilise ce qui déplace l’<strong>offre</strong>. Pour trouver l’<strong>offre</strong>, on utilise ce qui déplace la <strong>demande</strong>. Les mêmes quatre points donnent les deux courbes, avec deux instruments différents. Le chapitre 8 développe cette idée.</p>
+</div>
+<p><span class="question">Question 4</span> Le revenu mal déclaré. <span class="math inline">\(\bar{x}=\bar{x}^{*}=7\)</span> et <span class="coller"><span class="math inline">\(\bar{y}=7{,}6\)</span>.</span> Les écarts de <span class="math inline">\(y\)</span> sont <span class="coller"><span class="math inline">\((-2{,}4\,;-2{,}4\,;2{,}4\,;2{,}4)\)</span>.</span> <span class="math display">\[
+\text{vrai revenu : }\ \frac{4\times 3\times 2{,}4}{4\times 9}=\frac{28{,}8}{36}=\cy{0{,}8},\qquad
+\text{revenu déclaré : }\ \frac{2{,}4\,(4+2+2+4)}{16+4+4+16}=\frac{28{,}8}{40}=\cy{0{,}72}.
+\]</span> Les erreurs de déclaration valent <span class="math inline">\(\pm 1\)</span>&nbsp;: <span class="math inline">\(\sigma_{w}^{2}=1\)</span> et <span class="coller"><span class="math inline">\(\sigma_{x}^{2}=9\)</span>.</span> La fiabilité est <span class="coller"><span class="math inline">\(\lambda=\frac{9}{9+1}=0{,}9\)</span>,</span> et <span class="coller"><span class="math inline">\(0{,}8\times 0{,}9=0{,}72\)</span>.</span> Avec des erreurs de <span class="coller"><span class="math inline">\(\pm 3\)</span>,</span> <span class="math inline">\(\lambda=\frac{9}{9+9}=0{,}5\)</span> et la pente tomberait à <span class="coller"><span class="math inline">\(\cy{0{,}4}\)</span>.</span></p>
+<p>La propension à consommer paraît donc plus faible qu’elle ne l’est. C’est important pour les enquêtes auprès des ménages, où les revenus sont souvent mal déclarés.</p>
+</section>
+<section id="b.-vérification-en-r-de-base-1" class="level4 unlisted">
+<h4 class="unlisted anchored" data-anchor-id="b.-vérification-en-r-de-base-1">B. Vérification en R de base</h4>
+<div class="bloc-r">
+<div class="r-code">
+<div class="r-nom">
+ex2_01_marche.R
+</div>
+<div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>mk <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"data/marche4.csv"</span>)</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="fu">with</span>(mk, <span class="fu">c</span>(<span class="at">MCO =</span> <span class="fu">cov</span>(prix, quantite) <span class="sc">/</span> <span class="fu">var</span>(prix),</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>           <span class="at">demande =</span> <span class="fu">cov</span>(meteo, quantite) <span class="sc">/</span> <span class="fu">cov</span>(meteo, prix),</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>           <span class="at">offre =</span> <span class="fu">cov</span>(revenus, quantite) <span class="sc">/</span> <span class="fu">cov</span>(revenus, prix)))</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>r <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"data/revenu4.csv"</span>)</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>v <span class="ot">&lt;-</span> <span class="cf">function</span>(x) <span class="fu">mean</span>((x <span class="sc">-</span> <span class="fu">mean</span>(x))<span class="sc">^</span><span class="dv">2</span>)                    <span class="co"># variance avec n</span></span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>lambda <span class="ot">&lt;-</span> <span class="fu">v</span>(r<span class="sc">$</span>vrai) <span class="sc">/</span> <span class="fu">v</span>(r<span class="sc">$</span>declare)</span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a><span class="fu">c</span>(<span class="at">lambda =</span> lambda, <span class="at">pente_predite =</span> <span class="fl">0.8</span> <span class="sc">*</span> lambda)</span></code><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<div class="r-sortie">
+<div class="r-nom">
+R répond
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>    MCO demande   offre 
+   -0.5    -2.0     1.0 
+       lambda pente_predite 
+         0.90          0.72 </code></pre>
+</div>
+</div>
+</div>
+</section>
+<section id="c.-contrôle-avec-les-fonctions-du-cours-1" class="level4 unlisted">
+<h4 class="unlisted anchored" data-anchor-id="c.-contrôle-avec-les-fonctions-du-cours-1">C. Contrôle avec les fonctions du cours</h4>
+<div class="bloc-r">
+<div class="r-code">
+<div class="r-nom">
+ex2_02_dmc.R
+</div>
+<div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">dmc</span>(quantite <span class="sc">~</span> prix, <span class="sc">~</span> meteo, <span class="at">data =</span> mk)<span class="sc">$</span>table[, <span class="st">"b"</span>]     <span class="co"># demande</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="fu">dmc</span>(quantite <span class="sc">~</span> prix, <span class="sc">~</span> revenus, <span class="at">data =</span> mk)<span class="sc">$</span>table[, <span class="st">"b"</span>]   <span class="co"># offre</span></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="fu">c</span>(<span class="at">vrai =</span> <span class="fu">coef</span>(<span class="fu">lm</span>(consommation <span class="sc">~</span> vrai, <span class="at">data =</span> r))[[<span class="dv">2</span>]],</span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">declare =</span> <span class="fu">coef</span>(<span class="fu">lm</span>(consommation <span class="sc">~</span> declare, <span class="at">data =</span> r))[[<span class="dv">2</span>]])</span></code><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<div class="r-sortie">
+<div class="r-nom">
+R répond
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>(Intercept)        prix 
+         20          -2 
+(Intercept)        prix 
+          2           1 
+   vrai declare 
+   0.80    0.72 </code></pre>
+</div>
+</div>
+</div>
+</section>
+</div>
+</details>
+</div>
+<div class="corrige-boite">
+<details class="corrige"><summary>Corrigé de l’exercice 3 : 428 femmes salariées</summary>
+<div>
+<p><span class="question">Question 1</span> Les MCO.</p>
+<div class="bloc-r">
+<div class="r-code">
+<div class="r-nom">
+ex3_01_mco.R
+</div>
+<div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>W <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"data/femmes_actives_1975.csv"</span>)</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>modele <span class="ot">&lt;-</span> lsalaire <span class="sc">~</span> educ <span class="sc">+</span> exper <span class="sc">+</span> <span class="fu">I</span>(exper<span class="sc">^</span><span class="dv">2</span>)</span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">summary</span>(<span class="fu">lm</span>(modele, <span class="at">data =</span> W))<span class="sc">$</span>coefficients, <span class="dv">4</span>)</span></code><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<div class="r-sortie">
+<div class="r-nom">
+R répond
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>            Estimate Std. Error t value Pr(&gt;|t|)
+(Intercept)  -0.5220     0.1986 -2.6282   0.0089
+educ          0.1075     0.0141  7.5983   0.0000
+exper         0.0416     0.0132  3.1549   0.0017
+I(exper^2)   -0.0008     0.0004 -2.0628   0.0397</code></pre>
+</div>
+</div>
+</div>
+<p>Une année d’études de plus va avec un salaire plus élevé de <span class="math inline">\(100(\mathrm{e}^{0{,}1075}-1)=11{,}3\)</span>&nbsp;%. Mais les femmes les plus douées étudient peut-être plus longtemps, et gagnent plus pour cette raison aussi. Le biais attendu est <strong>positif</strong>.</p>
+<p><span class="question">Question 2</span> L’éducation des parents.</p>
+<ul>
+<li><strong>Pour.</strong> Les parents instruits encouragent les études. Le lien avec <code>educ</code> est certain. Et un employeur ne regarde pas le diplôme des parents.</li>
+<li><strong>Contre.</strong> Les parents instruits transmettent aussi des capacités, une langue, un réseau de relations. Ces éléments peuvent agir <strong>directement</strong> sur le salaire. L’exogénéité est donc discutable.</li>
+</ul>
+<p><span class="question">Question 3</span> La force des instruments.</p>
+<div class="bloc-r">
+<div class="r-code">
+<div class="r-nom">
+ex3_02_force.R
+</div>
+<div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>sans <span class="ot">&lt;-</span> <span class="fu">lm</span>(educ <span class="sc">~</span> exper <span class="sc">+</span> <span class="fu">I</span>(exper<span class="sc">^</span><span class="dv">2</span>), <span class="at">data =</span> W)</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>avec <span class="ot">&lt;-</span> <span class="fu">lm</span>(educ <span class="sc">~</span> educ_mere <span class="sc">+</span> educ_pere <span class="sc">+</span> exper <span class="sc">+</span> <span class="fu">I</span>(exper<span class="sc">^</span><span class="dv">2</span>), <span class="at">data =</span> W)</span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">coef</span>(avec)[<span class="fu">c</span>(<span class="st">"educ_mere"</span>, <span class="st">"educ_pere"</span>)], <span class="dv">3</span>)</span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">anova</span>(sans, avec)<span class="sc">$</span>F[<span class="dv">2</span>], <span class="dv">1</span>)</span></code><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<div class="r-sortie">
+<div class="r-nom">
+R répond
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>educ_mere educ_pere 
+    0.158     0.190 
+[1] 55.4</code></pre>
+</div>
+</div>
+</div>
+<p><span class="math inline">\(F=55{,}4&gt;10\)</span>&nbsp;: les instruments sont forts. On teste les deux instruments <strong>seuls</strong>, pas toute la régression.</p>
+<p><span class="question">Question 4</span> Les doubles moindres carrés.</p>
+<div class="bloc-r">
+<div class="r-code">
+<div class="r-nom">
+ex3_03_dmc.R
+</div>
+<div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>exogenes <span class="ot">&lt;-</span> <span class="er">~</span> educ_mere <span class="sc">+</span> educ_pere <span class="sc">+</span> exper <span class="sc">+</span> <span class="fu">I</span>(exper<span class="sc">^</span><span class="dv">2</span>)</span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>iv <span class="ot">&lt;-</span> <span class="fu">dmc</span>(modele, exogenes, <span class="at">data =</span> W)</span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(iv<span class="sc">$</span>table, <span class="dv">4</span>)</span></code><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<div class="r-sortie">
+<div class="r-nom">
+R répond
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>                  b     se       t
+(Intercept)  0.0481 0.4003  0.1202
+educ         0.0614 0.0314  1.9530
+exper        0.0442 0.0134  3.2883
+I(exper^2)  -0.0009 0.0004 -2.2380</code></pre>
+</div>
+</div>
+</div>
+<div class="t-cadre">
+<table class="t-cours caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Rendement d’une année d’études</th>
+<th style="text-align: center;">Coefficient</th>
+<th style="text-align: center;">Erreur-type</th>
+<th style="text-align: center;"><span class="math inline">\(t\)</span></th>
+<th style="text-align: center;">Intervalle à 95&nbsp;%</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">MCO</td>
+<td style="text-align: center;"><span class="math inline">\(0{,}107\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(0{,}014\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(7{,}60\)</span></td>
+<td style="text-align: center;"><span class="math inline">\([\,0{,}080\,;\,0{,}135\,]\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Doubles moindres carrés</td>
+<td style="text-align: center;"><span class="math inline">\(0{,}061\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(0{,}031\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(1{,}95\)</span></td>
+<td style="text-align: center;"><span class="math inline">\([\,0{,}000\,;\,0{,}123\,]\)</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Le rendement passe d’environ 11&nbsp;% à 6&nbsp;%. C’est le sens attendu&nbsp;: les MCO donnaient aux études une partie du mérite du talent. Mais l’erreur-type est plus que doublée, et le résultat n’est plus tout à fait significatif à 5&nbsp;% (<span class="coller"><span class="math inline">\(1{,}95&lt;1{,}96\)</span>).</span></p>
+<p><span class="question">Question 5</span> Sargan, puis Hausman.</p>
+<div class="bloc-r">
+<div class="r-code">
+<div class="r-nom">
+ex3_04_tests.R
+</div>
+<div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">sargan</span>(iv), <span class="dv">3</span>)                                      <span class="co"># 2 instruments - 1 endogene = 1 ddl</span></span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>W<span class="sc">$</span>nu <span class="ot">&lt;-</span> <span class="fu">residuals</span>(avec)                                   <span class="co"># residus de la premiere etape</span></span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">summary</span>(<span class="fu">lm</span>(<span class="fu">update</span>(modele, . <span class="sc">~</span> . <span class="sc">+</span> nu), <span class="at">data =</span> W))<span class="sc">$</span>coefficients[<span class="st">"nu"</span>, ], <span class="dv">3</span>)</span></code><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<div class="r-sortie">
+<div class="r-nom">
+R répond
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>    J   ddl     p 
+0.378 1.000 0.539 
+  Estimate Std. Error    t value   Pr(&gt;|t|) 
+     0.058      0.035      1.671      0.095 </code></pre>
+</div>
+</div>
+</div>
+<ul>
+<li><strong>Sargan.</strong> <span class="math inline">\(J=0{,}38&lt;3{,}84\)</span>&nbsp;: on ne rejette pas. Les deux instruments racontent la même histoire. Cela ne prouve pas qu’ils sont valides&nbsp;: si l’éducation du père et celle de la mère ont le <strong>même</strong> défaut, le test ne le voit pas.</li>
+<li><strong>Hausman.</strong> <span class="math inline">\(t=1{,}67&lt;1{,}96\)</span>&nbsp;: à 5&nbsp;%, on ne prouve pas que l’éducation est endogène. À 10&nbsp;%, on le ferait.</li>
+</ul>
+<div class="enc enc-okbox">
+<div class="enc-titre">
+Une conclusion possible
+</div>
+<p>« Sur 428 femmes salariées en 1975, les MCO donnent un rendement de 11&nbsp;% par année d’études. Avec l’éducation des parents comme instrument (<span class="coller"><span class="math inline">\(F=55\)</span>),</span> il est d’environ 6&nbsp;%, mais peu précis. Le test de Sargan ne signale pas de problème. Le test de Hausman ne rejette pas l’exogénéité à 5&nbsp;% (<span class="coller"><span class="math inline">\(p=0{,}095\)</span>).</span> Les données suggèrent donc que les MCO surestiment le rendement, sans le prouver. De plus, l’éducation des parents peut agir directement sur le salaire.&nbsp;»</p>
+</div>
+</div>
+</details>
+</div>
+</section>
+<section id="pour-aller-plus-loin" class="level2">
+<h2 class="anchored" data-anchor-id="pour-aller-plus-loin">Pour aller plus loin</h2>
+<div class="enc enc-exbox">
+<div class="enc-titre">
+Où revoir chaque exercice
+</div>
+<ul>
+<li><strong>Exercice 1</strong>&nbsp;: manuel <em>Économétrie I</em>, chapitre 7, sections sur les variables instrumentales et les doubles moindres carrés. Diaporama du chapitre 7, sections 3 et 4.</li>
+<li><strong>Exercice 2</strong>&nbsp;: manuel, section sur les trois sources de l’endogénéité. Diaporama, section 2.</li>
+<li><strong>Exercice 3</strong>&nbsp;: manuel, sections sur les instruments faibles et les tests. Diaporama, sections 5, 6 et 8.</li>
+</ul>
+</div>
+<div class="enc enc-rqbox">
+<div class="enc-titre">
+Travail personnel (à préparer pour la séance suivante)
+</div>
+<p>Refaire l’exercice 3 avec <strong>un seul</strong> instrument, l’éducation de la mère. (1) L’instrument est-il encore fort&nbsp;? (2) Que devient le rendement&nbsp;? (3) Peut-on encore faire le test de Sargan&nbsp;? <em>Pour vous contrôler</em>&nbsp;: <span class="math inline">\(F=73{,}9\)</span> et <span class="coller"><span class="math inline">\(\hat{\beta}_{2}=0{,}049\)</span>.</span></p>
+</div>
+<div class="suite">
+<p><a href="../cours/ch07.html"><strong>Revoir le cours</strong><br>
+Chapitre 7</a></p>
+<p><a href="../pdf/serie06_instruments.pdf"><strong>Imprimer</strong><br>
+La série avec ses corrigés (PDF)</a></p>
+</div>
+
+
+</section>
+
+<a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Retour au sommet</a></main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+window.document.addEventListener("DOMContentLoaded", function (event) {
+  const toggleBodyColorMode = (bsSheetEl) => {
+    const mode = bsSheetEl.getAttribute("data-mode");
+    const bodyEl = window.document.querySelector("body");
+    if (mode === "dark") {
+      bodyEl.classList.add("quarto-dark");
+      bodyEl.classList.remove("quarto-light");
+    } else {
+      bodyEl.classList.add("quarto-light");
+      bodyEl.classList.remove("quarto-dark");
+    }
+  }
+  const toggleBodyColorPrimary = () => {
+    const bsSheetEl = window.document.querySelector("link#quarto-bootstrap");
+    if (bsSheetEl) {
+      toggleBodyColorMode(bsSheetEl);
+    }
+  }
+  toggleBodyColorPrimary();  
+  const disableStylesheet = (stylesheets) => {
+    for (let i=0; i < stylesheets.length; i++) {
+      const stylesheet = stylesheets[i];
+      stylesheet.rel = 'prefetch';
+    }
+  }
+  const enableStylesheet = (stylesheets) => {
+    for (let i=0; i < stylesheets.length; i++) {
+      const stylesheet = stylesheets[i];
+      stylesheet.rel = 'stylesheet';
+    }
+  }
+  const manageTransitions = (selector, allowTransitions) => {
+    const els = window.document.querySelectorAll(selector);
+    for (let i=0; i < els.length; i++) {
+      const el = els[i];
+      if (allowTransitions) {
+        el.classList.remove('notransition');
+      } else {
+        el.classList.add('notransition');
+      }
+    }
+  }
+  const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+    const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+    const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+    let newTheme = '';
+    if(darkModeDefault) {
+      newTheme = isAlternate ? baseTheme : alternateTheme;
+    } else {
+      newTheme = isAlternate ? alternateTheme : baseTheme;
+    }
+    const changeGiscusTheme = () => {
+      // From: https://github.com/giscus/giscus/issues/336
+      const sendMessage = (message) => {
+        const iframe = document.querySelector('iframe.giscus-frame');
+        if (!iframe) return;
+        iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+      }
+      sendMessage({
+        setConfig: {
+          theme: newTheme
+        }
+      });
+    }
+    const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+    if (isGiscussLoaded) {
+      changeGiscusTheme();
+    }
+  }
+  const toggleColorMode = (alternate) => {
+    // Switch the stylesheets
+    const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+    manageTransitions('#quarto-margin-sidebar .nav-link', false);
+    if (alternate) {
+      enableStylesheet(alternateStylesheets);
+      for (const sheetNode of alternateStylesheets) {
+        if (sheetNode.id === "quarto-bootstrap") {
+          toggleBodyColorMode(sheetNode);
+        }
+      }
+    } else {
+      disableStylesheet(alternateStylesheets);
+      toggleBodyColorPrimary();
+    }
+    manageTransitions('#quarto-margin-sidebar .nav-link', true);
+    // Switch the toggles
+    const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+    for (let i=0; i < toggles.length; i++) {
+      const toggle = toggles[i];
+      if (toggle) {
+        if (alternate) {
+          toggle.classList.add("alternate");     
+        } else {
+          toggle.classList.remove("alternate");
+        }
+      }
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455)
+    if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+      manageTransitions("body", false);
+      window.scrollTo(0, 1);
+      setTimeout(() => {
+        window.scrollTo(0, 0);
+        manageTransitions("body", true);
+      }, 40);  
+    }
+  }
+  const isFileUrl = () => { 
+    return window.location.protocol === 'file:';
+  }
+  const hasAlternateSentinel = () => {  
+    let styleSentinel = getColorSchemeSentinel();
+    if (styleSentinel !== null) {
+      return styleSentinel === "alternate";
+    } else {
+      return false;
+    }
+  }
+  const setStyleSentinel = (alternate) => {
+    const value = alternate ? "alternate" : "default";
+    if (!isFileUrl()) {
+      window.localStorage.setItem("quarto-color-scheme", value);
+    } else {
+      localAlternateSentinel = value;
+    }
+  }
+  const getColorSchemeSentinel = () => {
+    if (!isFileUrl()) {
+      const storageValue = window.localStorage.getItem("quarto-color-scheme");
+      return storageValue != null ? storageValue : localAlternateSentinel;
+    } else {
+      return localAlternateSentinel;
+    }
+  }
+  const darkModeDefault = false;
+  let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+  // Dark / light mode switch
+  window.quartoToggleColorScheme = () => {
+    // Read the current dark / light value 
+    let toAlternate = !hasAlternateSentinel();
+    toggleColorMode(toAlternate);
+    setStyleSentinel(toAlternate);
+    toggleGiscusIfUsed(toAlternate, darkModeDefault);
+  };
+  // Ensure there is a toggle, if there isn't float one in the top right
+  if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+    const a = window.document.createElement('a');
+    a.classList.add('top-right');
+    a.classList.add('quarto-color-scheme-toggle');
+    a.href = "";
+    a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+    const i = window.document.createElement("i");
+    i.classList.add('bi');
+    a.appendChild(i);
+    window.document.body.appendChild(a);
+  }
+  // Switch to dark mode if need be
+  if (hasAlternateSentinel()) {
+    toggleColorMode(true);
+  } else {
+    toggleColorMode(false);
+  }
+  const icon = "";
+  const anchorJS = new window.AnchorJS();
+  anchorJS.options = {
+    placement: 'right',
+    icon: icon
+  };
+  anchorJS.add('.anchored');
+  const isCodeAnnotation = (el) => {
+    for (const clz of el.classList) {
+      if (clz.startsWith('code-annotation-')) {                     
+        return true;
+      }
+    }
+    return false;
+  }
+  const onCopySuccess = function(e) {
+    // button target
+    const button = e.trigger;
+    // don't keep focus
+    button.blur();
+    // flash "checked"
+    button.classList.add('code-copy-button-checked');
+    var currentTitle = button.getAttribute("title");
+    button.setAttribute("title", "Copié");
+    let tooltip;
+    if (window.bootstrap) {
+      button.setAttribute("data-bs-toggle", "tooltip");
+      button.setAttribute("data-bs-placement", "left");
+      button.setAttribute("data-bs-title", "Copié");
+      tooltip = new bootstrap.Tooltip(button, 
+        { trigger: "manual", 
+          customClass: "code-copy-button-tooltip",
+          offset: [0, -8]});
+      tooltip.show();    
+    }
+    setTimeout(function() {
+      if (tooltip) {
+        tooltip.hide();
+        button.removeAttribute("data-bs-title");
+        button.removeAttribute("data-bs-toggle");
+        button.removeAttribute("data-bs-placement");
+      }
+      button.setAttribute("title", currentTitle);
+      button.classList.remove('code-copy-button-checked');
+    }, 1000);
+    // clear code selection
+    e.clearSelection();
+  }
+  const getTextToCopy = function(trigger) {
+      const codeEl = trigger.previousElementSibling.cloneNode(true);
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+  }
+  const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+    text: getTextToCopy
+  });
+  clipboard.on('success', onCopySuccess);
+  if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+    const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+      text: getTextToCopy,
+      container: window.document.getElementById('quarto-embedded-source-code-modal')
+    });
+    clipboardModal.on('success', onCopySuccess);
+  }
+    var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+    var mailtoRegex = new RegExp(/^mailto:/);
+      var filterRegex = new RegExp("https:\/\/kebhic\.github\.io\/l3-ea_econometrie");
+    var isInternal = (href) => {
+        return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+    }
+    // Inspect non-navigation links and adorn them if external
+ 	var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+    for (var i=0; i<links.length; i++) {
+      const link = links[i];
+      if (!isInternal(link.href)) {
+        // undo the damage that might have been done by quarto-nav.js in the case of
+        // links that we want to consider external
+        if (link.dataset.originalHref !== undefined) {
+          link.href = link.dataset.originalHref;
+        }
+          // target, if specified
+          link.setAttribute("target", "_blank");
+          if (link.getAttribute("rel") === null) {
+            link.setAttribute("rel", "noopener");
+          }
+      }
+    }
+  function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+    const config = {
+      allowHTML: true,
+      maxWidth: 500,
+      delay: 100,
+      arrow: false,
+      appendTo: function(el) {
+          return el.parentElement;
+      },
+      interactive: true,
+      interactiveBorder: 10,
+      theme: 'quarto',
+      placement: 'bottom-start',
+    };
+    if (contentFn) {
+      config.content = contentFn;
+    }
+    if (onTriggerFn) {
+      config.onTrigger = onTriggerFn;
+    }
+    if (onUntriggerFn) {
+      config.onUntrigger = onUntriggerFn;
+    }
+    window.tippy(el, config); 
+  }
+  const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+  for (var i=0; i<noterefs.length; i++) {
+    const ref = noterefs[i];
+    tippyHover(ref, function() {
+      // use id or data attribute instead here
+      let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+      try { href = new URL(href).hash; } catch {}
+      const id = href.replace(/^#\/?/, "");
+      const note = window.document.getElementById(id);
+      if (note) {
+        return note.innerHTML;
+      } else {
+        return "";
+      }
+    });
+  }
+  const xrefs = window.document.querySelectorAll('a.quarto-xref');
+  const processXRef = (id, note) => {
+    // Strip column container classes
+    const stripColumnClz = (el) => {
+      el.classList.remove("page-full", "page-columns");
+      if (el.children) {
+        for (const child of el.children) {
+          stripColumnClz(child);
+        }
+      }
+    }
+    stripColumnClz(note)
+    if (id === null || id.startsWith('sec-')) {
+      // Special case sections, only their first couple elements
+      const container = document.createElement("div");
+      if (note.children && note.children.length > 2) {
+        container.appendChild(note.children[0].cloneNode(true));
+        for (let i = 1; i < note.children.length; i++) {
+          const child = note.children[i];
+          if (child.tagName === "P" && child.innerText === "") {
+            continue;
+          } else {
+            container.appendChild(child.cloneNode(true));
+            break;
+          }
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(container);
+        }
+        return container.innerHTML
+      } else {
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        return note.innerHTML;
+      }
+    } else {
+      // Remove any anchor links if they are present
+      const anchorLink = note.querySelector('a.anchorjs-link');
+      if (anchorLink) {
+        anchorLink.remove();
+      }
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(note);
+      }
+      if (note.classList.contains("callout")) {
+        return note.outerHTML;
+      } else {
+        return note.innerHTML;
+      }
+    }
+  }
+  for (var i=0; i<xrefs.length; i++) {
+    const xref = xrefs[i];
+    tippyHover(xref, undefined, function(instance) {
+      instance.disable();
+      let url = xref.getAttribute('href');
+      let hash = undefined; 
+      if (url.startsWith('#')) {
+        hash = url;
+      } else {
+        try { hash = new URL(url).hash; } catch {}
+      }
+      if (hash) {
+        const id = hash.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note !== null) {
+          try {
+            const html = processXRef(id, note.cloneNode(true));
+            instance.setContent(html);
+          } finally {
+            instance.enable();
+            instance.show();
+          }
+        } else {
+          // See if we can fetch this
+          fetch(url.split('#')[0])
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.getElementById(id);
+            if (note !== null) {
+              const html = processXRef(id, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      } else {
+        // See if we can fetch a full url (with no hash to target)
+        // This is a special case and we should probably do some content thinning / targeting
+        fetch(url)
+        .then(res => res.text())
+        .then(html => {
+          const parser = new DOMParser();
+          const htmlDoc = parser.parseFromString(html, "text/html");
+          const note = htmlDoc.querySelector('main.content');
+          if (note !== null) {
+            // This should only happen for chapter cross references
+            // (since there is no id in the URL)
+            // remove the first header
+            if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+              note.children[0].remove();
+            }
+            const html = processXRef(null, note);
+            instance.setContent(html);
+          } 
+        }).finally(() => {
+          instance.enable();
+          instance.show();
+        });
+      }
+    }, function(instance) {
+    });
+  }
+      let selectedAnnoteEl;
+      const selectorForAnnotation = ( cell, annotation) => {
+        let cellAttr = 'data-code-cell="' + cell + '"';
+        let lineAttr = 'data-code-annotation="' +  annotation + '"';
+        const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+        return selector;
+      }
+      const selectCodeLines = (annoteEl) => {
+        const doc = window.document;
+        const targetCell = annoteEl.getAttribute("data-target-cell");
+        const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+        const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+        const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+        const lineIds = lines.map((line) => {
+          return targetCell + "-" + line;
+        })
+        let top = null;
+        let height = null;
+        let parent = null;
+        if (lineIds.length > 0) {
+            //compute the position of the single el (top and bottom and make a div)
+            const el = window.document.getElementById(lineIds[0]);
+            top = el.offsetTop;
+            height = el.offsetHeight;
+            parent = el.parentElement.parentElement;
+          if (lineIds.length > 1) {
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+            height = bottom - top;
+          }
+          if (top !== null && height !== null && parent !== null) {
+            // cook up a div (if necessary) and position it 
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            div.style.top = top - 2 + "px";
+            div.style.height = height + 4 + "px";
+            div.style.left = 0;
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            gutterDiv.style.top = top - 2 + "px";
+            gutterDiv.style.height = height + 4 + "px";
+          }
+          selectedAnnoteEl = annoteEl;
+        }
+      };
+      const unselectCodeLines = () => {
+        const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+        elementsIds.forEach((elId) => {
+          const div = window.document.getElementById(elId);
+          if (div) {
+            div.remove();
+          }
+        });
+        selectedAnnoteEl = undefined;
+      };
+        // Handle positioning of the toggle
+    window.addEventListener(
+      "resize",
+      throttle(() => {
+        elRect = undefined;
+        if (selectedAnnoteEl) {
+          selectCodeLines(selectedAnnoteEl);
+        }
+      }, 10)
+    );
+    function throttle(fn, ms) {
+    let throttle = false;
+    let timer;
+      return (...args) => {
+        if(!throttle) { // first call gets through
+            fn.apply(this, args);
+            throttle = true;
+        } else { // all the others get throttled
+            if(timer) clearTimeout(timer); // cancel #2
+            timer = setTimeout(() => {
+              fn.apply(this, args);
+              timer = throttle = false;
+            }, ms);
+        }
+      };
+    }
+      // Attach click handler to the DT
+      const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+      for (const annoteDlNode of annoteDls) {
+        annoteDlNode.addEventListener('click', (event) => {
+          const clickedEl = event.target;
+          if (clickedEl !== selectedAnnoteEl) {
+            unselectCodeLines();
+            const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+            if (activeEl) {
+              activeEl.classList.remove('code-annotation-active');
+            }
+            selectCodeLines(clickedEl);
+            clickedEl.classList.add('code-annotation-active');
+          } else {
+            // Unselect the line
+            unselectCodeLines();
+            clickedEl.classList.remove('code-annotation-active');
+          }
+        });
+      }
+  const findCites = (el) => {
+    const parentEl = el.parentElement;
+    if (parentEl) {
+      const cites = parentEl.dataset.cites;
+      if (cites) {
+        return {
+          el,
+          cites: cites.split(' ')
+        };
+      } else {
+        return findCites(el.parentElement)
+      }
+    } else {
+      return undefined;
+    }
+  };
+  var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+  for (var i=0; i<bibliorefs.length; i++) {
+    const ref = bibliorefs[i];
+    const citeInfo = findCites(ref);
+    if (citeInfo) {
+      tippyHover(citeInfo.el, function() {
+        var popup = window.document.createElement('div');
+        citeInfo.cites.forEach(function(cite) {
+          var citeDiv = window.document.createElement('div');
+          citeDiv.classList.add('hanging-indent');
+          citeDiv.classList.add('csl-entry');
+          var biblioDiv = window.document.getElementById('ref-' + cite);
+          if (biblioDiv) {
+            citeDiv.innerHTML = biblioDiv.innerHTML;
+          }
+          popup.appendChild(citeDiv);
+        });
+        return popup.innerHTML;
+      });
+    }
+  }
+});
+</script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>Dr.&nbsp;Hicham Kebieche · FSECSG, Université Abderrahmane Mira de Béjaïa · 2026-2027</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    </div>
+    <div class="nav-footer-right">
+<p><a href="mailto:hicham.kebieche@univ-bejaia.dz">hicham.kebieche@univ-bejaia.dz</a></p>
+</div>
+  </div>
+</footer>
+<script>
+(function () {
+  var m = document.querySelector('meta[name="quarto:offset"]'), o = m ? m.content : './';
+  ['mathjax/tex-chtml-full.js', 'labo.js'].forEach(function (f) { var s = document.createElement('script'); s.src = o + f; s.async = f[0] === 'm'; document.head.appendChild(s); });
+})();
+</script>
+
+
+
+
+<script src="../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

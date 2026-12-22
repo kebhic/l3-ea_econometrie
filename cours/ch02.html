@@ -1,0 +1,2066 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="fr" xml:lang="fr"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.6.42">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="description" content="Quelle est la meilleure droite&nbsp;?">
+
+<title>La régression simple – Économétrie I · L3 EA</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { display: inline-block; text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../images/icone.svg" rel="icon" type="image/svg+xml">
+<script src="../site_libs/quarto-html/quarto.js"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-d3171720e8545d602b215ccc65b338b8.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-e56162eb7cb0487cf4283c95f7c43c47.css" rel="prefetch" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-0ed447d0ddae8587bb635271576daedc.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-8d9ff6c18a349d243193f03885ba6245.min.css" rel="prefetch" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "language": {
+    "search-no-results-text": "Pas de résultats",
+    "search-matching-documents-text": "documents trouvés",
+    "search-copy-link-title": "Copier le lien vers la recherche",
+    "search-hide-matches-text": "Cacher les correspondances additionnelles",
+    "search-more-match-text": "correspondance de plus dans ce document",
+    "search-more-matches-text": "correspondances de plus dans ce document",
+    "search-clear-button-title": "Effacer",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Annuler",
+    "search-submit-button-title": "Envoyer",
+    "search-label": "Recherche"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+<script>
+window.MathJax = {
+  loader: {load: ['[tex]/html']},
+  tex: {
+    inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']], packages: {'[+]': ['html']},
+    macros: {
+      cy: ['\\class{cy}{#1}', 1], cc: ['\\class{cc}{#1}', 1], cg: ['\\class{cg}{#1}', 1], cp: ['\\class{cp}{#1}', 1], cv: ['\\class{cv}{#1}', 1],
+      R: '\\mathbb{R}', E: '\\operatorname{E}', Var: '\\operatorname{Var}', Cov: '\\operatorname{Cov}', se: '\\widehat{\\mathrm{se}}', Tr: '\\operatorname{tr}', tr: "'",
+      symbf: ['\\boldsymbol{#1}', 1], mI: '\\mathbf{I}', mX: '\\mathbf{X}', mZ: '\\mathbf{Z}', mB: '\\mathbf{B}', vy: '\\mathbf{y}', ve: '\\mathbf{e}', vx: '\\mathbf{x}',
+      vbeta: '\\boldsymbol{\\beta}', veps: '\\boldsymbol{\\varepsilon}', mOmega: '\\boldsymbol{\\Omega}', mPi: '\\boldsymbol{\\Pi}', mGam: '\\boldsymbol{\\Gamma}',
+      SCT: '\\mathrm{SCT}', SCE: '\\mathrm{SCE}', SCR: '\\mathrm{SCR}'
+    }
+  },
+  chtml: {scale: 1.02, displayAlign: 'center'}, options: {enableMenu: false}
+};
+</script>
+
+
+</head>
+
+<body class="nav-fixed page-cours">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a href="../index.html" class="navbar-brand navbar-brand-logo">
+    <img src="../images/icone.svg" alt="Une droite et trois points" class="navbar-logo">
+    </a>
+    <a class="navbar-brand" href="../index.html">
+    <span class="navbar-title">Économétrie I</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Recherche"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Basculer la navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-cours" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">β Cours</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-cours">    
+        <li>
+    <a class="dropdown-item" href="../cours/ch01.html">
+ <span class="dropdown-text">1. Introduction à l’économétrie</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../cours/ch02.html">
+ <span class="dropdown-text">2. La régression simple</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../cours/ch03.html">
+ <span class="dropdown-text">3. La régression multiple</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../cours/ch04.html">
+ <span class="dropdown-text">4. Les diagnostics</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../cours/ch05.html">
+ <span class="dropdown-text">5. Indicatrices et formes</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../cours/ch06.html">
+ <span class="dropdown-text">6. Choisir un modèle</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../cours/ch07.html">
+ <span class="dropdown-text">7. Les variables instrumentales</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../cours/ch08.html">
+ <span class="dropdown-text">8. Plusieurs équations</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../cours/ch09.html">
+ <span class="dropdown-text">9. Les séries temporelles</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../cours/ch10.html">
+ <span class="dropdown-text">10. Mener une étude</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-exercices" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">ε Exercices</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-exercices">    
+        <li>
+    <a class="dropdown-item" href="../exercices/serie00.html">
+ <span class="dropdown-text">Série n°00&nbsp;: révision et premiers pas dans R</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../exercices/serie01.html">
+ <span class="dropdown-text">Série n°01&nbsp;: la régression simple</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../exercices/serie02.html">
+ <span class="dropdown-text">Série n°02&nbsp;: la régression multiple</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../exercices/serie03.html">
+ <span class="dropdown-text">Série n°03&nbsp;: les diagnostics</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../exercices/serie04.html">
+ <span class="dropdown-text">Série n°04&nbsp;: indicatrices et formes</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../exercices/serie05.html">
+ <span class="dropdown-text">Série n°05&nbsp;: choisir un modèle</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../exercices/serie06.html">
+ <span class="dropdown-text">Série n°06&nbsp;: les variables instrumentales</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../exercices/serie07.html">
+ <span class="dropdown-text">Série n°07&nbsp;: les équations simultanées</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../exercices/serie08.html">
+ <span class="dropdown-text">Série n°08&nbsp;: les séries temporelles</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../exercices/serie09.html">
+ <span class="dropdown-text">Série n°09&nbsp;: mener une étude complète</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link" href="../laboratoire.html"> 
+<span class="menu-text">ŷ Laboratoire</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../donnees.html"> 
+<span class="menu-text">X Données</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../r.html"> 
+<span class="menu-text">R</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../documents.html"> 
+<span class="menu-text">Documents</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Basculer le mode sombre"><i class="bi"></i></a>
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active" data-toc-expanded="1">
+    <h2 id="toc-title">Dans cette page</h2>
+   
+  <ul>
+  <li><a href="#objectifs" id="toc-objectifs" class="nav-link active" data-scroll-target="#objectifs">Objectifs</a></li>
+  <li><a href="#de-ladd-à-léconométrie" id="toc-de-ladd-à-léconométrie" class="nav-link" data-scroll-target="#de-ladd-à-léconométrie">De l’ADD à l’économétrie</a></li>
+  <li><a href="#pourquoi-une-droite" id="toc-pourquoi-une-droite" class="nav-link" data-scroll-target="#pourquoi-une-droite">Pourquoi une droite&nbsp;?</a>
+  <ul class="collapse">
+  <li><a href="#la-question" id="toc-la-question" class="nav-link" data-scroll-target="#la-question">La question</a></li>
+  <li><a href="#voir-avant-de-calculer" id="toc-voir-avant-de-calculer" class="nav-link" data-scroll-target="#voir-avant-de-calculer">Voir avant de calculer</a></li>
+  </ul></li>
+  <li><a href="#le-modèle-et-ses-hypothèses" id="toc-le-modèle-et-ses-hypothèses" class="nav-link" data-scroll-target="#le-modèle-et-ses-hypothèses">Le modèle et ses hypothèses</a>
+  <ul class="collapse">
+  <li><a href="#le-modèle" id="toc-le-modèle" class="nav-link" data-scroll-target="#le-modèle">Le modèle</a></li>
+  <li><a href="#la-droite-des-moyennes" id="toc-la-droite-des-moyennes" class="nav-link" data-scroll-target="#la-droite-des-moyennes">La droite des moyennes</a></li>
+  <li><a href="#erreur-et-résidu-ne-pas-confondre" id="toc-erreur-et-résidu-ne-pas-confondre" class="nav-link" data-scroll-target="#erreur-et-résidu-ne-pas-confondre">Erreur et résidu&nbsp;: ne pas confondre</a></li>
+  <li><a href="#les-six-hypothèses" id="toc-les-six-hypothèses" class="nav-link" data-scroll-target="#les-six-hypothèses">Les six hypothèses</a></li>
+  </ul></li>
+  <li><a href="#les-moindres-carrés" id="toc-les-moindres-carrés" class="nav-link" data-scroll-target="#les-moindres-carrés">Les moindres carrés</a>
+  <ul class="collapse">
+  <li><a href="#lidée" id="toc-lidée" class="nav-link" data-scroll-target="#lidée">L’idée</a></li>
+  <li><a href="#les-deux-équations-normales" id="toc-les-deux-équations-normales" class="nav-link" data-scroll-target="#les-deux-équations-normales">Les deux équations normales</a></li>
+  <li><a href="#la-solution" id="toc-la-solution" class="nav-link" data-scroll-target="#la-solution">La solution</a></li>
+  <li><a href="#à-la-main-le-tableau" id="toc-à-la-main-le-tableau" class="nav-link" data-scroll-target="#à-la-main-le-tableau">À la main&nbsp;: le tableau</a></li>
+  <li><a href="#à-la-main-les-coefficients" id="toc-à-la-main-les-coefficients" class="nav-link" data-scroll-target="#à-la-main-les-coefficients">À la main&nbsp;: les coefficients</a></li>
+  <li><a href="#la-même-chose-avec-des-matrices" id="toc-la-même-chose-avec-des-matrices" class="nav-link" data-scroll-target="#la-même-chose-avec-des-matrices">La même chose avec des matrices</a></li>
+  <li><a href="#étape-1-les-deux-produits" id="toc-étape-1-les-deux-produits" class="nav-link" data-scroll-target="#étape-1-les-deux-produits">Étape 1&nbsp;: les deux produits</a></li>
+  <li><a href="#étape-2-linverse-puis-le-produit" id="toc-étape-2-linverse-puis-le-produit" class="nav-link" data-scroll-target="#étape-2-linverse-puis-le-produit">Étape 2&nbsp;: l’inverse, puis le produit</a></li>
+  <li><a href="#une-projection-comme-en-acp" id="toc-une-projection-comme-en-acp" class="nav-link" data-scroll-target="#une-projection-comme-en-acp">Une projection, comme en ACP</a></li>
+  </ul></li>
+  <li><a href="#les-résidus-et-la-variance" id="toc-les-résidus-et-la-variance" class="nav-link" data-scroll-target="#les-résidus-et-la-variance">Les résidus et la variance</a>
+  <ul class="collapse">
+  <li><a href="#les-résidus-des-huit-ménages" id="toc-les-résidus-des-huit-ménages" class="nav-link" data-scroll-target="#les-résidus-des-huit-ménages">Les résidus des huit ménages</a></li>
+  <li><a href="#la-variance-de-lerreur" id="toc-la-variance-de-lerreur" class="nav-link" data-scroll-target="#la-variance-de-lerreur">La variance de l’erreur</a></li>
+  <li><a href="#la-précision-des-coefficients" id="toc-la-précision-des-coefficients" class="nav-link" data-scroll-target="#la-précision-des-coefficients">La précision des coefficients</a></li>
+  <li><a href="#le-théorème-de-gaussmarkov" id="toc-le-théorème-de-gaussmarkov" class="nav-link" data-scroll-target="#le-théorème-de-gaussmarkov">Le théorème de Gauss–Markov</a></li>
+  </ul></li>
+  <li><a href="#la-qualité-de-lajustement" id="toc-la-qualité-de-lajustement" class="nav-link" data-scroll-target="#la-qualité-de-lajustement">La qualité de l’ajustement</a>
+  <ul class="collapse">
+  <li><a href="#couper-la-variation-en-deux" id="toc-couper-la-variation-en-deux" class="nav-link" data-scroll-target="#couper-la-variation-en-deux">Couper la variation en deux</a></li>
+  <li><a href="#bien-lire-le-r²" id="toc-bien-lire-le-r²" class="nav-link" data-scroll-target="#bien-lire-le-r²">Bien lire le R²</a></li>
+  </ul></li>
+  <li><a href="#tests-et-intervalles" id="toc-tests-et-intervalles" class="nav-link" data-scroll-target="#tests-et-intervalles">Tests et intervalles</a>
+  <ul class="collapse">
+  <li><a href="#le-test-de-student" id="toc-le-test-de-student" class="nav-link" data-scroll-target="#le-test-de-student">Le test de Student</a></li>
+  <li><a href="#lire-la-décision-sur-un-dessin" id="toc-lire-la-décision-sur-un-dessin" class="nav-link" data-scroll-target="#lire-la-décision-sur-un-dessin">Lire la décision sur un dessin</a></li>
+  <li><a href="#tester-une-autre-valeur" id="toc-tester-une-autre-valeur" class="nav-link" data-scroll-target="#tester-une-autre-valeur">Tester une autre valeur</a></li>
+  <li><a href="#lintervalle-de-confiance" id="toc-lintervalle-de-confiance" class="nav-link" data-scroll-target="#lintervalle-de-confiance">L’intervalle de confiance</a></li>
+  </ul></li>
+  <li><a href="#la-prévision" id="toc-la-prévision" class="nav-link" data-scroll-target="#la-prévision">La prévision</a>
+  <ul class="collapse">
+  <li><a href="#prévoir-pour-un-revenu-de-200" id="toc-prévoir-pour-un-revenu-de-200" class="nav-link" data-scroll-target="#prévoir-pour-un-revenu-de-200">Prévoir pour un revenu de 200</a></li>
+  <li><a href="#les-deux-bandes" id="toc-les-deux-bandes" class="nav-link" data-scroll-target="#les-deux-bandes">Les deux bandes</a></li>
+  </ul></li>
+  <li><a href="#les-mêmes-calculs-avec-r" id="toc-les-mêmes-calculs-avec-r" class="nav-link" data-scroll-target="#les-mêmes-calculs-avec-r">Les mêmes calculs avec R</a>
+  <ul class="collapse">
+  <li><a href="#les-matrices-en-r" id="toc-les-matrices-en-r" class="nav-link" data-scroll-target="#les-matrices-en-r">Les matrices en R</a></li>
+  <li><a href="#une-seule-commande-lm" id="toc-une-seule-commande-lm" class="nav-link" data-scroll-target="#une-seule-commande-lm">Une seule commande&nbsp;: lm()</a></li>
+  <li><a href="#la-prévision-avec-r" id="toc-la-prévision-avec-r" class="nav-link" data-scroll-target="#la-prévision-avec-r">La prévision avec R</a></li>
+  </ul></li>
+  <li><a href="#données-réelles-175-pays" id="toc-données-réelles-175-pays" class="nav-link" data-scroll-target="#données-réelles-175-pays">Données réelles&nbsp;: 175 pays</a>
+  <ul class="collapse">
+  <li><a href="#la-question-de-keynes" id="toc-la-question-de-keynes" class="nav-link" data-scroll-target="#la-question-de-keynes">La question de Keynes</a></li>
+  <li><a href="#le-nuage-des-175-pays" id="toc-le-nuage-des-175-pays" class="nav-link" data-scroll-target="#le-nuage-des-175-pays">Le nuage des 175 pays</a></li>
+  <li><a href="#lestimation" id="toc-lestimation" class="nav-link" data-scroll-target="#lestimation">L’estimation</a></li>
+  <li><a href="#ce-que-ce-résultat-ne-dit-pas" id="toc-ce-que-ce-résultat-ne-dit-pas" class="nav-link" data-scroll-target="#ce-que-ce-résultat-ne-dit-pas">Ce que ce résultat ne dit pas</a></li>
+  </ul></li>
+  <li><a href="#synthèse-et-exercices" id="toc-synthèse-et-exercices" class="nav-link" data-scroll-target="#synthèse-et-exercices">Synthèse et exercices</a>
+  <ul class="collapse">
+  <li><a href="#toutes-les-formules" id="toc-toutes-les-formules" class="nav-link" data-scroll-target="#toutes-les-formules">Toutes les formules</a></li>
+  <li><a href="#vrai-ou-faux" id="toc-vrai-ou-faux" class="nav-link" data-scroll-target="#vrai-ou-faux">Vrai ou faux&nbsp;?</a></li>
+  <li><a href="#continuer" id="toc-continuer" class="nav-link" data-scroll-target="#continuer">Continuer</a></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">La régression simple</h1>
+</div>
+
+<div>
+  <div class="description">
+    Quelle est la meilleure droite&nbsp;?
+  </div>
+</div>
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<!-- PAGE FABRIQUÉE par outils/preparer.R : ne pas modifier à la main. -->
+<section id="objectifs" class="level3">
+<h3 class="anchored" data-anchor-id="objectifs">Objectifs</h3>
+<div class="cote" data-align="top">
+<div class="cote-col">
+<p>À la fin, vous saurez&nbsp;:</p>
+<ul>
+<li>écrire un modèle et l’<span class="hl">estimer</span> avec une calculatrice&nbsp;;</li>
+<li>écrire le même calcul avec des <span class="hl">matrices</span>&nbsp;;</li>
+<li><span class="hl">tester</span> une pente&nbsp;;</li>
+<li><span class="hl">prévoir</span>, avec une marge d’erreur&nbsp;;</li>
+<li>lire une sortie de R.</li>
+</ul>
+</div>
+<div class="cote-col">
+<div class="enc enc-exbox">
+<div class="enc-titre">
+Fil conducteur
+</div>
+<p>Huit ménages&nbsp;: leur revenu et leurs dépenses alimentaires.</p>
+</div>
+<div class="enc enc-rqbox">
+<div class="enc-titre">
+Prérequis
+</div>
+<p>Moyenne, variance, calcul matriciel (cours d’ADD, S5).</p>
+</div>
+</div>
+</div>
+</section>
+<section id="de-ladd-à-léconométrie" class="level3">
+<h3 class="anchored" data-anchor-id="de-ladd-à-léconométrie">De l’ADD à l’économétrie</h3>
+<div class="t-cadre">
+<table class="t-cours caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: left;"><span class="cy">ADD (S5)</span></th>
+<th style="text-align: left;"><span class="cy">Économétrie (S6)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">But</td>
+<td style="text-align: left;">résumer un tableau</td>
+<td style="text-align: left;">expliquer <span class="math inline">\(y\)</span> par <span class="math inline">\(x\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Variables</td>
+<td style="text-align: left;">toutes égales</td>
+<td style="text-align: left;">une expliquée, une explicative</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(\mX\)</span></td>
+<td style="text-align: left;">les données</td>
+<td style="text-align: left;">une colonne de 1, puis <span class="math inline">\(x\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Transposée</td>
+<td style="text-align: left;"><span class="math inline">\(\mX^{\mathbf{t}}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\mX\tr\)</span> (même opération)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Diviseur</td>
+<td style="text-align: left;"><span class="math inline">\(n\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(n-2\)</span> pour <span class="math inline">\(\hat{\sigma}^{2}\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Résultat</td>
+<td style="text-align: left;">une description</td>
+<td style="text-align: left;">une estimation et des tests</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="pourquoi-une-droite" class="level2">
+<h2 class="anchored" data-anchor-id="pourquoi-une-droite">Pourquoi une droite&nbsp;?</h2>
+<div class="accroche">
+<p>Deux variables, un nuage de points, une question économique.</p>
+</div>
+<section id="la-question" class="level3">
+<h3 class="anchored" data-anchor-id="la-question">La question</h3>
+<div class="enc enc-exbox">
+<div class="enc-titre">
+Huit ménages (données fictives)
+</div>
+<p>Quand le revenu augmente de 1 000 DA, de combien augmentent les dépenses alimentaires&nbsp;?</p>
+</div>
+<div class="t-cadre">
+<table class="t-cours caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Ménage</th>
+<th style="text-align: center;">1</th>
+<th style="text-align: center;">2</th>
+<th style="text-align: center;">3</th>
+<th style="text-align: center;">4</th>
+<th style="text-align: center;">5</th>
+<th style="text-align: center;">6</th>
+<th style="text-align: center;">7</th>
+<th style="text-align: center;">8</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="cc">Revenu <span class="math inline">\(x_{i}\)</span></span></td>
+<td style="text-align: center;">100</td>
+<td style="text-align: center;">120</td>
+<td style="text-align: center;">140</td>
+<td style="text-align: center;">160</td>
+<td style="text-align: center;">180</td>
+<td style="text-align: center;">200</td>
+<td style="text-align: center;">220</td>
+<td style="text-align: center;">240</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="cy">Dépense <span class="math inline">\(y_{i}\)</span></span></td>
+<td style="text-align: center;">92</td>
+<td style="text-align: center;">98</td>
+<td style="text-align: center;">106</td>
+<td style="text-align: center;">112</td>
+<td style="text-align: center;">122</td>
+<td style="text-align: center;">128</td>
+<td style="text-align: center;">134</td>
+<td style="text-align: center;">148</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>En milliers de DA par mois. <span class="math inline">\(x\)</span> est la variable <span class="hc">explicative</span>. <span class="math inline">\(y\)</span> est la variable <span class="hl">expliquée</span>.</p>
+</section>
+<section id="voir-avant-de-calculer" class="level3">
+<h3 class="anchored" data-anchor-id="voir-avant-de-calculer">Voir avant de calculer</h3>
+<div class="bloc-r">
+<div class="figure-r">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="ch02_files/figure-html/unnamed-chunk-3-1.svg" class="img-fluid quarto-figure quarto-figure-center figure-img" width="710"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>Les points montent. Ils sont presque <span class="hl">alignés</span>. On cherche la droite qui passe au plus près.</p>
+</section>
+</section>
+<section id="le-modèle-et-ses-hypothèses" class="level2">
+<h2 class="anchored" data-anchor-id="le-modèle-et-ses-hypothèses">Le modèle et ses hypothèses</h2>
+<div class="accroche">
+<p>Une droite pour la moyenne, une erreur pour tout le reste.</p>
+</div>
+<section id="le-modèle" class="level3">
+<h3 class="anchored" data-anchor-id="le-modèle">Le modèle</h3>
+<div class="eqbox">
+<p><span class="math display">\[
+y_{i}=\underbrace{\cc{\beta_{1}}+\cc{\beta_{2}}\,x_{i}}_{\text{partie expliquée}}+\underbrace{\cp{\varepsilon_{i}}}_{\text{erreur}}
+\]</span></p>
+</div>
+<ul>
+<li><span class="math inline">\(\beta_{1}\)</span>&nbsp;: la <span class="hc">constante</span>. C’est la hauteur de la droite en <span class="coller"><span class="math inline">\(x=0\)</span>.</span></li>
+<li><span class="math inline">\(\beta_{2}\)</span>&nbsp;: la <span class="hc">pente</span>. C’est l’effet d’une unité de <span class="math inline">\(x\)</span> sur la moyenne de <span class="coller"><span class="math inline">\(y\)</span>.</span></li>
+<li><span class="math inline">\(\varepsilon_{i}\)</span>&nbsp;: l’<span class="hp">erreur</span>. Elle contient tout ce que l’on n’observe pas.</li>
+</ul>
+<div class="enc enc-warnbox">
+<div class="enc-titre">
+Deux nombres inconnus
+</div>
+<p>On ne connaîtra jamais <span class="math inline">\(\beta_{1}\)</span> et <span class="coller"><span class="math inline">\(\beta_{2}\)</span>.</span> On peut seulement les <span class="hl">estimer</span>.</p>
+</div>
+</section>
+<section id="la-droite-des-moyennes" class="level3">
+<h3 class="anchored" data-anchor-id="la-droite-des-moyennes">La droite des moyennes</h3>
+<div class="dessin">
+<p><img src="../tikz/be0c4990ec62.svg" class="img-fluid" alt="Schéma du cours"></p>
+</div>
+<p>Pour chaque revenu, les dépenses varient d’un ménage à l’autre. La droite relie les <span class="hc">moyennes</span>.</p>
+</section>
+<section id="erreur-et-résidu-ne-pas-confondre" class="level3">
+<h3 class="anchored" data-anchor-id="erreur-et-résidu-ne-pas-confondre">Erreur et résidu&nbsp;: ne pas confondre</h3>
+<div class="cote" data-align="top">
+<div class="cote-col">
+<div class="enc enc-warnbox">
+<div class="enc-titre">
+L’erreur
+</div>
+<p><span class="math inline">\(\varepsilon_{i}=y_{i}-\beta_{1}-\beta_{2}x_{i}\)</span></p>
+<p>Écart à la <span class="hp">vraie</span> droite. On ne la voit jamais.</p>
+</div>
+</div>
+<div class="cote-col">
+<div class="enc enc-okbox">
+<div class="enc-titre">
+Le résidu
+</div>
+<p><span class="math inline">\(e_{i}=y_{i}-\hat{\beta}_{1}-\hat{\beta}_{2}x_{i}\)</span></p>
+<p>Écart à la droite <span class="hg">estimée</span>. On le calcule.</p>
+</div>
+</div>
+</div>
+<p>Le chapeau <span class="hl">^</span> veut dire « estimé&nbsp;». <span class="math inline">\(\beta_{2}\)</span> est un nombre fixe et inconnu. <span class="math inline">\(\hat{\beta}_{2}\)</span> change avec l’échantillon.</p>
+</section>
+<section id="les-six-hypothèses" class="level3">
+<h3 class="anchored" data-anchor-id="les-six-hypothèses">Les six hypothèses</h3>
+<div class="t-cadre">
+<table class="t-cours caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: left;"><span class="cy">Nom</span></th>
+<th style="text-align: left;"><span class="cy">En mots simples</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="cc">H1</span></td>
+<td style="text-align: left;">linéarité</td>
+<td style="text-align: left;">le vrai modèle est une droite plus une erreur</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="cc">H2</span></td>
+<td style="text-align: left;">exogénéité</td>
+<td style="text-align: left;">l’erreur n’a aucun lien avec <span class="math inline">\(x\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="cc">H3</span></td>
+<td style="text-align: left;">variabilité</td>
+<td style="text-align: left;">les <span class="math inline">\(x_{i}\)</span> ne sont pas tous égaux</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="cc">H4</span></td>
+<td style="text-align: left;">homoscédasticité</td>
+<td style="text-align: left;">la variance de l’erreur est constante</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="cc">H5</span></td>
+<td style="text-align: left;">non-autocorrélation</td>
+<td style="text-align: left;">deux erreurs différentes ne sont pas liées</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="cc">H6</span></td>
+<td style="text-align: left;">normalité</td>
+<td style="text-align: left;">l’erreur suit une loi normale</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="enc enc-warnbox">
+<div class="enc-titre">
+La plus importante&nbsp;: H2
+</div>
+<p>Si elle est fausse, l’estimation vise à côté. Le chapitre 7 lui est consacré.</p>
+</div>
+</section>
+</section>
+<section id="les-moindres-carrés" class="level2">
+<h2 class="anchored" data-anchor-id="les-moindres-carrés">Les moindres carrés</h2>
+<div class="accroche">
+<p>Choisir la droite qui rend la somme des carrés des résidus la plus petite possible.</p>
+</div>
+<section id="lidée" class="level3">
+<h3 class="anchored" data-anchor-id="lidée">L’idée</h3>
+<div class="cote" data-align="top">
+<div class="cote-col">
+<div class="bloc-r">
+<div class="figure-r">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="ch02_files/figure-html/unnamed-chunk-4-1.svg" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:100.0%"></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+<div class="cote-col">
+<p>Chaque résidu donne un <span class="hp">carré</span>.</p>
+<p>On choisit la droite qui rend la <span class="hl">surface totale</span> la plus petite&nbsp;:</p>
+<p><span class="math display">\[
+\min_{b_{1},\,b_{2}}\ \sum_{i=1}^{n}(y_{i}-b_{1}-b_{2}x_{i})^{2}
+\]</span></p>
+<p>Pourquoi des carrés&nbsp;? Un écart de <span class="math inline">\(+5\)</span> et un écart de <span class="math inline">\(-5\)</span> ne doivent pas se compenser.</p>
+</div>
+</div>
+</section>
+<section id="les-deux-équations-normales" class="level3">
+<h3 class="anchored" data-anchor-id="les-deux-équations-normales">Les deux équations normales</h3>
+<p>On dérive par rapport à <span class="math inline">\(b_{1}\)</span> et à <span class="coller"><span class="math inline">\(b_{2}\)</span>.</span> On annule&nbsp;:</p>
+<div class="eqbox">
+<p><span class="math display">\[
+\sum_{i}e_{i}=0\qquad\text{et}\qquad \sum_{i}x_{i}\,e_{i}=0
+\]</span></p>
+</div>
+<p>On développe. C’est un système de deux équations à deux inconnues&nbsp;: <span class="math display">\[
+\left\{\begin{aligned}
+n\,\hat{\beta}_{1}+\hat{\beta}_{2}\textstyle\sum x_{i}&amp;=\textstyle\sum y_{i}\\
+\hat{\beta}_{1}\textstyle\sum x_{i}+\hat{\beta}_{2}\textstyle\sum x_{i}^{2}&amp;=\textstyle\sum x_{i}y_{i}
+\end{aligned}\right.
+\]</span></p>
+</section>
+<section id="la-solution" class="level3">
+<h3 class="anchored" data-anchor-id="la-solution">La solution</h3>
+<div class="eqbox">
+<p><span class="math display">\[
+\hat{\beta}_{2}=\frac{\sum(x_{i}-\bar{x})(y_{i}-\bar{y})}{\sum(x_{i}-\bar{x})^{2}}=\frac{S_{xy}}{S_{xx}}
+\qquad\qquad
+\hat{\beta}_{1}=\bar{y}-\hat{\beta}_{2}\,\bar{x}
+\]</span></p>
+</div>
+<ul>
+<li>La pente a le <span class="hl">signe de la covariance</span>.</li>
+<li>Il faut <span class="math inline">\(S_{xx}&gt;0\)</span>&nbsp;: c’est l’hypothèse H3.</li>
+<li>La droite passe toujours par le <span class="hl">point moyen</span> <span class="coller"><span class="math inline">\((\bar{x},\bar{y})\)</span>.</span></li>
+</ul>
+</section>
+<section id="à-la-main-le-tableau" class="level3">
+<h3 class="anchored" data-anchor-id="à-la-main-le-tableau">À la main&nbsp;: le tableau</h3>
+<div class="t-cadre">
+<table class="t-cours caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: center;"><span class="math inline">\(i\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(x_{i}\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(y_{i}\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(x_{i}-\bar{x}\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(y_{i}-\bar{y}\)</span></th>
+<th style="text-align: right;">produit</th>
+<th style="text-align: right;"><span class="math inline">\((x_{i}-\bar{x})^{2}\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">1</td>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">92</td>
+<td style="text-align: right;"><span class="math inline">\(-70\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-25{,}5\)</span></td>
+<td style="text-align: right;">1 785</td>
+<td style="text-align: right;">4 900</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">2</td>
+<td style="text-align: right;">120</td>
+<td style="text-align: right;">98</td>
+<td style="text-align: right;"><span class="math inline">\(-50\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-19{,}5\)</span></td>
+<td style="text-align: right;">975</td>
+<td style="text-align: right;">2 500</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">3</td>
+<td style="text-align: right;">140</td>
+<td style="text-align: right;">106</td>
+<td style="text-align: right;"><span class="math inline">\(-30\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-11{,}5\)</span></td>
+<td style="text-align: right;">345</td>
+<td style="text-align: right;">900</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">4</td>
+<td style="text-align: right;">160</td>
+<td style="text-align: right;">112</td>
+<td style="text-align: right;"><span class="math inline">\(-10\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-5{,}5\)</span></td>
+<td style="text-align: right;">55</td>
+<td style="text-align: right;">100</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">5</td>
+<td style="text-align: right;">180</td>
+<td style="text-align: right;">122</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">4,5</td>
+<td style="text-align: right;">45</td>
+<td style="text-align: right;">100</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">6</td>
+<td style="text-align: right;">200</td>
+<td style="text-align: right;">128</td>
+<td style="text-align: right;">30</td>
+<td style="text-align: right;">10,5</td>
+<td style="text-align: right;">315</td>
+<td style="text-align: right;">900</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">7</td>
+<td style="text-align: right;">220</td>
+<td style="text-align: right;">134</td>
+<td style="text-align: right;">50</td>
+<td style="text-align: right;">16,5</td>
+<td style="text-align: right;">825</td>
+<td style="text-align: right;">2 500</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">8</td>
+<td style="text-align: right;">240</td>
+<td style="text-align: right;">148</td>
+<td style="text-align: right;">70</td>
+<td style="text-align: right;">30,5</td>
+<td style="text-align: right;">2 135</td>
+<td style="text-align: right;">4 900</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;"><span class="math inline">\(\sum\)</span></td>
+<td style="text-align: right;">1 360</td>
+<td style="text-align: right;">940</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;"><span class="cy">6 480</span></td>
+<td style="text-align: right;"><span class="cy">16 800</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><span class="math inline">\(\bar{x}=1\,360/8=170\)</span> et <span class="coller"><span class="math inline">\(\bar{y}=940/8=117{,}5\)</span>.</span></p>
+</section>
+<section id="à-la-main-les-coefficients" class="level3">
+<h3 class="anchored" data-anchor-id="à-la-main-les-coefficients">À la main&nbsp;: les coefficients</h3>
+<div class="eqbox">
+<p><span class="math display">\[
+\hat{\beta}_{2}=\frac{6\,480}{16\,800}=\cy{0{,}3857}\qquad
+\hat{\beta}_{1}=117{,}5-0{,}3857\times 170=\cy{51{,}93}
+\]</span></p>
+</div>
+<div class="enc enc-okbox">
+<div class="enc-titre">
+La droite estimée
+</div>
+<p><span class="math inline">\(\hat{y}_{i}=51{,}93+0{,}3857\,x_{i}\)</span></p>
+</div>
+<div class="enc enc-exbox">
+<div class="enc-titre">
+Lecture économique
+</div>
+<p>Un ménage qui gagne <span class="hl">1 000 DA</span> de plus dépense en moyenne <span class="hl">386 DA</span> de plus en alimentation.</p>
+</div>
+</section>
+<section id="la-même-chose-avec-des-matrices" class="level3">
+<h3 class="anchored" data-anchor-id="la-même-chose-avec-des-matrices">La même chose avec des matrices</h3>
+<p><span class="math display">\[
+\underbrace{\begin{pmatrix}92\\98\\ \vdots\\148\end{pmatrix}}_{\vy\ (8\times 1)}
+=\underbrace{\begin{pmatrix}\cc{1}&amp;100\\ \cc{1}&amp;120\\ \vdots&amp;\vdots\\ \cc{1}&amp;240\end{pmatrix}}_{\mX\ (8\times 2)}
+\underbrace{\begin{pmatrix}\beta_{1}\\ \beta_{2}\end{pmatrix}}_{\vbeta}
++\underbrace{\begin{pmatrix}\varepsilon_{1}\\ \varepsilon_{2}\\ \vdots\\ \varepsilon_{8}\end{pmatrix}}_{\veps}
+\]</span></p>
+<p>La colonne de <span class="hc">1</span> porte la constante. Les équations normales deviennent&nbsp;:</p>
+<div class="eqbox">
+<p><span class="math display">\[
+\mX\tr\mX\,\hat{\vbeta}=\mX\tr\vy\qquad\Longrightarrow\qquad \hat{\vbeta}=(\mX\tr\mX)^{-1}\mX\tr\vy
+\]</span></p>
+</div>
+</section>
+<section id="étape-1-les-deux-produits" class="level3">
+<h3 class="anchored" data-anchor-id="étape-1-les-deux-produits">Étape 1&nbsp;: les deux produits</h3>
+<p><span class="math display">\[
+\mX\tr\mX=\begin{pmatrix}n&amp;\sum x_{i}\\ \sum x_{i}&amp;\sum x_{i}^{2}\end{pmatrix}
+=\begin{pmatrix}8&amp;1\,360\\1\,360&amp;248\,000\end{pmatrix}
+\]</span></p>
+<p><span class="math display">\[
+\mX\tr\vy=\begin{pmatrix}\sum y_{i}\\ \sum x_{i}y_{i}\end{pmatrix}
+=\begin{pmatrix}940\\166\,280\end{pmatrix}
+\]</span></p>
+<div class="enc enc-okbox">
+<div class="enc-titre">
+Contrôle
+</div>
+<p>Le déterminant est <span class="coller"><span class="math inline">\(8\times 248\,000-1\,360^{2}=134\,400\)</span>.</span> C’est bien <span class="coller"><span class="math inline">\(n\,S_{xx}=8\times 16\,800\)</span>.</span></p>
+</div>
+</section>
+<section id="étape-2-linverse-puis-le-produit" class="level3">
+<h3 class="anchored" data-anchor-id="étape-2-linverse-puis-le-produit">Étape 2&nbsp;: l’inverse, puis le produit</h3>
+<p>On <span class="hl">échange</span> la diagonale, on <span class="hp">change le signe</span> des autres termes, on <span class="hc">divise</span> par le déterminant&nbsp;:</p>
+<p><span class="math display">\[
+(\mX\tr\mX)^{-1}=\frac{1}{\cc{134\,400}}\begin{pmatrix}\cy{248\,000}&amp;\cp{-1\,360}\\ \cp{-1\,360}&amp;\cy{8}\end{pmatrix}
+\]</span></p>
+<p><span class="math display">\[
+\hat{\vbeta}=\frac{1}{134\,400}\begin{pmatrix}248\,000&amp;-1\,360\\-1\,360&amp;8\end{pmatrix}\begin{pmatrix}940\\166\,280\end{pmatrix}
+=\begin{pmatrix}\cy{51{,}93}\\ \cy{0{,}3857}\end{pmatrix}
+\]</span></p>
+<p>Le résultat est le même. Cette écriture servira pour <span class="hl">plusieurs</span> variables, au chapitre 3.</p>
+</section>
+<section id="une-projection-comme-en-acp" class="level3">
+<h3 class="anchored" data-anchor-id="une-projection-comme-en-acp">Une projection, comme en ACP</h3>
+<div class="cote" data-align="top">
+<div class="cote-col">
+<div class="dessin">
+<p><img src="../tikz/f6703aa004dc.svg" class="img-fluid" alt="Schéma du cours"></p>
+</div>
+</div>
+<div class="cote-col">
+<ul>
+<li>En ACP, on projetait les <span class="hc">individus</span> sur un plan.</li>
+<li>Ici, on projette le vecteur <span class="math inline">\(\vy\)</span> sur le plan formé par les colonnes de <span class="coller"><span class="math inline">\(\mX\)</span>.</span></li>
+<li>Le résidu <span class="math inline">\(\ve\)</span> est <span class="hp">perpendiculaire</span> à ce plan&nbsp;: <span class="coller"><span class="math inline">\(\mX\tr\ve=\mathbf{0}\)</span>.</span></li>
+</ul>
+</div>
+</div>
+<div class="enc enc-defbox">
+<div class="enc-titre">
+Une seule idée
+</div>
+<p>Les équations normales disent&nbsp;: le résidu est à angle droit avec <span class="coller"><span class="math inline">\(\mX\)</span>.</span></p>
+</div>
+<div class="labo-lien">
+<div class="labo" data-outil="carres"></div>
+</div>
+</section>
+</section>
+<section id="les-résidus-et-la-variance" class="level2">
+<h2 class="anchored" data-anchor-id="les-résidus-et-la-variance">Les résidus et la variance</h2>
+<div class="accroche">
+<p>Mesurer ce que la droite n’explique pas.</p>
+</div>
+<section id="les-résidus-des-huit-ménages" class="level3">
+<h3 class="anchored" data-anchor-id="les-résidus-des-huit-ménages">Les résidus des huit ménages</h3>
+<div class="t-cadre">
+<table class="t-cours caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;"><span class="math inline">\(i\)</span></th>
+<th style="text-align: right;">1</th>
+<th style="text-align: right;">2</th>
+<th style="text-align: right;">3</th>
+<th style="text-align: right;">4</th>
+<th style="text-align: right;">5</th>
+<th style="text-align: right;">6</th>
+<th style="text-align: right;">7</th>
+<th style="text-align: right;">8</th>
+<th style="text-align: right;"><span class="math inline">\(\sum\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(y_{i}\)</span></td>
+<td style="text-align: right;">92</td>
+<td style="text-align: right;">98</td>
+<td style="text-align: right;">106</td>
+<td style="text-align: right;">112</td>
+<td style="text-align: right;">122</td>
+<td style="text-align: right;">128</td>
+<td style="text-align: right;">134</td>
+<td style="text-align: right;">148</td>
+<td style="text-align: right;">940</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="cc"><span class="math inline">\(\hat{y}_{i}\)</span></span></td>
+<td style="text-align: right;">90,5</td>
+<td style="text-align: right;">98,2</td>
+<td style="text-align: right;">105,9</td>
+<td style="text-align: right;">113,6</td>
+<td style="text-align: right;">121,4</td>
+<td style="text-align: right;">129,1</td>
+<td style="text-align: right;">136,8</td>
+<td style="text-align: right;">144,5</td>
+<td style="text-align: right;">940</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="cp"><span class="math inline">\(e_{i}\)</span></span></td>
+<td style="text-align: right;">1,5</td>
+<td style="text-align: right;"><span class="math inline">\(-0{,}2\)</span></td>
+<td style="text-align: right;">0,1</td>
+<td style="text-align: right;"><span class="math inline">\(-1{,}6\)</span></td>
+<td style="text-align: right;">0,6</td>
+<td style="text-align: right;"><span class="math inline">\(-1{,}1\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-2{,}8\)</span></td>
+<td style="text-align: right;">3,5</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(e_{i}^{2}\)</span></td>
+<td style="text-align: right;">2,25</td>
+<td style="text-align: right;">0,05</td>
+<td style="text-align: right;">0,01</td>
+<td style="text-align: right;">2,70</td>
+<td style="text-align: right;">0,41</td>
+<td style="text-align: right;">1,15</td>
+<td style="text-align: right;">7,76</td>
+<td style="text-align: right;">12,25</td>
+<td style="text-align: right;"><span class="cy">26,57</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+<ul>
+<li>La somme des résidus est <span class="hl">nulle</span>. C’est toujours vrai avec une constante.</li>
+<li>La somme de leurs carrés est <span class="coller"><span class="math inline">\(\SCR=26{,}57\)</span>.</span></li>
+<li>Une somme nulle ne prouve <span class="hp">pas</span> que le modèle est bon.</li>
+</ul>
+</section>
+<section id="la-variance-de-lerreur" class="level3">
+<h3 class="anchored" data-anchor-id="la-variance-de-lerreur">La variance de l’erreur</h3>
+<div class="eqbox">
+<p><span class="math display">\[
+\hat{\sigma}^{2}=\frac{\SCR}{n-2}=\frac{26{,}57}{8-2}=4{,}43\qquad \hat{\sigma}=\cy{2{,}10}
+\]</span></p>
+</div>
+<p>Les dépenses s’écartent de la droite d’environ <span class="hl">2 100 DA</span>.</p>
+<div class="enc enc-defbox">
+<div class="enc-titre">
+Pourquoi n − 2&nbsp;?
+</div>
+<p>On a déjà utilisé les données pour calculer <span class="hl">deux</span> coefficients. Il reste <span class="math inline">\(8-2=6\)</span> <span class="hc">degrés de liberté</span> (informations libres).</p>
+</div>
+</section>
+<section id="la-précision-des-coefficients" class="level3">
+<h3 class="anchored" data-anchor-id="la-précision-des-coefficients">La précision des coefficients</h3>
+<div class="eqbox">
+<p><span class="math display">\[
+\widehat{\Var}(\hat{\vbeta})=\hat{\sigma}^{2}(\mX\tr\mX)^{-1}
+\qquad\qquad
+\se(\hat{\beta}_{2})=\frac{\hat{\sigma}}{\sqrt{S_{xx}}}
+\]</span></p>
+</div>
+<p><span class="math display">\[
+\se(\hat{\beta}_{2})=\frac{2{,}104}{\sqrt{16\,800}}=\cy{0{,}0162}
+\]</span></p>
+<p>L’<span class="hl">erreur-type</span> (l’écart-type estimé) est petite dans trois cas&nbsp;:</p>
+<ul>
+<li>les points sont <span class="hg">proches</span> de la droite&nbsp;;</li>
+<li>les revenus sont très <span class="hg">différents</span> entre eux&nbsp;;</li>
+<li>il y a <span class="hg">beaucoup</span> d’observations.</li>
+</ul>
+</section>
+<section id="le-théorème-de-gaussmarkov" class="level3">
+<h3 class="anchored" data-anchor-id="le-théorème-de-gaussmarkov">Le théorème de Gauss–Markov</h3>
+<div class="enc enc-thmbox">
+<div class="enc-titre">
+Théorème
+</div>
+<p>Sous les hypothèses H1 à H5, les moindres carrés ont la <span class="hl">plus petite variance</span> parmi tous les estimateurs <span class="hl">linéaires et sans biais</span>.</p>
+</div>
+<ul>
+<li><span class="hc">Sans biais</span>&nbsp;: en moyenne, sur beaucoup d’échantillons, on tombe juste.</li>
+<li><span class="hc">Plus petite variance</span>&nbsp;: les estimations sont les moins dispersées.</li>
+</ul>
+<div class="enc enc-warnbox">
+<div class="enc-titre">
+Ce que le théorème ne dit pas
+</div>
+<p>Il ne dit pas que <span class="hp">votre</span> estimation est exacte. Il parle de la méthode, pas d’un échantillon.</p>
+</div>
+</section>
+</section>
+<section id="la-qualité-de-lajustement" class="level2">
+<h2 class="anchored" data-anchor-id="la-qualité-de-lajustement">La qualité de l’ajustement</h2>
+<div class="accroche">
+<p>Quelle part des différences la droite explique-t-elle&nbsp;?</p>
+</div>
+<section id="couper-la-variation-en-deux" class="level3">
+<h3 class="anchored" data-anchor-id="couper-la-variation-en-deux">Couper la variation en deux</h3>
+<div class="eqbox">
+<p><span class="math display">\[
+\underbrace{\sum(y_{i}-\bar{y})^{2}}_{\SCT\ =\ 2\,526}
+=\underbrace{\sum(\hat{y}_{i}-\bar{y})^{2}}_{\SCE\ =\ 2\,499{,}43}
++\underbrace{\sum e_{i}^{2}}_{\SCR\ =\ 26{,}57}
+\]</span></p>
+</div>
+<div class="dessin">
+<p><img src="../tikz/c0209fd9a4b1.svg" class="img-fluid" alt="Schéma du cours"></p>
+</div>
+<div class="eqbox">
+<p><span class="math display">\[
+R^{2}=\frac{\SCE}{\SCT}=1-\frac{\SCR}{\SCT}=1-\frac{26{,}57}{2\,526}=\cy{0{,}989}
+\]</span></p>
+</div>
+</section>
+<section id="bien-lire-le-r²" class="level3">
+<h3 class="anchored" data-anchor-id="bien-lire-le-r²">Bien lire le R²</h3>
+<div class="cote" data-align="top">
+<div class="cote-col">
+<div class="enc enc-okbox">
+<div class="enc-titre">
+Ce qu’il dit
+</div>
+<p>La part des différences de <span class="math inline">\(y\)</span> que la droite explique, <span class="hg">dans cet échantillon</span>.</p>
+<p>Il est entre 0 et 1.</p>
+</div>
+</div>
+<div class="cote-col">
+<div class="enc enc-warnbox">
+<div class="enc-titre">
+Ce qu’il ne dit pas
+</div>
+<ul>
+<li>que <span class="math inline">\(x\)</span> <span class="hp">cause</span> <span class="math inline">\(y\)</span>&nbsp;;</li>
+<li>que les hypothèses sont vraies&nbsp;;</li>
+<li>que la prévision sera bonne.</li>
+</ul>
+</div>
+</div>
+</div>
+<p>Un <span class="math inline">\(R^{2}\)</span> de 0,99 est <span class="hl">rare</span>. Avec de vrais ménages, 0,20 ou 0,30 est déjà courant.</p>
+</section>
+</section>
+<section id="tests-et-intervalles" class="level2">
+<h2 class="anchored" data-anchor-id="tests-et-intervalles">Tests et intervalles</h2>
+<div class="accroche">
+<p>La pente est-elle vraiment différente de zéro, ou est-ce le hasard&nbsp;?</p>
+</div>
+<section id="le-test-de-student" class="level3">
+<h3 class="anchored" data-anchor-id="le-test-de-student">Le test de Student</h3>
+<p>Le revenu compte-t-il&nbsp;? On teste <span class="math inline">\(H_{0}:\beta_{2}=0\)</span> contre <span class="coller"><span class="math inline">\(H_{1}:\beta_{2}\neq 0\)</span>.</span></p>
+<div class="eqbox">
+<p><span class="math display">\[
+t=\frac{\hat{\beta}_{2}-0}{\se(\hat{\beta}_{2})}=\frac{0{,}3857}{0{,}01624}=\cy{23{,}8}
+\]</span></p>
+</div>
+<ul>
+<li>On compare à la <span class="hc">valeur critique</span> <span class="coller"><span class="math inline">\(t_{0{,}975}(6)=2{,}447\)</span>.</span></li>
+<li><span class="math inline">\(23{,}8&gt;2{,}447\)</span>&nbsp;: on <span class="hl">rejette</span> <span class="coller"><span class="math inline">\(H_{0}\)</span>.</span></li>
+</ul>
+<div class="enc enc-exbox">
+<div class="enc-titre">
+Conclusion en mots
+</div>
+<p>Au seuil de 5&nbsp;%, les dépenses alimentaires sont liées au revenu.</p>
+</div>
+</section>
+<section id="lire-la-décision-sur-un-dessin" class="level3">
+<h3 class="anchored" data-anchor-id="lire-la-décision-sur-un-dessin">Lire la décision sur un dessin</h3>
+<div class="bloc-r">
+<div class="figure-r">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="ch02_files/figure-html/unnamed-chunk-5-1.svg" class="img-fluid quarto-figure quarto-figure-center figure-img" width="729"></p>
+</figure>
+</div>
+</div>
+</div>
+<ul>
+<li>Si <span class="math inline">\(H_{0}\)</span> est vraie, <span class="math inline">\(t\)</span> tombe en zone <span class="hp">rose</span> 5 fois sur 100.</li>
+<li>Notre <span class="math inline">\(t=23{,}8\)</span> est très loin, hors du dessin.</li>
+<li>La <span class="hl">valeur-p</span>&nbsp;: probabilité, sous <span class="coller"><span class="math inline">\(H_{0}\)</span>,</span> d’un <span class="math inline">\(t\)</span> au moins aussi extrême.</li>
+</ul>
+</section>
+<section id="tester-une-autre-valeur" class="level3">
+<h3 class="anchored" data-anchor-id="tester-une-autre-valeur">Tester une autre valeur</h3>
+<p>Un collègue affirme&nbsp;: « la moitié de chaque dinar gagné va à l’alimentation&nbsp;». Donc <span class="coller"><span class="math inline">\(H_{0}:\beta_{2}=0{,}5\)</span>.</span></p>
+<div class="eqbox">
+<p><span class="math display">\[
+t=\frac{0{,}3857-0{,}5}{0{,}01624}=\cp{-7{,}04}
+\]</span></p>
+</div>
+<p><span class="math inline">\(7{,}04&gt;2{,}447\)</span>&nbsp;: on <span class="hl">rejette</span> aussi. La pente est inférieure à 0,5.</p>
+<div class="enc enc-warnbox">
+<div class="enc-titre">
+Deux phrases à bien dire
+</div>
+<p>« On ne rejette pas <span class="math inline">\(H_{0}\)</span>&nbsp;»&nbsp;: <span class="hg">correct</span>. « On accepte <span class="math inline">\(H_{0}\)</span>&nbsp;»&nbsp;: <span class="hp">faux</span>.</p>
+</div>
+</section>
+<section id="lintervalle-de-confiance" class="level3">
+<h3 class="anchored" data-anchor-id="lintervalle-de-confiance">L’intervalle de confiance</h3>
+<div class="eqbox">
+<p><span class="math display">\[
+\hat{\beta}_{2}\pm t_{0{,}975}(6)\,\se(\hat{\beta}_{2})
+\]</span> <span class="math display">\[
+0{,}3857\pm 2{,}447\times 0{,}01624=[\,\cy{0{,}346}\,;\,\cy{0{,}425}\,]
+\]</span></p>
+</div>
+<ul>
+<li><span class="math inline">\(0\)</span> et <span class="math inline">\(0{,}5\)</span> sont <span class="hp">dehors</span>&nbsp;: les deux tests rejettent.</li>
+<li>L’intervalle contient toutes les valeurs que le test <span class="hg">ne rejette pas</span>.</li>
+</ul>
+<div class="enc enc-defbox">
+<div class="enc-titre">
+Que veut dire 95&nbsp;%&nbsp;?
+</div>
+<p>Si l’on répétait l’enquête, 95 intervalles sur 100 contiendraient la vraie pente. On ne sait pas si le nôtre en fait partie.</p>
+</div>
+</section>
+</section>
+<section id="la-prévision" class="level2">
+<h2 class="anchored" data-anchor-id="la-prévision">La prévision</h2>
+<div class="accroche">
+<p>Prévoir une moyenne n’est pas prévoir un ménage.</p>
+</div>
+<section id="prévoir-pour-un-revenu-de-200" class="level3">
+<h3 class="anchored" data-anchor-id="prévoir-pour-un-revenu-de-200">Prévoir pour un revenu de 200</h3>
+<p>La droite donne <span class="coller"><span class="math inline">\(\hat{y}_{0}=51{,}93+0{,}3857\times 200=\cy{129{,}07}\)</span>.</span></p>
+<p>On calcule <span class="coller"><span class="math inline">\(h_{0}=\dfrac{1}{8}+\dfrac{(200-170)^{2}}{16\,800}=0{,}1786\)</span>.</span></p>
+<div class="t-cadre">
+<table class="t-cours caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;"><span class="cy">On prévoit</span></th>
+<th style="text-align: left;"><span class="cy">Marge</span></th>
+<th style="text-align: left;"><span class="cy">Intervalle à 95&nbsp;%</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">la <span class="cc">moyenne</span> des ménages</td>
+<td style="text-align: left;"><span class="math inline">\(2{,}447\,\hat{\sigma}\sqrt{0{,}1786}=2{,}18\)</span></td>
+<td style="text-align: left;"><span class="math inline">\([\,126{,}9\,;\,131{,}2\,]\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="cp">un</span> ménage</td>
+<td style="text-align: left;"><span class="math inline">\(2{,}447\,\hat{\sigma}\sqrt{\cp {1}+0{,}1786}=5{,}59\)</span></td>
+<td style="text-align: left;"><span class="math inline">\([\,123{,}5\,;\,134{,}7\,]\)</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Le <span class="hp">1</span> en plus est l’erreur propre à chaque ménage. Elle reste toujours.</p>
+</section>
+<section id="les-deux-bandes" class="level3">
+<h3 class="anchored" data-anchor-id="les-deux-bandes">Les deux bandes</h3>
+<div class="bloc-r">
+<div class="figure-r">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="ch02_files/figure-html/unnamed-chunk-6-1.svg" class="img-fluid quarto-figure quarto-figure-center figure-img" width="710"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>Bande foncée&nbsp;: la <span class="hc">moyenne</span>. Bande claire&nbsp;: <span class="hl">un ménage</span>. On prévoit mieux près du centre, et <span class="hp">jamais loin des données</span>.</p>
+</section>
+</section>
+<section id="les-mêmes-calculs-avec-r" class="level2">
+<h2 class="anchored" data-anchor-id="les-mêmes-calculs-avec-r">Les mêmes calculs avec R</h2>
+<div class="accroche">
+<p>Nous connaissons déjà les réponses&nbsp;: R les vérifie.</p>
+</div>
+<section id="les-matrices-en-r" class="level3">
+<h3 class="anchored" data-anchor-id="les-matrices-en-r">Les matrices en R</h3>
+<div class="bloc-r">
+<div class="r-code">
+<div class="r-nom">
+ch02_01_matrices.R
+</div>
+<div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>men <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"data/menages8.csv"</span>)</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>y <span class="ot">&lt;-</span> men<span class="sc">$</span>depense</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>X <span class="ot">&lt;-</span> <span class="fu">cbind</span>(<span class="dv">1</span>, men<span class="sc">$</span>revenu)</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>A <span class="ot">&lt;-</span> <span class="fu">t</span>(X) <span class="sc">%*%</span> X       <span class="co"># X'X</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>A</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>b <span class="ot">&lt;-</span> <span class="fu">solve</span>(A) <span class="sc">%*%</span> <span class="fu">t</span>(X) <span class="sc">%*%</span> y</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">drop</span>(b), <span class="dv">4</span>)     <span class="co"># coefficients</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>e <span class="ot">&lt;-</span> y <span class="sc">-</span> X <span class="sc">%*%</span> b      <span class="co"># residus</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>s2 <span class="ot">&lt;-</span> <span class="fu">sum</span>(e<span class="sc">^</span><span class="dv">2</span>) <span class="sc">/</span> (<span class="dv">8</span> <span class="sc">-</span> <span class="dv">2</span>)</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(s2, <span class="dv">3</span>)</span></code><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<div class="r-sortie">
+<div class="r-nom">
+R répond
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>     [,1]   [,2]
+[1,]    8   1360
+[2,] 1360 248000
+[1] 51.9286  0.3857
+[1] 4.429</code></pre>
+</div>
+</div>
+</div>
+<p>On retrouve <span class="hl">51,93</span>, <span class="hl">0,3857</span> et <span class="coller"><span class="math inline">\(\hat{\sigma}^{2}=4{,}43\)</span>.</span></p>
+</section>
+<section id="une-seule-commande-lm" class="level3">
+<h3 class="anchored" data-anchor-id="une-seule-commande-lm">Une seule commande&nbsp;: lm()</h3>
+<div class="bloc-r">
+<div class="r-code">
+<div class="r-nom">
+ch02_02_lm.R
+</div>
+<div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>modele <span class="ot">&lt;-</span> <span class="fu">lm</span>(depense <span class="sc">~</span> revenu, <span class="at">data =</span> men)</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">summary</span>(modele)<span class="sc">$</span>coefficients, <span class="dv">4</span>)</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">confint</span>(modele), <span class="dv">3</span>)</span></code><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<div class="r-sortie">
+<div class="r-nom">
+R répond
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>            Estimate Std. Error t value Pr(&gt;|t|)
+(Intercept)  51.9286     2.8586 18.1655        0
+revenu        0.3857     0.0162 23.7568        0
+             2.5 % 97.5 %
+(Intercept) 44.934 58.923
+revenu       0.346  0.425</code></pre>
+</div>
+</div>
+</div>
+<ul>
+<li><code>Estimate</code>&nbsp;: <span class="coller"><span class="math inline">\(\hat{\beta}_{j}\)</span>.</span> <code>Std. Error</code>&nbsp;: son <span class="hl">erreur-type</span>.</li>
+<li><code>t value</code>&nbsp;: le test de <span class="coller"><span class="math inline">\(\beta_{j}=0\)</span>.</span> <code>Pr(&gt;|t|)</code>&nbsp;: la <span class="hl">valeur-p</span>.</li>
+</ul>
+</section>
+<section id="la-prévision-avec-r" class="level3">
+<h3 class="anchored" data-anchor-id="la-prévision-avec-r">La prévision avec R</h3>
+<div class="bloc-r">
+<div class="r-code">
+<div class="r-nom">
+ch02_03_prevision.R
+</div>
+<div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>nouveau <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">revenu =</span> <span class="dv">200</span>)</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="fu">predict</span>(modele, nouveau, <span class="at">interval =</span> <span class="st">"confidence"</span>)  <span class="co"># moyenne</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="fu">predict</span>(modele, nouveau, <span class="at">interval =</span> <span class="st">"prediction"</span>)  <span class="co"># un menage</span></span></code><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<div class="r-sortie">
+<div class="r-nom">
+R répond
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>       fit      lwr      upr
+1 129.0714 126.8954 131.2474
+       fit      lwr      upr
+1 129.0714 123.4812 134.6616</code></pre>
+</div>
+</div>
+</div>
+<div class="enc enc-warnbox">
+<div class="enc-titre">
+Le piège
+</div>
+<p>Sans l’argument <code>interval</code>, R donne un seul nombre, sans marge d’erreur.</p>
+</div>
+</section>
+</section>
+<section id="données-réelles-175-pays" class="level2">
+<h2 class="anchored" data-anchor-id="données-réelles-175-pays">Données réelles&nbsp;: 175 pays</h2>
+<div class="accroche">
+<p>Keynes avait-il raison&nbsp;? La consommation et le revenu dans le monde, en 2019.</p>
+</div>
+<section id="la-question-de-keynes" class="level3">
+<h3 class="anchored" data-anchor-id="la-question-de-keynes">La question de Keynes</h3>
+<div class="enc enc-defbox">
+<div class="enc-titre">
+Deux affirmations (1936)
+</div>
+<ul>
+<li>La consommation augmente avec le revenu, mais d’un montant plus petit&nbsp;: <span class="coller"><span class="math inline">\(0&lt;\beta_{2}&lt;1\)</span>.</span></li>
+<li>La part consommée baisse quand le revenu monte&nbsp;: <span class="coller"><span class="math inline">\(\beta_{1}&gt;0\)</span>.</span></li>
+</ul>
+</div>
+<ul>
+<li><span class="hc">Données</span>&nbsp;: 175 pays, Penn World Table, 2019.</li>
+<li><span class="math inline">\(x\)</span>&nbsp;: PIB par habitant. <span class="math inline">\(y\)</span>&nbsp;: consommation par habitant.</li>
+<li><span class="hc">Unité</span>&nbsp;: milliers de dollars, en parité de pouvoir d’achat (prix comparables).</li>
+</ul>
+</section>
+<section id="le-nuage-des-175-pays" class="level3">
+<h3 class="anchored" data-anchor-id="le-nuage-des-175-pays">Le nuage des 175 pays</h3>
+<div class="bloc-r">
+<div class="figure-r">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="ch02_files/figure-html/unnamed-chunk-10-1.svg" class="img-fluid quarto-figure quarto-figure-center figure-img" width="710"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>Le nuage <span class="hp">s’ouvre</span> vers la droite&nbsp;: les pays riches sont plus dispersés.</p>
+</section>
+<section id="lestimation" class="level3">
+<h3 class="anchored" data-anchor-id="lestimation">L’estimation</h3>
+<div class="bloc-r">
+<div class="r-code">
+<div class="r-nom">
+ch02_04_monde.R
+</div>
+<div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>monde <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"data/pays_2019.csv"</span>)</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>m <span class="ot">&lt;-</span> <span class="fu">lm</span>(conso_hab <span class="sc">~</span> pib_hab, <span class="at">data =</span> monde)</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">summary</span>(m)<span class="sc">$</span>coefficients, <span class="dv">3</span>)</span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">c</span>(<span class="at">R2 =</span> <span class="fu">summary</span>(m)<span class="sc">$</span>r.squared, <span class="at">sigma =</span> <span class="fu">sigma</span>(m)), <span class="dv">3</span>)</span></code><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<div class="r-sortie">
+<div class="r-nom">
+R répond
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>            Estimate Std. Error t value Pr(&gt;|t|)
+(Intercept)    4.089      0.590   6.935        0
+pib_hab        0.525      0.019  27.745        0
+   R2 sigma 
+0.817 5.477 </code></pre>
+</div>
+</div>
+</div>
+<div class="enc enc-okbox">
+<div class="enc-titre">
+Lecture
+</div>
+<p>Pente entre 0 et 1, constante positive&nbsp;: <span class="hl">compatible</span> avec Keynes.</p>
+</div>
+</section>
+<section id="ce-que-ce-résultat-ne-dit-pas" class="level3">
+<h3 class="anchored" data-anchor-id="ce-que-ce-résultat-ne-dit-pas">Ce que ce résultat ne dit pas</h3>
+<div class="enc enc-warnbox">
+<div class="enc-titre">
+Trois limites
+</div>
+<ol type="1">
+<li>On compare des <span class="hl">pays</span>. On ne suit pas un pays dans le temps.</li>
+<li>D’autres causes agissent sur le revenu <span class="hl">et</span> sur la consommation.</li>
+<li>Le nuage s’ouvre&nbsp;: l’hypothèse H4 est douteuse. Les erreurs-types sont donc <span class="hp">provisoires</span>.</li>
+</ol>
+</div>
+<p>Le chapitre 4 apprend à tester H4 et à corriger les erreurs-types.</p>
+</section>
+</section>
+<section id="synthèse-et-exercices" class="level2">
+<h2 class="anchored" data-anchor-id="synthèse-et-exercices">Synthèse et exercices</h2>
+<div class="accroche">
+<p>Une page de formules, une question rapide, et la série n°01.</p>
+</div>
+<section id="toutes-les-formules" class="level3">
+<h3 class="anchored" data-anchor-id="toutes-les-formules">Toutes les formules</h3>
+<div class="t-cadre">
+<table class="t-cours caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;"><span class="cy">Étape</span></th>
+<th style="text-align: left;"><span class="cy">Formule</span></th>
+<th style="text-align: left;"><span class="cy">Huit ménages</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">estimer</td>
+<td style="text-align: left;"><span class="math inline">\(\hat{\beta}_{2}=S_{xy}/S_{xx}\)</span>&nbsp;; <span class="math inline">\(\ \hat{\beta}_{1}=\bar{y}-\hat{\beta}_{2}\bar{x}\)</span></td>
+<td style="text-align: left;">0,3857&nbsp;; 51,93</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">matrices</td>
+<td style="text-align: left;"><span class="math inline">\(\hat{\vbeta}=(\mX\tr\mX)^{-1}\mX\tr\vy\)</span></td>
+<td style="text-align: left;">idem</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">variance</td>
+<td style="text-align: left;"><span class="math inline">\(\hat{\sigma}^{2}=\SCR/(n-2)\)</span></td>
+<td style="text-align: left;">4,43</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">ajustement</td>
+<td style="text-align: left;"><span class="math inline">\(R^{2}=1-\SCR/\SCT\)</span></td>
+<td style="text-align: left;">0,989</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">tester</td>
+<td style="text-align: left;"><span class="math inline">\(t=\hat{\beta}_{2}/\se(\hat{\beta}_{2})\)</span></td>
+<td style="text-align: left;">23,8</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">encadrer</td>
+<td style="text-align: left;"><span class="math inline">\(\hat{\beta}_{2}\pm t_{0{,}975}(n-2)\,\se(\hat{\beta}_{2})\)</span></td>
+<td style="text-align: left;">[0,346&nbsp;; 0,425]</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">prévoir</td>
+<td style="text-align: left;"><span class="math inline">\(\hat{y}_{0}\pm t_{0{,}975}(n-2)\,\hat{\sigma}\sqrt{1+h_{0}}\)</span></td>
+<td style="text-align: left;">[123,5&nbsp;; 134,7]</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="vrai-ou-faux" class="level3 quiz-titre">
+<h3 class="quiz-titre anchored" data-anchor-id="vrai-ou-faux">Vrai ou faux&nbsp;?</h3>
+<p>Choisissez, puis lisez l’explication.</p>
+<div class="vf" data-rep="faux">
+<p>Le résidu et l’erreur sont la même chose.</p>
+<div class="vf-exp">
+<p>L’erreur est inconnue. Le résidu est calculé.</p>
+</div>
+</div>
+<div class="vf" data-rep="faux">
+<p>Un <span class="math inline">\(R^{2}\)</span> de 0,95 prouve que <span class="math inline">\(x\)</span> cause <span class="coller"><span class="math inline">\(y\)</span>.</span></p>
+<div class="vf-exp">
+<p>Le <span class="math inline">\(R^{2}\)</span> mesure un ajustement, pas une cause.</p>
+</div>
+</div>
+<div class="vf" data-rep="vrai">
+<p>Si 1 est dans l’intervalle à 95&nbsp;%, on ne rejette pas <span class="math inline">\(H_{0}:\beta_{2}=1\)</span> au seuil de 5&nbsp;%.</p>
+<div class="vf-exp">
+<p>L’intervalle contient les valeurs que le test ne rejette pas.</p>
+</div>
+</div>
+<div class="vf" data-rep="faux">
+<p>Si l’on mesure <span class="math inline">\(x\)</span> dans une autre unité, le <span class="math inline">\(t\)</span> de la pente change.</p>
+<div class="vf-exp">
+<p>La pente et son erreur-type changent ensemble. Leur rapport reste le même.</p>
+</div>
+</div>
+</section>
+<section id="continuer" class="level3 suite-titre">
+<h3 class="suite-titre anchored" data-anchor-id="continuer">Continuer</h3>
+<div class="suite">
+<p><a href="../exercices/serie01.html"><strong>S’exercer</strong><br>
+La série n°01, avec corrigés</a></p>
+<p><a href="../pdf/beamer_ch02_clair.pdf"><strong>Projeter</strong><br>
+Beamer clair (PDF)</a></p>
+<p><a href="../pdf/beamer_ch02_sombre.pdf"><strong>Projeter</strong><br>
+Beamer sombre (PDF)</a></p>
+<p><a href="../pdf/Econometrie-I.pdf#page=50"><strong>Approfondir</strong><br>
+Manuel, chapitre 2 (PDF)</a></p>
+</div>
+
+
+</section>
+</section>
+
+<a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Retour au sommet</a></main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+window.document.addEventListener("DOMContentLoaded", function (event) {
+  const toggleBodyColorMode = (bsSheetEl) => {
+    const mode = bsSheetEl.getAttribute("data-mode");
+    const bodyEl = window.document.querySelector("body");
+    if (mode === "dark") {
+      bodyEl.classList.add("quarto-dark");
+      bodyEl.classList.remove("quarto-light");
+    } else {
+      bodyEl.classList.add("quarto-light");
+      bodyEl.classList.remove("quarto-dark");
+    }
+  }
+  const toggleBodyColorPrimary = () => {
+    const bsSheetEl = window.document.querySelector("link#quarto-bootstrap");
+    if (bsSheetEl) {
+      toggleBodyColorMode(bsSheetEl);
+    }
+  }
+  toggleBodyColorPrimary();  
+  const disableStylesheet = (stylesheets) => {
+    for (let i=0; i < stylesheets.length; i++) {
+      const stylesheet = stylesheets[i];
+      stylesheet.rel = 'prefetch';
+    }
+  }
+  const enableStylesheet = (stylesheets) => {
+    for (let i=0; i < stylesheets.length; i++) {
+      const stylesheet = stylesheets[i];
+      stylesheet.rel = 'stylesheet';
+    }
+  }
+  const manageTransitions = (selector, allowTransitions) => {
+    const els = window.document.querySelectorAll(selector);
+    for (let i=0; i < els.length; i++) {
+      const el = els[i];
+      if (allowTransitions) {
+        el.classList.remove('notransition');
+      } else {
+        el.classList.add('notransition');
+      }
+    }
+  }
+  const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+    const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+    const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+    let newTheme = '';
+    if(darkModeDefault) {
+      newTheme = isAlternate ? baseTheme : alternateTheme;
+    } else {
+      newTheme = isAlternate ? alternateTheme : baseTheme;
+    }
+    const changeGiscusTheme = () => {
+      // From: https://github.com/giscus/giscus/issues/336
+      const sendMessage = (message) => {
+        const iframe = document.querySelector('iframe.giscus-frame');
+        if (!iframe) return;
+        iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+      }
+      sendMessage({
+        setConfig: {
+          theme: newTheme
+        }
+      });
+    }
+    const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+    if (isGiscussLoaded) {
+      changeGiscusTheme();
+    }
+  }
+  const toggleColorMode = (alternate) => {
+    // Switch the stylesheets
+    const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+    manageTransitions('#quarto-margin-sidebar .nav-link', false);
+    if (alternate) {
+      enableStylesheet(alternateStylesheets);
+      for (const sheetNode of alternateStylesheets) {
+        if (sheetNode.id === "quarto-bootstrap") {
+          toggleBodyColorMode(sheetNode);
+        }
+      }
+    } else {
+      disableStylesheet(alternateStylesheets);
+      toggleBodyColorPrimary();
+    }
+    manageTransitions('#quarto-margin-sidebar .nav-link', true);
+    // Switch the toggles
+    const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+    for (let i=0; i < toggles.length; i++) {
+      const toggle = toggles[i];
+      if (toggle) {
+        if (alternate) {
+          toggle.classList.add("alternate");     
+        } else {
+          toggle.classList.remove("alternate");
+        }
+      }
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455)
+    if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+      manageTransitions("body", false);
+      window.scrollTo(0, 1);
+      setTimeout(() => {
+        window.scrollTo(0, 0);
+        manageTransitions("body", true);
+      }, 40);  
+    }
+  }
+  const isFileUrl = () => { 
+    return window.location.protocol === 'file:';
+  }
+  const hasAlternateSentinel = () => {  
+    let styleSentinel = getColorSchemeSentinel();
+    if (styleSentinel !== null) {
+      return styleSentinel === "alternate";
+    } else {
+      return false;
+    }
+  }
+  const setStyleSentinel = (alternate) => {
+    const value = alternate ? "alternate" : "default";
+    if (!isFileUrl()) {
+      window.localStorage.setItem("quarto-color-scheme", value);
+    } else {
+      localAlternateSentinel = value;
+    }
+  }
+  const getColorSchemeSentinel = () => {
+    if (!isFileUrl()) {
+      const storageValue = window.localStorage.getItem("quarto-color-scheme");
+      return storageValue != null ? storageValue : localAlternateSentinel;
+    } else {
+      return localAlternateSentinel;
+    }
+  }
+  const darkModeDefault = false;
+  let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+  // Dark / light mode switch
+  window.quartoToggleColorScheme = () => {
+    // Read the current dark / light value 
+    let toAlternate = !hasAlternateSentinel();
+    toggleColorMode(toAlternate);
+    setStyleSentinel(toAlternate);
+    toggleGiscusIfUsed(toAlternate, darkModeDefault);
+  };
+  // Ensure there is a toggle, if there isn't float one in the top right
+  if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+    const a = window.document.createElement('a');
+    a.classList.add('top-right');
+    a.classList.add('quarto-color-scheme-toggle');
+    a.href = "";
+    a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+    const i = window.document.createElement("i");
+    i.classList.add('bi');
+    a.appendChild(i);
+    window.document.body.appendChild(a);
+  }
+  // Switch to dark mode if need be
+  if (hasAlternateSentinel()) {
+    toggleColorMode(true);
+  } else {
+    toggleColorMode(false);
+  }
+  const icon = "";
+  const anchorJS = new window.AnchorJS();
+  anchorJS.options = {
+    placement: 'right',
+    icon: icon
+  };
+  anchorJS.add('.anchored');
+  const isCodeAnnotation = (el) => {
+    for (const clz of el.classList) {
+      if (clz.startsWith('code-annotation-')) {                     
+        return true;
+      }
+    }
+    return false;
+  }
+  const onCopySuccess = function(e) {
+    // button target
+    const button = e.trigger;
+    // don't keep focus
+    button.blur();
+    // flash "checked"
+    button.classList.add('code-copy-button-checked');
+    var currentTitle = button.getAttribute("title");
+    button.setAttribute("title", "Copié");
+    let tooltip;
+    if (window.bootstrap) {
+      button.setAttribute("data-bs-toggle", "tooltip");
+      button.setAttribute("data-bs-placement", "left");
+      button.setAttribute("data-bs-title", "Copié");
+      tooltip = new bootstrap.Tooltip(button, 
+        { trigger: "manual", 
+          customClass: "code-copy-button-tooltip",
+          offset: [0, -8]});
+      tooltip.show();    
+    }
+    setTimeout(function() {
+      if (tooltip) {
+        tooltip.hide();
+        button.removeAttribute("data-bs-title");
+        button.removeAttribute("data-bs-toggle");
+        button.removeAttribute("data-bs-placement");
+      }
+      button.setAttribute("title", currentTitle);
+      button.classList.remove('code-copy-button-checked');
+    }, 1000);
+    // clear code selection
+    e.clearSelection();
+  }
+  const getTextToCopy = function(trigger) {
+      const codeEl = trigger.previousElementSibling.cloneNode(true);
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+  }
+  const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+    text: getTextToCopy
+  });
+  clipboard.on('success', onCopySuccess);
+  if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+    const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+      text: getTextToCopy,
+      container: window.document.getElementById('quarto-embedded-source-code-modal')
+    });
+    clipboardModal.on('success', onCopySuccess);
+  }
+    var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+    var mailtoRegex = new RegExp(/^mailto:/);
+      var filterRegex = new RegExp("https:\/\/kebhic\.github\.io\/l3-ea_econometrie");
+    var isInternal = (href) => {
+        return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+    }
+    // Inspect non-navigation links and adorn them if external
+ 	var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+    for (var i=0; i<links.length; i++) {
+      const link = links[i];
+      if (!isInternal(link.href)) {
+        // undo the damage that might have been done by quarto-nav.js in the case of
+        // links that we want to consider external
+        if (link.dataset.originalHref !== undefined) {
+          link.href = link.dataset.originalHref;
+        }
+          // target, if specified
+          link.setAttribute("target", "_blank");
+          if (link.getAttribute("rel") === null) {
+            link.setAttribute("rel", "noopener");
+          }
+      }
+    }
+  function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+    const config = {
+      allowHTML: true,
+      maxWidth: 500,
+      delay: 100,
+      arrow: false,
+      appendTo: function(el) {
+          return el.parentElement;
+      },
+      interactive: true,
+      interactiveBorder: 10,
+      theme: 'quarto',
+      placement: 'bottom-start',
+    };
+    if (contentFn) {
+      config.content = contentFn;
+    }
+    if (onTriggerFn) {
+      config.onTrigger = onTriggerFn;
+    }
+    if (onUntriggerFn) {
+      config.onUntrigger = onUntriggerFn;
+    }
+    window.tippy(el, config); 
+  }
+  const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+  for (var i=0; i<noterefs.length; i++) {
+    const ref = noterefs[i];
+    tippyHover(ref, function() {
+      // use id or data attribute instead here
+      let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+      try { href = new URL(href).hash; } catch {}
+      const id = href.replace(/^#\/?/, "");
+      const note = window.document.getElementById(id);
+      if (note) {
+        return note.innerHTML;
+      } else {
+        return "";
+      }
+    });
+  }
+  const xrefs = window.document.querySelectorAll('a.quarto-xref');
+  const processXRef = (id, note) => {
+    // Strip column container classes
+    const stripColumnClz = (el) => {
+      el.classList.remove("page-full", "page-columns");
+      if (el.children) {
+        for (const child of el.children) {
+          stripColumnClz(child);
+        }
+      }
+    }
+    stripColumnClz(note)
+    if (id === null || id.startsWith('sec-')) {
+      // Special case sections, only their first couple elements
+      const container = document.createElement("div");
+      if (note.children && note.children.length > 2) {
+        container.appendChild(note.children[0].cloneNode(true));
+        for (let i = 1; i < note.children.length; i++) {
+          const child = note.children[i];
+          if (child.tagName === "P" && child.innerText === "") {
+            continue;
+          } else {
+            container.appendChild(child.cloneNode(true));
+            break;
+          }
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(container);
+        }
+        return container.innerHTML
+      } else {
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        return note.innerHTML;
+      }
+    } else {
+      // Remove any anchor links if they are present
+      const anchorLink = note.querySelector('a.anchorjs-link');
+      if (anchorLink) {
+        anchorLink.remove();
+      }
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(note);
+      }
+      if (note.classList.contains("callout")) {
+        return note.outerHTML;
+      } else {
+        return note.innerHTML;
+      }
+    }
+  }
+  for (var i=0; i<xrefs.length; i++) {
+    const xref = xrefs[i];
+    tippyHover(xref, undefined, function(instance) {
+      instance.disable();
+      let url = xref.getAttribute('href');
+      let hash = undefined; 
+      if (url.startsWith('#')) {
+        hash = url;
+      } else {
+        try { hash = new URL(url).hash; } catch {}
+      }
+      if (hash) {
+        const id = hash.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note !== null) {
+          try {
+            const html = processXRef(id, note.cloneNode(true));
+            instance.setContent(html);
+          } finally {
+            instance.enable();
+            instance.show();
+          }
+        } else {
+          // See if we can fetch this
+          fetch(url.split('#')[0])
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.getElementById(id);
+            if (note !== null) {
+              const html = processXRef(id, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      } else {
+        // See if we can fetch a full url (with no hash to target)
+        // This is a special case and we should probably do some content thinning / targeting
+        fetch(url)
+        .then(res => res.text())
+        .then(html => {
+          const parser = new DOMParser();
+          const htmlDoc = parser.parseFromString(html, "text/html");
+          const note = htmlDoc.querySelector('main.content');
+          if (note !== null) {
+            // This should only happen for chapter cross references
+            // (since there is no id in the URL)
+            // remove the first header
+            if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+              note.children[0].remove();
+            }
+            const html = processXRef(null, note);
+            instance.setContent(html);
+          } 
+        }).finally(() => {
+          instance.enable();
+          instance.show();
+        });
+      }
+    }, function(instance) {
+    });
+  }
+      let selectedAnnoteEl;
+      const selectorForAnnotation = ( cell, annotation) => {
+        let cellAttr = 'data-code-cell="' + cell + '"';
+        let lineAttr = 'data-code-annotation="' +  annotation + '"';
+        const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+        return selector;
+      }
+      const selectCodeLines = (annoteEl) => {
+        const doc = window.document;
+        const targetCell = annoteEl.getAttribute("data-target-cell");
+        const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+        const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+        const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+        const lineIds = lines.map((line) => {
+          return targetCell + "-" + line;
+        })
+        let top = null;
+        let height = null;
+        let parent = null;
+        if (lineIds.length > 0) {
+            //compute the position of the single el (top and bottom and make a div)
+            const el = window.document.getElementById(lineIds[0]);
+            top = el.offsetTop;
+            height = el.offsetHeight;
+            parent = el.parentElement.parentElement;
+          if (lineIds.length > 1) {
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+            height = bottom - top;
+          }
+          if (top !== null && height !== null && parent !== null) {
+            // cook up a div (if necessary) and position it 
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            div.style.top = top - 2 + "px";
+            div.style.height = height + 4 + "px";
+            div.style.left = 0;
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            gutterDiv.style.top = top - 2 + "px";
+            gutterDiv.style.height = height + 4 + "px";
+          }
+          selectedAnnoteEl = annoteEl;
+        }
+      };
+      const unselectCodeLines = () => {
+        const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+        elementsIds.forEach((elId) => {
+          const div = window.document.getElementById(elId);
+          if (div) {
+            div.remove();
+          }
+        });
+        selectedAnnoteEl = undefined;
+      };
+        // Handle positioning of the toggle
+    window.addEventListener(
+      "resize",
+      throttle(() => {
+        elRect = undefined;
+        if (selectedAnnoteEl) {
+          selectCodeLines(selectedAnnoteEl);
+        }
+      }, 10)
+    );
+    function throttle(fn, ms) {
+    let throttle = false;
+    let timer;
+      return (...args) => {
+        if(!throttle) { // first call gets through
+            fn.apply(this, args);
+            throttle = true;
+        } else { // all the others get throttled
+            if(timer) clearTimeout(timer); // cancel #2
+            timer = setTimeout(() => {
+              fn.apply(this, args);
+              timer = throttle = false;
+            }, ms);
+        }
+      };
+    }
+      // Attach click handler to the DT
+      const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+      for (const annoteDlNode of annoteDls) {
+        annoteDlNode.addEventListener('click', (event) => {
+          const clickedEl = event.target;
+          if (clickedEl !== selectedAnnoteEl) {
+            unselectCodeLines();
+            const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+            if (activeEl) {
+              activeEl.classList.remove('code-annotation-active');
+            }
+            selectCodeLines(clickedEl);
+            clickedEl.classList.add('code-annotation-active');
+          } else {
+            // Unselect the line
+            unselectCodeLines();
+            clickedEl.classList.remove('code-annotation-active');
+          }
+        });
+      }
+  const findCites = (el) => {
+    const parentEl = el.parentElement;
+    if (parentEl) {
+      const cites = parentEl.dataset.cites;
+      if (cites) {
+        return {
+          el,
+          cites: cites.split(' ')
+        };
+      } else {
+        return findCites(el.parentElement)
+      }
+    } else {
+      return undefined;
+    }
+  };
+  var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+  for (var i=0; i<bibliorefs.length; i++) {
+    const ref = bibliorefs[i];
+    const citeInfo = findCites(ref);
+    if (citeInfo) {
+      tippyHover(citeInfo.el, function() {
+        var popup = window.document.createElement('div');
+        citeInfo.cites.forEach(function(cite) {
+          var citeDiv = window.document.createElement('div');
+          citeDiv.classList.add('hanging-indent');
+          citeDiv.classList.add('csl-entry');
+          var biblioDiv = window.document.getElementById('ref-' + cite);
+          if (biblioDiv) {
+            citeDiv.innerHTML = biblioDiv.innerHTML;
+          }
+          popup.appendChild(citeDiv);
+        });
+        return popup.innerHTML;
+      });
+    }
+  }
+});
+</script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>Dr.&nbsp;Hicham Kebieche · FSECSG, Université Abderrahmane Mira de Béjaïa · 2026-2027</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    </div>
+    <div class="nav-footer-right">
+<p><a href="mailto:hicham.kebieche@univ-bejaia.dz">hicham.kebieche@univ-bejaia.dz</a></p>
+</div>
+  </div>
+</footer>
+<script>
+(function () {
+  var m = document.querySelector('meta[name="quarto:offset"]'), o = m ? m.content : './';
+  ['mathjax/tex-chtml-full.js', 'labo.js'].forEach(function (f) { var s = document.createElement('script'); s.src = o + f; s.async = f[0] === 'm'; document.head.appendChild(s); });
+})();
+</script>
+
+
+
+
+<script src="../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>
