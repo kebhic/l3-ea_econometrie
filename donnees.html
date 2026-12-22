@@ -6,7 +6,7 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
-<meta name="description" content="Tous les fichiers du cours, au format CSV. Un clic sur un nom télécharge le fichier.">
+<meta name="description" content="Tous les fichiers du cours, des applications et des projets, au format CSV. Un clic sur un nom télécharge le fichier.">
 
 <title>Les données – Économétrie I · L3 EA</title>
 <style>
@@ -75,8 +75,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-e56162eb7cb0487cf4283c95f7c43c47.css" rel="prefetch" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-0ed447d0ddae8587bb635271576daedc.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-8d9ff6c18a349d243193f03885ba6245.min.css" rel="prefetch" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-6687f3d2028c50c441f0bba656aa71d1.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-ab7c8370bc864056f48020086b6c070f.min.css" rel="prefetch" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -128,12 +128,9 @@ window.MathJax = {
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
-    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+    <nav class="navbar navbar-expand-xl " data-bs-theme="dark">
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
-    <a href="./index.html" class="navbar-brand navbar-brand-logo">
-    <img src="./images/icone.svg" alt="Une droite et trois points" class="navbar-logo">
-    </a>
     <a class="navbar-brand" href="./index.html">
     <span class="navbar-title">Économétrie I</span>
     </a>
@@ -144,11 +141,20 @@ window.MathJax = {
 </button>
           <div class="collapse navbar-collapse" id="navbarCollapse">
             <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="./programme.html"> 
+<span class="menu-text">Programme</span></a>
+  </li>  
   <li class="nav-item dropdown ">
     <a class="nav-link dropdown-toggle" href="#" id="nav-menu-cours" role="link" data-bs-toggle="dropdown" aria-expanded="false">
- <span class="menu-text">β Cours</span>
+ <span class="menu-text">Cours</span>
     </a>
     <ul class="dropdown-menu" aria-labelledby="nav-menu-cours">    
+        <li>
+    <a class="dropdown-item" href="./cours/index.html">
+ <span class="dropdown-text">Tous les supports (PDF, Beamers, animés)</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
         <li>
     <a class="dropdown-item" href="./cours/ch01.html">
  <span class="dropdown-text">1. Introduction à l’économétrie</span></a>
@@ -189,13 +195,23 @@ window.MathJax = {
     <a class="dropdown-item" href="./cours/ch10.html">
  <span class="dropdown-text">10. Mener une étude</span></a>
   </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li>
+    <a class="dropdown-item" href="./laboratoire.html">
+ <span class="dropdown-text">Outils interactifs</span></a>
+  </li>  
     </ul>
   </li>
   <li class="nav-item dropdown ">
-    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-exercices" role="link" data-bs-toggle="dropdown" aria-expanded="false">
- <span class="menu-text">ε Exercices</span>
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-td-et-tp" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">TD et TP</span>
     </a>
-    <ul class="dropdown-menu" aria-labelledby="nav-menu-exercices">    
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-td-et-tp">    
+        <li>
+    <a class="dropdown-item" href="./exercices/index.html">
+ <span class="dropdown-text">Les dix séries (PDF et pages)</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
         <li>
     <a class="dropdown-item" href="./exercices/serie00.html">
  <span class="dropdown-text">Série n°00&nbsp;: révision et premiers pas dans R</span></a>
@@ -239,20 +255,47 @@ window.MathJax = {
     </ul>
   </li>
   <li class="nav-item">
-    <a class="nav-link" href="./laboratoire.html"> 
-<span class="menu-text">ŷ Laboratoire</span></a>
+    <a class="nav-link" href="./applications.html"> 
+<span class="menu-text">Applications</span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link active" href="./donnees.html" aria-current="page"> 
-<span class="menu-text">X Données</span></a>
+<span class="menu-text">Données</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="./r.html"> 
-<span class="menu-text">R</span></a>
+    <a class="nav-link" href="./environnement.html"> 
+<span class="menu-text">Environnement</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-valuation" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Évaluation</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-valuation">    
+        <li>
+    <a class="dropdown-item" href="./evaluation/index.html">
+ <span class="dropdown-text">Vue d’ensemble</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./evaluation/projets.html">
+ <span class="dropdown-text">Trente projets à remettre</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./evaluation/index.html#interrogations">
+ <span class="dropdown-text">Interrogations types (1 heure)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./evaluation/index.html#examens">
+ <span class="dropdown-text">Examens types</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link" href="./avancee.html"> 
+<span class="menu-text">Économétrie avancée</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="./documents.html"> 
-<span class="menu-text">Documents</span></a>
+    <a class="nav-link" href="./enseignant.html"> 
+<span class="menu-text">L’enseignant</span></a>
   </li>  
 </ul>
           </div> <!-- /navcollapse -->
@@ -277,7 +320,7 @@ window.MathJax = {
 
 <div>
   <div class="description">
-    Tous les fichiers du cours, au format CSV. Un clic sur un nom télécharge le fichier.
+    Tous les fichiers du cours, des applications et des projets, au format CSV. Un clic sur un nom télécharge le fichier.
   </div>
 </div>
 
@@ -294,11 +337,11 @@ window.MathJax = {
 </header>
 
 
-<p>Pour tout avoir d’un coup, prenez le <a href="pdf/dossier_etudiant.zip">dossier de l’étudiant (ZIP)</a>&nbsp;: les données et les fonctions R du cours, déjà rangées.</p>
+<p>Pour tout avoir d’un coup, prenez le <a href="pdf/dossier_etudiant.zip">dossier de l’étudiant (ZIP)</a>&nbsp;: les données, les fonctions R du cours et les scripts des applications, déjà rangés.</p>
 <div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>pays <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"data/huit_pays.csv"</span>)   <span class="co"># lire</span></span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">str</span>(pays)                                <span class="co"># regarder</span></span></code><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<section id="données-réelles" class="level2">
-<h2 class="anchored" data-anchor-id="données-réelles">Données réelles</h2>
+<section id="données-réelles-du-cours-et-des-applications" class="level2">
+<h2 class="anchored" data-anchor-id="données-réelles-du-cours-et-des-applications">Données réelles du cours et des applications</h2>
 <p>Elles permettent une conclusion économique. Citez toujours la source.</p>
 <div class="t-page">
 <table class="table caption-top" data-quarto-postprocess="true">
@@ -315,72 +358,291 @@ window.MathJax = {
 <tr class="odd">
 <td><a href="data/pays_2019.csv" download="">pays_2019.csv</a></td>
 <td>PIB, consommation, capital, emploi et population de 175 pays, en 2019</td>
-<td>175 × 9</td>
+<td>175&nbsp;×&nbsp;9</td>
 <td>Penn World Table 10.01</td>
-<td><a href="cours/ch02.html">ch. 2</a>, <a href="cours/ch03.html">ch. 3</a>, <a href="cours/ch04.html">ch. 4</a>, <a href="exercices/serie03.html">série 03</a></td>
+<td><a href="cours/ch02.html">ch. 2</a>, <a href="cours/ch03.html">ch. 3</a>, <a href="cours/ch04.html">ch. 4</a>, <a href="exercices/serie03.html">série 03</a>, <a href="evaluation/projets.html#projet-13">projet 13</a>, <a href="evaluation/projets.html#projet-14">projet 14</a></td>
 </tr>
 <tr class="even">
 <td><a href="data/huit_pays.csv" download="">huit_pays.csv</a></td>
 <td>PIB et consommation par habitant de huit pays d'Afrique, 2019 (milliers de dollars)</td>
-<td>8 × 5</td>
+<td>8&nbsp;×&nbsp;5</td>
 <td>Penn World Table 10.01</td>
 <td><a href="cours/ch01.html">ch. 1</a>, <a href="exercices/serie00.html">série 00</a>, <a href="exercices/serie01.html">série 01</a>, <a href="exercices/serie02.html">série 02</a>, <a href="exercices/serie03.html">série 03</a>, <a href="exercices/serie05.html">série 05</a></td>
 </tr>
 <tr class="odd">
 <td><a href="data/algerie_1960_2019.csv" download="">algerie_1960_2019.csv</a></td>
 <td>PIB, consommation (ménages et État), capital, emploi et population de l'Algérie, par année</td>
-<td>60 × 7</td>
+<td>60&nbsp;×&nbsp;7</td>
 <td>Penn World Table 10.01</td>
-<td><a href="cours/ch01.html">ch. 1</a>, <a href="cours/ch08.html">ch. 8</a>, <a href="cours/ch09.html">ch. 9</a>, <a href="cours/ch10.html">ch. 10</a>, <a href="exercices/serie00.html">série 00</a>, <a href="exercices/serie07.html">série 07</a>, <a href="exercices/serie08.html">série 08</a></td>
+<td><a href="cours/ch01.html">ch. 1</a>, <a href="cours/ch08.html">ch. 8</a>, <a href="cours/ch09.html">ch. 9</a>, <a href="cours/ch10.html">ch. 10</a>, <a href="exercices/serie00.html">série 00</a>, <a href="exercices/serie07.html">série 07</a>, <a href="exercices/serie08.html">série 08</a>, <a href="evaluation/projets.html#projet-7">projet 7</a>, <a href="evaluation/projets.html#projet-8">projet 8</a></td>
 </tr>
 <tr class="even">
 <td><a href="data/afrique_nord_1990_2019.csv" download="">afrique_nord_1990_2019.csv</a></td>
 <td>PIB et capital par habitant : Algérie, Égypte, Maroc, Tunisie, pendant 30 ans</td>
-<td>120 × 6</td>
+<td>120&nbsp;×&nbsp;6</td>
 <td>Penn World Table 10.01</td>
-<td><a href="cours/ch01.html">ch. 1</a>, <a href="exercices/serie09.html">série 09</a></td>
+<td><a href="cours/ch01.html">ch. 1</a>, <a href="exercices/serie09.html">série 09</a>, <a href="evaluation/projets.html#projet-17">projet 17</a></td>
 </tr>
 <tr class="odd">
 <td><a href="data/salaires_1976.csv" download="">salaires_1976.csv</a></td>
 <td>Salaire horaire, études, expérience, ancienneté de 526 salariés américains</td>
-<td>526 × 7</td>
+<td>526&nbsp;×&nbsp;7</td>
 <td>Wooldridge, wage1</td>
-<td><a href="cours/ch05.html">ch. 5</a>, <a href="cours/ch06.html">ch. 6</a>, <a href="cours/ch10.html">ch. 10</a>, <a href="exercices/serie04.html">série 04</a></td>
+<td><a href="cours/ch05.html">ch. 5</a>, <a href="cours/ch06.html">ch. 6</a>, <a href="cours/ch10.html">ch. 10</a>, <a href="exercices/serie04.html">série 04</a>, <a href="evaluation/projets.html#projet-19">projet 19</a></td>
 </tr>
 <tr class="even">
 <td><a href="data/card_1976.csv" download="">card_1976.csv</a></td>
 <td>Salaire et études de 3 010 hommes, avec la distance à une université</td>
-<td>3 010 × 9</td>
+<td>3&nbsp;010&nbsp;×&nbsp;9</td>
 <td>Card (1995) ; Wooldridge, card</td>
-<td><a href="cours/ch07.html">ch. 7</a></td>
+<td><a href="cours/ch07.html">ch. 7</a>, <a href="evaluation/projets.html#projet-21">projet 21</a></td>
 </tr>
 <tr class="odd">
 <td><a href="data/femmes_actives_1975.csv" download="">femmes_actives_1975.csv</a></td>
 <td>Heures, salaire et études de 428 femmes, et études de leurs parents</td>
-<td>428 × 9</td>
+<td>428&nbsp;×&nbsp;9</td>
 <td>Wooldridge, mroz</td>
-<td><a href="exercices/serie06.html">série 06</a></td>
+<td><a href="exercices/serie06.html">série 06</a>, <a href="evaluation/projets.html#projet-22">projet 22</a></td>
 </tr>
 <tr class="even">
 <td><a href="data/klein_1920_1941.csv" download="">klein_1920_1941.csv</a></td>
 <td>L'économie des États-Unis de 1920 à 1941, pour le modèle de Klein</td>
-<td>22 × 12</td>
+<td>22&nbsp;×&nbsp;12</td>
 <td>Klein (1950) ; paquet systemfit</td>
 <td><a href="exercices/serie07.html">série 07</a></td>
 </tr>
 <tr class="odd">
 <td><a href="data/longley.csv" download="">longley.csv</a></td>
 <td>Emploi et production aux États-Unis, 1947-1962 : le cas classique de colinéarité</td>
-<td>16 × 7</td>
+<td>16&nbsp;×&nbsp;7</td>
 <td>Longley (1967) ; R de base</td>
 <td><a href="cours/ch04.html">ch. 4</a></td>
 </tr>
 <tr class="even">
 <td><a href="data/dons_1979_1988.csv" download="">dons_1979_1988.csv</a></td>
 <td>Dons et revenus de 47 contribuables américains pendant dix ans (logarithmes)</td>
-<td>470 × 8</td>
+<td>470&nbsp;×&nbsp;8</td>
 <td>Frees (2004) ; Gujarati (2014)</td>
 <td><a href="exercices/serie09.html">série 09</a></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="données-réelles-des-projets" class="level2">
+<h2 class="anchored" data-anchor-id="données-réelles-des-projets">Données réelles des projets</h2>
+<p>Elles servent aux <a href="./evaluation/projets.html">trente projets</a>. Plusieurs fichiers sont libres&nbsp;: vous pouvez proposer votre propre question.</p>
+<div class="t-page">
+<table class="table caption-top" data-quarto-postprocess="true">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th">Fichier</th>
+<th data-quarto-table-cell-role="th">Contenu</th>
+<th data-quarto-table-cell-role="th">Taille</th>
+<th data-quarto-table-cell-role="th">Source</th>
+<th data-quarto-table-cell-role="th">Où il sert</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><a href="data/wilayas_2008.csv" download="">wilayas_2008.csv</a></td>
+<td>Les 48 wilayas en 2008 : densité, ménages, logements, activité, alphabétisation, scolarisation</td>
+<td>48&nbsp;×&nbsp;15</td>
+<td>ONS, Annuaire statistique n°35 et Armature urbaine 2008 (RGPH)</td>
+<td><a href="evaluation/projets.html#projet-1">projet 1</a>, <a href="evaluation/projets.html#projet-2">projet 2</a>, <a href="evaluation/projets.html#projet-3">projet 3</a>, <a href="evaluation/projets.html#projet-4">projet 4</a></td>
+</tr>
+<tr class="even">
+<td><a href="data/wilayas_2012.csv" download="">wilayas_2012.csv</a></td>
+<td>Les 48 wilayas : santé, école, natalité (28 indicateurs ; la ligne d'Alger est erronée à la source)</td>
+<td>48&nbsp;×&nbsp;30</td>
+<td>ONS, Annuaires statistiques n°31 et n°35</td>
+<td><a href="evaluation/projets.html#projet-5">projet 5</a>, <a href="evaluation/projets.html#projet-6">projet 6</a></td>
+</tr>
+<tr class="odd">
+<td><a href="data/macro_algerie.csv" download="">macro_algerie.csv</a></td>
+<td>L'Algérie, 1960-2024 : PIB, population, inflation, Brent, énergie, CO2 (quelques années manquantes)</td>
+<td>65&nbsp;×&nbsp;11</td>
+<td>Our World in Data (Maddison Project, Energy Institute, Global Carbon Project)</td>
+<td><a href="evaluation/projets.html#projet-9">projet 9</a>, <a href="evaluation/projets.html#projet-12">projet 12</a></td>
+</tr>
+<tr class="even">
+<td><a href="data/inflation_algerie.csv" download="">inflation_algerie.csv</a></td>
+<td>Inflation annuelle en Algérie, 1970-2025 (%)</td>
+<td>56&nbsp;×&nbsp;2</td>
+<td>Banque mondiale, via FRED</td>
+<td><a href="evaluation/projets.html#projet-10">projet 10</a></td>
+</tr>
+<tr class="odd">
+<td><a href="data/change_dinar_mensuel.csv" download="">change_dinar_mensuel.csv</a></td>
+<td>Taux de change effectif nominal (tcen) et réel (tcer) du dinar, par mois, base 100 en 2020</td>
+<td>391&nbsp;×&nbsp;3</td>
+<td>BRI, via FRED</td>
+<td><a href="evaluation/projets.html#projet-11">projet 11</a></td>
+</tr>
+<tr class="even">
+<td><a href="data/mena_panel.csv" download="">mena_panel.csv</a></td>
+<td>Dix pays de la région, 1990-2022 : PIB, CO2 et énergie par habitant</td>
+<td>330&nbsp;×&nbsp;7</td>
+<td>Our World in Data</td>
+<td><a href="evaluation/projets.html#projet-16">projet 16</a></td>
+</tr>
+<tr class="odd">
+<td><a href="data/croissance_pays_1985.csv" download="">croissance_pays_1985.csv</a></td>
+<td>Croissance, investissement et scolarisation de 121 pays, 1960-1985</td>
+<td>121&nbsp;×&nbsp;10</td>
+<td>Mankiw, Romer et Weil (1992) ; paquet AER</td>
+<td><a href="evaluation/projets.html#projet-15">projet 15</a></td>
+</tr>
+<tr class="even">
+<td><a href="data/suisse_1888.csv" download="">suisse_1888.csv</a></td>
+<td>Fécondité, éducation et agriculture dans 47 provinces suisses</td>
+<td>47&nbsp;×&nbsp;7</td>
+<td>Mosteller et Tukey (1977) ; R de base</td>
+<td><a href="evaluation/projets.html#projet-18">projet 18</a></td>
+</tr>
+<tr class="odd">
+<td><a href="data/salaires_1985.csv" download="">salaires_1985.csv</a></td>
+<td>Salaire, études, syndicat et profession de 534 salariés américains</td>
+<td>534&nbsp;×&nbsp;11</td>
+<td>Berndt (1991) ; paquet AER</td>
+<td><a href="evaluation/projets.html#projet-20">projet 20</a></td>
+</tr>
+<tr class="even">
+<td><a href="data/maisons_windsor.csv" download="">maisons_windsor.csv</a></td>
+<td>Prix et caractéristiques de 546 maisons au Canada, 1987</td>
+<td>546&nbsp;×&nbsp;12</td>
+<td>Anglin et Gençay (1996) ; paquet AER</td>
+<td><a href="evaluation/projets.html#projet-23">projet 23</a></td>
+</tr>
+<tr class="odd">
+<td><a href="data/logements_boston.csv" download="">logements_boston.csv</a></td>
+<td>Prix et caractéristiques de 88 maisons près de Boston</td>
+<td>88&nbsp;×&nbsp;4</td>
+<td>Wooldridge, hprice1</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><a href="data/ecoles_californie.csv" download="">ecoles_californie.csv</a></td>
+<td>Résultats et moyens de 420 districts scolaires, 1998-1999</td>
+<td>420&nbsp;×&nbsp;15</td>
+<td>Stock et Watson (2007) ; paquet Ecdat</td>
+<td><a href="evaluation/projets.html#projet-24">projet 24</a></td>
+</tr>
+<tr class="odd">
+<td><a href="data/cigarettes_usa.csv" download="">cigarettes_usa.csv</a></td>
+<td>Consommation, prix et taxes du tabac dans 48 États, 1985 et 1995</td>
+<td>96&nbsp;×&nbsp;9</td>
+<td>Stock et Watson (2007) ; paquet AER</td>
+<td><a href="evaluation/projets.html#projet-25">projet 25</a></td>
+</tr>
+<tr class="even">
+<td><a href="data/electricite_1970.csv" download="">electricite_1970.csv</a></td>
+<td>Coût, production et prix des facteurs de 123 entreprises d'électricité</td>
+<td>123&nbsp;×&nbsp;8</td>
+<td>Christensen et Greene (1976) ; paquet AER</td>
+<td><a href="evaluation/projets.html#projet-26">projet 26</a></td>
+</tr>
+<tr class="odd">
+<td><a href="data/investissement_grunfeld.csv" download="">investissement_grunfeld.csv</a></td>
+<td>Investissement, valeur et capital de onze entreprises, 1935-1954</td>
+<td>220&nbsp;×&nbsp;5</td>
+<td>Grunfeld (1958) ; paquet AER</td>
+<td><a href="evaluation/projets.html#projet-27">projet 27</a></td>
+</tr>
+<tr class="even">
+<td><a href="data/brent_mensuel.csv" download="">brent_mensuel.csv</a></td>
+<td>Prix du pétrole Brent, par mois, depuis 1992 (dollars par baril)</td>
+<td>417&nbsp;×&nbsp;2</td>
+<td>FMI, via FRED</td>
+<td><a href="evaluation/projets.html#projet-11">projet 11</a>, <a href="evaluation/projets.html#projet-30">projet 30</a></td>
+</tr>
+<tr class="odd">
+<td><a href="data/prix_ble.csv" download="">prix_ble.csv</a></td>
+<td>Prix mondial du blé, par mois, depuis 1980</td>
+<td>559&nbsp;×&nbsp;2</td>
+<td>FMI, prix des produits de base</td>
+<td><a href="evaluation/projets.html#projet-28">projet 28</a></td>
+</tr>
+<tr class="even">
+<td><a href="data/prix_mais.csv" download="">prix_mais.csv</a></td>
+<td>Prix mondial du maïs, par mois, depuis 1980</td>
+<td>559&nbsp;×&nbsp;2</td>
+<td>FMI, prix des produits de base</td>
+<td><a href="evaluation/projets.html#projet-28">projet 28</a></td>
+</tr>
+<tr class="odd">
+<td><a href="data/prix_cafe.csv" download="">prix_cafe.csv</a></td>
+<td>Prix mondial du café, par mois, depuis 1980</td>
+<td>559&nbsp;×&nbsp;2</td>
+<td>FMI, prix des produits de base</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><a href="data/prix_cacao.csv" download="">prix_cacao.csv</a></td>
+<td>Prix mondial du cacao, par mois, depuis 1980</td>
+<td>559&nbsp;×&nbsp;2</td>
+<td>FMI, prix des produits de base</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><a href="data/prix_cuivre.csv" download="">prix_cuivre.csv</a></td>
+<td>Prix mondial du cuivre, par mois, depuis 1980</td>
+<td>559&nbsp;×&nbsp;2</td>
+<td>FMI, prix des produits de base</td>
+<td><a href="evaluation/projets.html#projet-29">projet 29</a></td>
+</tr>
+<tr class="even">
+<td><a href="data/prix_or.csv" download="">prix_or.csv</a></td>
+<td>Prix de l'or, par mois</td>
+<td>563&nbsp;×&nbsp;2</td>
+<td>Banque mondiale (Pink Sheet)</td>
+<td><a href="evaluation/projets.html#projet-29">projet 29</a></td>
+</tr>
+<tr class="odd">
+<td><a href="data/euro_dollar_2000_2008.csv" download="">euro_dollar_2000_2008.csv</a></td>
+<td>Taux de change euro-dollar, par jour, 2000-2008</td>
+<td>2&nbsp;355&nbsp;×&nbsp;2</td>
+<td>Gujarati (2014), table 13.1</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="données-de-léconométrie-avancée" class="level2">
+<h2 class="anchored" data-anchor-id="données-de-léconométrie-avancée">Données de l’économétrie avancée</h2>
+<div class="t-page">
+<table class="table caption-top" data-quarto-postprocess="true">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th">Fichier</th>
+<th data-quarto-table-cell-role="th">Contenu</th>
+<th data-quarto-table-cell-role="th">Taille</th>
+<th data-quarto-table-cell-role="th">Source</th>
+<th data-quarto-table-cell-role="th">Où il sert</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><a href="data/participation_femmes_1975.csv" download="">participation_femmes_1975.csv</a></td>
+<td>Travail, enfants, âge et études de 753 femmes mariées</td>
+<td>753&nbsp;×&nbsp;8</td>
+<td>Mroz (1987) ; paquet carData</td>
+<td><a href="avancee.html">avancée, module 1</a></td>
+</tr>
+<tr class="even">
+<td><a href="data/cartes_credit.csv" download="">cartes_credit.csv</a></td>
+<td>1 319 demandes de carte de crédit : acceptées ou non</td>
+<td>1&nbsp;319&nbsp;×&nbsp;12</td>
+<td>Greene (2003) ; paquet AER</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><a href="data/formation_lalonde.csv" download="">formation_lalonde.csv</a></td>
+<td>Une formation pour l'emploi et le salaire de 614 personnes</td>
+<td>614&nbsp;×&nbsp;10</td>
+<td>LaLonde (1986) ; Dehejia et Wahba (1999) ; paquet MatchIt</td>
+<td></td>
 </tr>
 </tbody>
 </table>
@@ -403,193 +665,193 @@ window.MathJax = {
 <tr class="odd">
 <td><a href="data/menages4.csv" download="">menages4.csv</a></td>
 <td>Revenu et consommation de quatre ménages</td>
-<td>4 × 3</td>
+<td>4&nbsp;×&nbsp;3</td>
 <td><a href="cours/ch01.html">ch. 1</a>, <a href="exercices/serie00.html">série 00</a></td>
 </tr>
 <tr class="even">
 <td><a href="data/menages8.csv" download="">menages8.csv</a></td>
 <td>Revenu et dépense de huit ménages</td>
-<td>8 × 3</td>
+<td>8&nbsp;×&nbsp;3</td>
 <td><a href="cours/ch02.html">ch. 2</a></td>
 </tr>
 <tr class="odd">
 <td><a href="data/menages_disp8.csv" download="">menages_disp8.csv</a></td>
 <td>Huit ménages dont la dépense est de plus en plus dispersée</td>
-<td>8 × 3</td>
+<td>8&nbsp;×&nbsp;3</td>
 <td><a href="cours/ch04.html">ch. 4</a></td>
 </tr>
 <tr class="even">
 <td><a href="data/salaries6.csv" download="">salaries6.csv</a></td>
 <td>Ancienneté et salaire de six salariés</td>
-<td>6 × 3</td>
+<td>6&nbsp;×&nbsp;3</td>
 <td><a href="exercices/serie01.html">série 01</a></td>
 </tr>
 <tr class="odd">
 <td><a href="data/salaries8.csv" download="">salaries8.csv</a></td>
 <td>Secteur, formation et salaire de huit salariés</td>
-<td>8 × 3</td>
+<td>8&nbsp;×&nbsp;3</td>
 <td><a href="cours/ch05.html">ch. 5</a></td>
 </tr>
 <tr class="even">
 <td><a href="data/employes8.csv" download="">employes8.csv</a></td>
 <td>Diplôme, ancienneté et salaire de huit employés</td>
-<td>8 × 3</td>
+<td>8&nbsp;×&nbsp;3</td>
 <td><a href="exercices/serie04.html">série 04</a></td>
 </tr>
 <tr class="odd">
 <td><a href="data/pme5.csv" download="">pme5.csv</a></td>
 <td>Chiffre d'affaires, effectif et endettement de cinq PME (cours d'ADD)</td>
-<td>5 × 4</td>
+<td>5&nbsp;×&nbsp;4</td>
 <td><a href="exercices/serie01.html">série 01</a>, <a href="exercices/serie02.html">série 02</a>, <a href="exercices/serie03.html">série 03</a>, <a href="exercices/serie05.html">série 05</a></td>
 </tr>
 <tr class="even">
 <td><a href="data/agences20.csv" download="">agences20.csv</a></td>
 <td>Sept indicateurs pour vingt agences bancaires (cours d'ADD)</td>
-<td>20 × 9</td>
+<td>20&nbsp;×&nbsp;9</td>
 <td><a href="cours/ch03.html">ch. 3</a>, <a href="exercices/serie01.html">série 01</a>, <a href="exercices/serie02.html">série 02</a>, <a href="exercices/serie03.html">série 03</a>, <a href="exercices/serie04.html">série 04</a>, <a href="exercices/serie05.html">série 05</a></td>
 </tr>
 <tr class="odd">
 <td><a href="data/magasins6.csv" download="">magasins6.csv</a></td>
 <td>Publicité, vendeurs et ventes de six magasins</td>
-<td>6 × 4</td>
+<td>6&nbsp;×&nbsp;4</td>
 <td><a href="cours/ch03.html">ch. 3</a>, <a href="cours/ch06.html">ch. 6</a></td>
 </tr>
 <tr class="even">
 <td><a href="data/logements6.csv" download="">logements6.csv</a></td>
 <td>Surface, distance et loyer de six logements</td>
-<td>6 × 4</td>
+<td>6&nbsp;×&nbsp;4</td>
 <td><a href="exercices/serie02.html">série 02</a></td>
 </tr>
 <tr class="odd">
 <td><a href="data/entreprises8.csv" download="">entreprises8.csv</a></td>
 <td>Chiffre d'affaires et investissement de huit entreprises</td>
-<td>8 × 3</td>
+<td>8&nbsp;×&nbsp;3</td>
 <td><a href="exercices/serie03.html">série 03</a></td>
 </tr>
 <tr class="even">
 <td><a href="data/groupes8.csv" download="">groupes8.csv</a></td>
 <td>Deux groupes d'observations, pour les moindres carrés pondérés</td>
-<td>8 × 3</td>
+<td>8&nbsp;×&nbsp;3</td>
 <td><a href="cours/ch04.html">ch. 4</a></td>
 </tr>
 <tr class="odd">
 <td><a href="data/magasins_chow8.csv" download="">magasins_chow8.csv</a></td>
 <td>Publicité et ventes avant et après l'ouverture d'un site</td>
-<td>8 × 3</td>
+<td>8&nbsp;×&nbsp;3</td>
 <td><a href="exercices/serie03.html">série 03</a></td>
 </tr>
 <tr class="even">
 <td><a href="data/regions6.csv" download="">regions6.csv</a></td>
 <td>Ventes dans trois régions</td>
-<td>6 × 2</td>
+<td>6&nbsp;×&nbsp;2</td>
 <td><a href="cours/ch05.html">ch. 5</a></td>
 </tr>
 <tr class="odd">
 <td><a href="data/demande4.csv" download="">demande4.csv</a></td>
 <td>Prix et quantité demandée, pour une élasticité constante</td>
-<td>4 × 2</td>
+<td>4&nbsp;×&nbsp;2</td>
 <td><a href="cours/ch05.html">ch. 5</a></td>
 </tr>
 <tr class="even">
 <td><a href="data/benefice5.csv" download="">benefice5.csv</a></td>
 <td>Publicité et bénéfice, pour un modèle avec un carré</td>
-<td>5 × 2</td>
+<td>5&nbsp;×&nbsp;2</td>
 <td><a href="cours/ch05.html">ch. 5</a></td>
 </tr>
 <tr class="odd">
 <td><a href="data/engel5.csv" download="">engel5.csv</a></td>
 <td>Revenu et dépense alimentaire de cinq ménages</td>
-<td>5 × 2</td>
+<td>5&nbsp;×&nbsp;2</td>
 <td><a href="exercices/serie04.html">série 04</a></td>
 </tr>
 <tr class="even">
 <td><a href="data/parcelles5.csv" download="">parcelles5.csv</a></td>
 <td>Engrais et rendement de cinq parcelles</td>
-<td>5 × 2</td>
+<td>5&nbsp;×&nbsp;2</td>
 <td><a href="exercices/serie04.html">série 04</a>, <a href="exercices/serie05.html">série 05</a></td>
 </tr>
 <tr class="odd">
 <td><a href="data/trois_points.csv" download="">trois_points.csv</a></td>
 <td>Trois points, pour comprendre le sur-ajustement</td>
-<td>3 × 2</td>
+<td>3&nbsp;×&nbsp;2</td>
 <td><a href="cours/ch06.html">ch. 6</a></td>
 </tr>
 <tr class="even">
 <td><a href="data/six_iv.csv" download="">six_iv.csv</a></td>
 <td>Six observations avec un instrument</td>
-<td>6 × 3</td>
+<td>6&nbsp;×&nbsp;3</td>
 <td><a href="cours/ch07.html">ch. 7</a></td>
 </tr>
 <tr class="odd">
 <td><a href="data/formation8.csv" download="">formation8.csv</a></td>
 <td>Invitation, heures de formation et production de huit salariés</td>
-<td>8 × 3</td>
+<td>8&nbsp;×&nbsp;3</td>
 <td><a href="exercices/serie06.html">série 06</a></td>
 </tr>
 <tr class="even">
 <td><a href="data/marche4.csv" download="">marche4.csv</a></td>
 <td>Météo, prix et quantité sur un marché</td>
-<td>4 × 4</td>
+<td>4&nbsp;×&nbsp;4</td>
 <td><a href="exercices/serie06.html">série 06</a></td>
 </tr>
 <tr class="odd">
 <td><a href="data/revenu4.csv" download="">revenu4.csv</a></td>
 <td>Revenu vrai et revenu déclaré : l'erreur de mesure</td>
-<td>4 × 3</td>
+<td>4&nbsp;×&nbsp;3</td>
 <td><a href="exercices/serie06.html">série 06</a></td>
 </tr>
 <tr class="even">
 <td><a href="data/quatre_marches.csv" download="">quatre_marches.csv</a></td>
 <td>Offre et demande sur quatre marchés</td>
-<td>4 × 4</td>
+<td>4&nbsp;×&nbsp;4</td>
 <td><a href="cours/ch08.html">ch. 8</a></td>
 </tr>
 <tr class="odd">
 <td><a href="data/marche_ble4.csv" download="">marche_ble4.csv</a></td>
 <td>Le marché du blé : revenu, coût, prix, quantité</td>
-<td>4 × 4</td>
+<td>4&nbsp;×&nbsp;4</td>
 <td><a href="exercices/serie07.html">série 07</a></td>
 </tr>
 <tr class="even">
 <td><a href="data/keynes4.csv" download="">keynes4.csv</a></td>
 <td>Un petit modèle de Keynes</td>
-<td>4 × 3</td>
+<td>4&nbsp;×&nbsp;3</td>
 <td><a href="exercices/serie07.html">série 07</a></td>
 </tr>
 <tr class="odd">
 <td><a href="data/deux_marches.csv" download="">deux_marches.csv</a></td>
 <td>Deux marches aléatoires sans aucun lien</td>
-<td>9 × 3</td>
+<td>9&nbsp;×&nbsp;3</td>
 <td><a href="cours/ch09.html">ch. 9</a></td>
 </tr>
 <tr class="even">
 <td><a href="data/hotel8.csv" download="">hotel8.csv</a></td>
 <td>Les nuitées d'un hôtel pendant huit trimestres</td>
-<td>8 × 2</td>
+<td>8&nbsp;×&nbsp;2</td>
 <td><a href="exercices/serie08.html">série 08</a></td>
 </tr>
 <tr class="odd">
 <td><a href="data/inflation7.csv" download="">inflation7.csv</a></td>
 <td>Sept années d'inflation</td>
-<td>7 × 2</td>
+<td>7&nbsp;×&nbsp;2</td>
 <td><a href="exercices/serie08.html">série 08</a></td>
 </tr>
 <tr class="even">
 <td><a href="data/entreprises_panel9.csv" download="">entreprises_panel9.csv</a></td>
 <td>Trois entreprises pendant trois ans</td>
-<td>9 × 4</td>
+<td>9&nbsp;×&nbsp;4</td>
 <td><a href="cours/ch10.html">ch. 10</a></td>
 </tr>
 <tr class="odd">
 <td><a href="data/boutiques9.csv" download="">boutiques9.csv</a></td>
 <td>Prix et ventes de trois boutiques pendant trois ans</td>
-<td>9 × 4</td>
+<td>9&nbsp;×&nbsp;4</td>
 <td><a href="exercices/serie09.html">série 09</a></td>
 </tr>
 <tr class="even">
 <td><a href="data/etudiants5.csv" download="">etudiants5.csv</a></td>
 <td>Heures de travail et note de cinq étudiants</td>
-<td>5 × 3</td>
+<td>5&nbsp;×&nbsp;3</td>
 <td><a href="exercices/serie00.html">série 00</a></td>
 </tr>
 </tbody>

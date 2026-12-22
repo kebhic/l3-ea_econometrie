@@ -1,103 +1,131 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://kebhic.github.io/l3-ea_econometrie/r.html</loc>
-    <lastmod>2026-12-22T17:54:36.069Z</lastmod>
+    <loc>https://kebhic.github.io/l3-ea_econometrie/programme.html</loc>
+    <lastmod>2026-12-22T19:06:30.667Z</lastmod>
   </url>
   <url>
     <loc>https://kebhic.github.io/l3-ea_econometrie/index.html</loc>
-    <lastmod>2026-12-22T17:51:17.097Z</lastmod>
+    <lastmod>2026-12-22T19:06:30.865Z</lastmod>
   </url>
   <url>
     <loc>https://kebhic.github.io/l3-ea_econometrie/exercices/serie08.html</loc>
-    <lastmod>2026-12-22T17:54:47.853Z</lastmod>
+    <lastmod>2026-12-22T19:07:09.415Z</lastmod>
   </url>
   <url>
     <loc>https://kebhic.github.io/l3-ea_econometrie/exercices/serie06.html</loc>
-    <lastmod>2026-12-22T17:54:47.842Z</lastmod>
+    <lastmod>2026-12-22T19:07:09.409Z</lastmod>
   </url>
   <url>
     <loc>https://kebhic.github.io/l3-ea_econometrie/exercices/serie04.html</loc>
-    <lastmod>2026-12-22T17:54:47.833Z</lastmod>
+    <lastmod>2026-12-22T19:07:09.402Z</lastmod>
   </url>
   <url>
     <loc>https://kebhic.github.io/l3-ea_econometrie/exercices/serie02.html</loc>
-    <lastmod>2026-12-22T17:54:47.822Z</lastmod>
+    <lastmod>2026-12-22T19:07:09.395Z</lastmod>
   </url>
   <url>
     <loc>https://kebhic.github.io/l3-ea_econometrie/exercices/serie00.html</loc>
-    <lastmod>2026-12-22T17:54:47.812Z</lastmod>
+    <lastmod>2026-12-22T19:07:09.386Z</lastmod>
   </url>
   <url>
-    <loc>https://kebhic.github.io/l3-ea_econometrie/documents.html</loc>
-    <lastmod>2026-12-22T17:54:36.069Z</lastmod>
+    <loc>https://kebhic.github.io/l3-ea_econometrie/evaluation/projets.html</loc>
+    <lastmod>2026-12-22T19:07:07.723Z</lastmod>
   </url>
   <url>
-    <loc>https://kebhic.github.io/l3-ea_econometrie/cours/ch09.html</loc>
-    <lastmod>2026-12-22T17:54:47.774Z</lastmod>
-  </url>
-  <url>
-    <loc>https://kebhic.github.io/l3-ea_econometrie/cours/ch07.html</loc>
-    <lastmod>2026-12-22T17:54:47.760Z</lastmod>
-  </url>
-  <url>
-    <loc>https://kebhic.github.io/l3-ea_econometrie/cours/ch05.html</loc>
-    <lastmod>2026-12-22T17:54:47.748Z</lastmod>
-  </url>
-  <url>
-    <loc>https://kebhic.github.io/l3-ea_econometrie/cours/ch03.html</loc>
-    <lastmod>2026-12-22T17:54:47.735Z</lastmod>
-  </url>
-  <url>
-    <loc>https://kebhic.github.io/l3-ea_econometrie/cours/ch01.html</loc>
-    <lastmod>2026-12-22T17:54:47.712Z</lastmod>
-  </url>
-  <url>
-    <loc>https://kebhic.github.io/l3-ea_econometrie/cours/ch02.html</loc>
-    <lastmod>2026-12-22T17:54:47.725Z</lastmod>
-  </url>
-  <url>
-    <loc>https://kebhic.github.io/l3-ea_econometrie/cours/ch04.html</loc>
-    <lastmod>2026-12-22T17:54:47.742Z</lastmod>
-  </url>
-  <url>
-    <loc>https://kebhic.github.io/l3-ea_econometrie/cours/ch06.html</loc>
-    <lastmod>2026-12-22T17:54:47.755Z</lastmod>
-  </url>
-  <url>
-    <loc>https://kebhic.github.io/l3-ea_econometrie/cours/ch08.html</loc>
-    <lastmod>2026-12-22T17:54:47.764Z</lastmod>
-  </url>
-  <url>
-    <loc>https://kebhic.github.io/l3-ea_econometrie/cours/ch10.html</loc>
-    <lastmod>2026-12-22T17:54:47.780Z</lastmod>
+    <loc>https://kebhic.github.io/l3-ea_econometrie/environnement.html</loc>
+    <lastmod>2026-12-22T19:06:30.859Z</lastmod>
   </url>
   <url>
     <loc>https://kebhic.github.io/l3-ea_econometrie/donnees.html</loc>
-    <lastmod>2026-12-22T17:54:36.068Z</lastmod>
+    <lastmod>2026-12-22T19:06:30.676Z</lastmod>
+  </url>
+  <url>
+    <loc>https://kebhic.github.io/l3-ea_econometrie/cours/ch10.html</loc>
+    <lastmod>2026-12-22T19:07:09.352Z</lastmod>
+  </url>
+  <url>
+    <loc>https://kebhic.github.io/l3-ea_econometrie/cours/ch08.html</loc>
+    <lastmod>2026-12-22T19:07:09.343Z</lastmod>
+  </url>
+  <url>
+    <loc>https://kebhic.github.io/l3-ea_econometrie/cours/ch06.html</loc>
+    <lastmod>2026-12-22T19:07:09.334Z</lastmod>
+  </url>
+  <url>
+    <loc>https://kebhic.github.io/l3-ea_econometrie/cours/ch04.html</loc>
+    <lastmod>2026-12-22T19:07:09.324Z</lastmod>
+  </url>
+  <url>
+    <loc>https://kebhic.github.io/l3-ea_econometrie/cours/ch02.html</loc>
+    <lastmod>2026-12-22T19:07:09.308Z</lastmod>
+  </url>
+  <url>
+    <loc>https://kebhic.github.io/l3-ea_econometrie/avancee.html</loc>
+    <lastmod>2026-12-22T19:07:07.725Z</lastmod>
+  </url>
+  <url>
+    <loc>https://kebhic.github.io/l3-ea_econometrie/applications.html</loc>
+    <lastmod>2026-12-22T19:07:07.716Z</lastmod>
+  </url>
+  <url>
+    <loc>https://kebhic.github.io/l3-ea_econometrie/cours/ch01.html</loc>
+    <lastmod>2026-12-22T19:07:09.282Z</lastmod>
+  </url>
+  <url>
+    <loc>https://kebhic.github.io/l3-ea_econometrie/cours/ch03.html</loc>
+    <lastmod>2026-12-22T19:07:09.317Z</lastmod>
+  </url>
+  <url>
+    <loc>https://kebhic.github.io/l3-ea_econometrie/cours/ch05.html</loc>
+    <lastmod>2026-12-22T19:07:09.329Z</lastmod>
+  </url>
+  <url>
+    <loc>https://kebhic.github.io/l3-ea_econometrie/cours/ch07.html</loc>
+    <lastmod>2026-12-22T19:07:09.338Z</lastmod>
+  </url>
+  <url>
+    <loc>https://kebhic.github.io/l3-ea_econometrie/cours/ch09.html</loc>
+    <lastmod>2026-12-22T19:07:09.348Z</lastmod>
+  </url>
+  <url>
+    <loc>https://kebhic.github.io/l3-ea_econometrie/cours/index.html</loc>
+    <lastmod>2026-12-22T19:06:30.671Z</lastmod>
+  </url>
+  <url>
+    <loc>https://kebhic.github.io/l3-ea_econometrie/enseignant.html</loc>
+    <lastmod>2026-12-22T19:07:07.726Z</lastmod>
+  </url>
+  <url>
+    <loc>https://kebhic.github.io/l3-ea_econometrie/evaluation/index.html</loc>
+    <lastmod>2026-12-22T19:07:07.719Z</lastmod>
+  </url>
+  <url>
+    <loc>https://kebhic.github.io/l3-ea_econometrie/exercices/index.html</loc>
+    <lastmod>2026-12-22T19:06:30.673Z</lastmod>
   </url>
   <url>
     <loc>https://kebhic.github.io/l3-ea_econometrie/exercices/serie01.html</loc>
-    <lastmod>2026-12-22T17:54:47.817Z</lastmod>
+    <lastmod>2026-12-22T19:07:09.390Z</lastmod>
   </url>
   <url>
     <loc>https://kebhic.github.io/l3-ea_econometrie/exercices/serie03.html</loc>
-    <lastmod>2026-12-22T17:54:47.827Z</lastmod>
+    <lastmod>2026-12-22T19:07:09.399Z</lastmod>
   </url>
   <url>
     <loc>https://kebhic.github.io/l3-ea_econometrie/exercices/serie05.html</loc>
-    <lastmod>2026-12-22T17:54:47.838Z</lastmod>
+    <lastmod>2026-12-22T19:07:09.406Z</lastmod>
   </url>
   <url>
     <loc>https://kebhic.github.io/l3-ea_econometrie/exercices/serie07.html</loc>
-    <lastmod>2026-12-22T17:54:47.845Z</lastmod>
+    <lastmod>2026-12-22T19:07:09.412Z</lastmod>
   </url>
   <url>
     <loc>https://kebhic.github.io/l3-ea_econometrie/exercices/serie09.html</loc>
-    <lastmod>2026-12-22T17:54:47.858Z</lastmod>
+    <lastmod>2026-12-22T19:07:09.418Z</lastmod>
   </url>
   <url>
     <loc>https://kebhic.github.io/l3-ea_econometrie/laboratoire.html</loc>
-    <lastmod>2026-12-22T17:54:36.068Z</lastmod>
+    <lastmod>2026-12-22T19:06:30.864Z</lastmod>
   </url>
 </urlset>

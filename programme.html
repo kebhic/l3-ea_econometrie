@@ -6,9 +6,9 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
-<meta name="description" content="Le manuel, les Beamer en clair et en sombre, et les séries corrigées, en PDF.">
+<meta name="description" content="Dix séances de cours, une par chapitre. Le semestre réel laisse rarement plus de temps&nbsp;: tout l’essentiel tient dans ces dix séances.">
 
-<title>Documents à imprimer ou à projeter – Économétrie I · L3 EA</title>
+<title>Programme du semestre – Économétrie I · L3 EA</title>
 <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -41,8 +41,8 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-e56162eb7cb0487cf4283c95f7c43c47.css" rel="prefetch" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-0ed447d0ddae8587bb635271576daedc.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-8d9ff6c18a349d243193f03885ba6245.min.css" rel="prefetch" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-6687f3d2028c50c441f0bba656aa71d1.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-ab7c8370bc864056f48020086b6c070f.min.css" rel="prefetch" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -94,12 +94,9 @@ window.MathJax = {
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
-    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+    <nav class="navbar navbar-expand-xl " data-bs-theme="dark">
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
-    <a href="./index.html" class="navbar-brand navbar-brand-logo">
-    <img src="./images/icone.svg" alt="Une droite et trois points" class="navbar-logo">
-    </a>
     <a class="navbar-brand" href="./index.html">
     <span class="navbar-title">Économétrie I</span>
     </a>
@@ -110,11 +107,20 @@ window.MathJax = {
 </button>
           <div class="collapse navbar-collapse" id="navbarCollapse">
             <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link active" href="./programme.html" aria-current="page"> 
+<span class="menu-text">Programme</span></a>
+  </li>  
   <li class="nav-item dropdown ">
     <a class="nav-link dropdown-toggle" href="#" id="nav-menu-cours" role="link" data-bs-toggle="dropdown" aria-expanded="false">
- <span class="menu-text">β Cours</span>
+ <span class="menu-text">Cours</span>
     </a>
     <ul class="dropdown-menu" aria-labelledby="nav-menu-cours">    
+        <li>
+    <a class="dropdown-item" href="./cours/index.html">
+ <span class="dropdown-text">Tous les supports (PDF, Beamers, animés)</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
         <li>
     <a class="dropdown-item" href="./cours/ch01.html">
  <span class="dropdown-text">1. Introduction à l’économétrie</span></a>
@@ -155,13 +161,23 @@ window.MathJax = {
     <a class="dropdown-item" href="./cours/ch10.html">
  <span class="dropdown-text">10. Mener une étude</span></a>
   </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li>
+    <a class="dropdown-item" href="./laboratoire.html">
+ <span class="dropdown-text">Outils interactifs</span></a>
+  </li>  
     </ul>
   </li>
   <li class="nav-item dropdown ">
-    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-exercices" role="link" data-bs-toggle="dropdown" aria-expanded="false">
- <span class="menu-text">ε Exercices</span>
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-td-et-tp" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">TD et TP</span>
     </a>
-    <ul class="dropdown-menu" aria-labelledby="nav-menu-exercices">    
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-td-et-tp">    
+        <li>
+    <a class="dropdown-item" href="./exercices/index.html">
+ <span class="dropdown-text">Les dix séries (PDF et pages)</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
         <li>
     <a class="dropdown-item" href="./exercices/serie00.html">
  <span class="dropdown-text">Série n°00&nbsp;: révision et premiers pas dans R</span></a>
@@ -205,20 +221,47 @@ window.MathJax = {
     </ul>
   </li>
   <li class="nav-item">
-    <a class="nav-link" href="./laboratoire.html"> 
-<span class="menu-text">ŷ Laboratoire</span></a>
+    <a class="nav-link" href="./applications.html"> 
+<span class="menu-text">Applications</span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="./donnees.html"> 
-<span class="menu-text">X Données</span></a>
+<span class="menu-text">Données</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="./r.html"> 
-<span class="menu-text">R</span></a>
+    <a class="nav-link" href="./environnement.html"> 
+<span class="menu-text">Environnement</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-valuation" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Évaluation</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-valuation">    
+        <li>
+    <a class="dropdown-item" href="./evaluation/index.html">
+ <span class="dropdown-text">Vue d’ensemble</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./evaluation/projets.html">
+ <span class="dropdown-text">Trente projets à remettre</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./evaluation/index.html#interrogations">
+ <span class="dropdown-text">Interrogations types (1 heure)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./evaluation/index.html#examens">
+ <span class="dropdown-text">Examens types</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link" href="./avancee.html"> 
+<span class="menu-text">Économétrie avancée</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link active" href="./documents.html" aria-current="page"> 
-<span class="menu-text">Documents</span></a>
+    <a class="nav-link" href="./enseignant.html"> 
+<span class="menu-text">L’enseignant</span></a>
   </li>  
 </ul>
           </div> <!-- /navcollapse -->
@@ -238,12 +281,12 @@ window.MathJax = {
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">Documents à imprimer ou à projeter</h1>
+<h1 class="title">Programme du semestre</h1>
 </div>
 
 <div>
   <div class="description">
-    Le manuel, les Beamer en clair et en sombre, et les séries corrigées, en PDF.
+    Dix séances de cours, une par chapitre. Le semestre réel laisse rarement plus de temps&nbsp;: tout l’essentiel tient dans ces dix séances.
   </div>
 </div>
 
@@ -260,87 +303,108 @@ window.MathJax = {
 </header>
 
 
-<section id="le-manuel" class="level2">
-<h2 class="anchored" data-anchor-id="le-manuel">Le manuel</h2>
-<p><a href="pdf/Econometrie-I.pdf"><strong>Économétrie I</strong>, manuel complet (PDF, 482 pages)</a>. Dix chapitres, des démonstrations, des exercices corrigés, sept annexes (mathématiques, statistique, matrices, R, tables, données, glossaire).</p>
-</section>
-<section id="chapitre-par-chapitre" class="level2">
-<h2 class="anchored" data-anchor-id="chapitre-par-chapitre">Chapitre par chapitre</h2>
-<p>Le Beamer <strong>clair</strong> est fait pour une salle éclairée et pour l’impression. Le <strong>sombre</strong> est fait pour une salle obscure.</p>
-<div class="t-page">
-<table class="table caption-top" data-quarto-postprocess="true">
+<section id="séance-par-séance" class="level2">
+<h2 class="anchored" data-anchor-id="séance-par-séance">Séance par séance</h2>
+<table class="t-formats caption-top table" data-quarto-postprocess="true">
 <thead>
 <tr class="header">
-<th data-quarto-table-cell-role="th">Chapitre</th>
-<th data-quarto-table-cell-role="th">Beamer</th>
-<th data-quarto-table-cell-role="th">Série corrigée</th>
-<th data-quarto-table-cell-role="th">Manuel</th>
+<th data-quarto-table-cell-role="th">Séance</th>
+<th data-quarto-table-cell-role="th">Contenu</th>
+<th data-quarto-table-cell-role="th">À préparer</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td><a href="cours/ch01.html">1. Introduction à l'économétrie</a></td>
-<td><a href="pdf/beamer_ch01_clair.pdf">clair</a> · <a href="pdf/beamer_ch01_sombre.pdf">sombre</a></td>
-<td><a href="pdf/serie00_revision.pdf">série n°00</a></td>
-<td><a href="pdf/Econometrie-I.pdf#page=14">à la bonne page</a></td>
+<td>1</td>
+<td><strong><a href="cours/ch01.html">Introduction à l'économétrie</a></strong><span class="small">Le métier d'économètre, les types de données, une première droite, R sans peur.</span></td>
+<td><span class="formats"><a href="pdf/cours/chapitre_01.pdf" class="f f-cours">Cours PDF</a><a href="animes/anime_ch01.html" class="f f-anime" target="_blank" rel="noopener">▶ Animé</a><a href="exercices/serie00.html" class="f">Série n°00</a></span></td>
 </tr>
 <tr class="even">
-<td><a href="cours/ch02.html">2. La régression simple</a></td>
-<td><a href="pdf/beamer_ch02_clair.pdf">clair</a> · <a href="pdf/beamer_ch02_sombre.pdf">sombre</a></td>
-<td><a href="pdf/serie01_regression_simple.pdf">série n°01</a></td>
-<td><a href="pdf/Econometrie-I.pdf#page=50">à la bonne page</a></td>
+<td>2</td>
+<td><strong><a href="cours/ch02.html">La régression simple</a></strong><span class="small">Moindres carrés à la main et en matrices, tests, intervalle, prévision.</span></td>
+<td><span class="formats"><a href="pdf/cours/chapitre_02.pdf" class="f f-cours">Cours PDF</a><a href="animes/anime_ch02.html" class="f f-anime" target="_blank" rel="noopener">▶ Animé</a><a href="exercices/serie01.html" class="f">Série n°01</a></span></td>
 </tr>
 <tr class="odd">
-<td><a href="cours/ch03.html">3. La régression multiple</a></td>
-<td><a href="pdf/beamer_ch03_clair.pdf">clair</a> · <a href="pdf/beamer_ch03_sombre.pdf">sombre</a></td>
-<td><a href="pdf/serie02_regression_multiple.pdf">série n°02</a></td>
-<td><a href="pdf/Econometrie-I.pdf#page=93">à la bonne page</a></td>
+<td>3</td>
+<td><strong><a href="cours/ch03.html">La régression multiple</a></strong><span class="small">Effet « toutes choses égales », test F, variable oubliée.</span></td>
+<td><span class="formats"><a href="pdf/cours/chapitre_03.pdf" class="f f-cours">Cours PDF</a><a href="animes/anime_ch03.html" class="f f-anime" target="_blank" rel="noopener">▶ Animé</a><a href="exercices/serie02.html" class="f">Série n°02</a></span></td>
 </tr>
 <tr class="even">
-<td><a href="cours/ch04.html">4. Les diagnostics</a></td>
-<td><a href="pdf/beamer_ch04_clair.pdf">clair</a> · <a href="pdf/beamer_ch04_sombre.pdf">sombre</a></td>
-<td><a href="pdf/serie03_diagnostics.pdf">série n°03</a></td>
-<td><a href="pdf/Econometrie-I.pdf#page=137">à la bonne page</a></td>
+<td>4</td>
+<td><strong><a href="cours/ch04.html">Les diagnostics</a></strong><span class="small">Colinéarité, variance non constante, points influents, forme du modèle.</span></td>
+<td><span class="formats"><a href="pdf/cours/chapitre_04.pdf" class="f f-cours">Cours PDF</a><a href="animes/anime_ch04.html" class="f f-anime" target="_blank" rel="noopener">▶ Animé</a><a href="exercices/serie03.html" class="f">Série n°03</a></span></td>
 </tr>
 <tr class="odd">
-<td><a href="cours/ch05.html">5. Indicatrices et formes</a></td>
-<td><a href="pdf/beamer_ch05_clair.pdf">clair</a> · <a href="pdf/beamer_ch05_sombre.pdf">sombre</a></td>
-<td><a href="pdf/serie04_indicatrices.pdf">série n°04</a></td>
-<td><a href="pdf/Econometrie-I.pdf#page=183">à la bonne page</a></td>
+<td>5</td>
+<td><strong><a href="cours/ch05.html">Indicatrices et formes</a></strong><span class="small">Femme ou homme, trimestre, logarithme, courbe, interaction.</span></td>
+<td><span class="formats"><a href="pdf/cours/chapitre_05.pdf" class="f f-cours">Cours PDF</a><a href="animes/anime_ch05.html" class="f f-anime" target="_blank" rel="noopener">▶ Animé</a><a href="exercices/serie04.html" class="f">Série n°04</a></span></td>
 </tr>
 <tr class="even">
-<td><a href="cours/ch06.html">6. Choisir un modèle</a></td>
-<td><a href="pdf/beamer_ch06_clair.pdf">clair</a> · <a href="pdf/beamer_ch06_sombre.pdf">sombre</a></td>
-<td><a href="pdf/serie05_selection.pdf">série n°05</a></td>
-<td><a href="pdf/Econometrie-I.pdf#page=225">à la bonne page</a></td>
+<td>6</td>
+<td><strong><a href="cours/ch06.html">Choisir un modèle</a></strong><span class="small">AIC, BIC, validation croisée, sur-ajustement.</span></td>
+<td><span class="formats"><a href="pdf/cours/chapitre_06.pdf" class="f f-cours">Cours PDF</a><a href="animes/anime_ch06.html" class="f f-anime" target="_blank" rel="noopener">▶ Animé</a><a href="exercices/serie05.html" class="f">Série n°05</a></span></td>
 </tr>
 <tr class="odd">
-<td><a href="cours/ch07.html">7. Les variables instrumentales</a></td>
-<td><a href="pdf/beamer_ch07_clair.pdf">clair</a> · <a href="pdf/beamer_ch07_sombre.pdf">sombre</a></td>
-<td><a href="pdf/serie06_instruments.pdf">série n°06</a></td>
-<td><a href="pdf/Econometrie-I.pdf#page=260">à la bonne page</a></td>
+<td>7</td>
+<td><strong><a href="cours/ch07.html">Les variables instrumentales</a></strong><span class="small">Pourquoi x peut être « malade », et comment le soigner.</span></td>
+<td><span class="formats"><a href="pdf/cours/chapitre_07.pdf" class="f f-cours">Cours PDF</a><a href="animes/anime_ch07.html" class="f f-anime" target="_blank" rel="noopener">▶ Animé</a><a href="exercices/serie06.html" class="f">Série n°06</a></span></td>
 </tr>
 <tr class="even">
-<td><a href="cours/ch08.html">8. Plusieurs équations</a></td>
-<td><a href="pdf/beamer_ch08_clair.pdf">clair</a> · <a href="pdf/beamer_ch08_sombre.pdf">sombre</a></td>
-<td><a href="pdf/serie07_systemes.pdf">série n°07</a></td>
-<td><a href="pdf/Econometrie-I.pdf#page=297">à la bonne page</a></td>
+<td>8</td>
+<td><strong><a href="cours/ch08.html">Plusieurs équations</a></strong><span class="small">Offre et demande, forme réduite, identification.</span></td>
+<td><span class="formats"><a href="pdf/cours/chapitre_08.pdf" class="f f-cours">Cours PDF</a><a href="animes/anime_ch08.html" class="f f-anime" target="_blank" rel="noopener">▶ Animé</a><a href="exercices/serie07.html" class="f">Série n°07</a></span></td>
 </tr>
 <tr class="odd">
-<td><a href="cours/ch09.html">9. Les séries temporelles</a></td>
-<td><a href="pdf/beamer_ch09_clair.pdf">clair</a> · <a href="pdf/beamer_ch09_sombre.pdf">sombre</a></td>
-<td><a href="pdf/serie08_series_temporelles.pdf">série n°08</a></td>
-<td><a href="pdf/Econometrie-I.pdf#page=333">à la bonne page</a></td>
+<td>9</td>
+<td><strong><a href="cours/ch09.html">Les séries temporelles</a></strong><span class="small">Tendance, mémoire, régression trompeuse, Dickey–Fuller.</span></td>
+<td><span class="formats"><a href="pdf/cours/chapitre_09.pdf" class="f f-cours">Cours PDF</a><a href="animes/anime_ch09.html" class="f f-anime" target="_blank" rel="noopener">▶ Animé</a><a href="exercices/serie08.html" class="f">Série n°08</a></span></td>
 </tr>
 <tr class="even">
-<td><a href="cours/ch10.html">10. Mener une étude</a></td>
-<td><a href="pdf/beamer_ch10_clair.pdf">clair</a> · <a href="pdf/beamer_ch10_sombre.pdf">sombre</a></td>
-<td><a href="pdf/serie09_etude_complete.pdf">série n°09</a></td>
-<td><a href="pdf/Econometrie-I.pdf#page=381">à la bonne page</a></td>
+<td>10</td>
+<td><strong><a href="cours/ch10.html">Mener une étude</a></strong><span class="small">Cointégration, panel, plan d'une étude, rédaction.</span></td>
+<td><span class="formats"><a href="pdf/cours/chapitre_10.pdf" class="f f-cours">Cours PDF</a><a href="animes/anime_ch10.html" class="f f-anime" target="_blank" rel="noopener">▶ Animé</a><a href="exercices/serie09.html" class="f">Série n°09</a></span></td>
 </tr>
 </tbody>
 </table>
-</div>
+</section>
+<section id="sil-manque-une-séance" class="level2">
+<h2 class="anchored" data-anchor-id="sil-manque-une-séance">S’il manque une séance</h2>
+<ul>
+<li>Le chapitre 8 (plusieurs équations) peut être réduit à sa première moitié&nbsp;: le problème et la forme réduite.</li>
+<li>Le chapitre 10 peut devenir une séance de projet&nbsp;: on suit le plan d’une étude sur les données des étudiants.</li>
+<li>Les chapitres 1 à 5 et le chapitre 9 forment le cœur du cours. On ne les raccourcit pas.</li>
+</ul>
+</section>
+<section id="sil-reste-une-séance-ou-deux" class="level2">
+<h2 class="anchored" data-anchor-id="sil-reste-une-séance-ou-deux">S’il reste une séance ou deux</h2>
+<ul>
+<li>Une séance de révision avec un <a href="./evaluation/index.html#examens">examen type</a>.</li>
+<li>Une séance pour présenter les <a href="./evaluation/projets.html">projets</a>.</li>
+</ul>
+</section>
+<section id="avant-de-commencer" class="level2">
+<h2 class="anchored" data-anchor-id="avant-de-commencer">Avant de commencer</h2>
+<p>Il faut connaître la moyenne, la variance, les tests simples et le calcul matriciel du cours d’analyse des données (S5). Le chapitre 1 et la <a href="./exercices/serie00.html">série n°00</a> servent à réviser.</p>
+</section>
+<section id="à-la-fin-du-semestre-vous-saurez" class="level2">
+<h2 class="anchored" data-anchor-id="à-la-fin-du-semestre-vous-saurez">À la fin du semestre, vous saurez</h2>
+<ol type="1">
+<li>écrire un modèle à partir d’une question économique&nbsp;;</li>
+<li>l’estimer à la main sur un petit tableau, puis avec R&nbsp;;</li>
+<li>vérifier si l’on peut croire le résultat&nbsp;;</li>
+<li>l’expliquer en mots simples, avec ses limites&nbsp;;</li>
+<li>mener une petite étude du début à la fin.</li>
+</ol>
+</section>
+<section id="les-livres" class="level2">
+<h2 class="anchored" data-anchor-id="les-livres">Les livres</h2>
+<ul>
+<li>Wooldridge, <em>Introductory Econometrics: A Modern Approach</em>.</li>
+<li>Gujarati et Porter, <em>Basic Econometrics</em>.</li>
+<li>Stock et Watson, <em>Introduction to Econometrics</em>.</li>
+<li>Bourbonnais, <em>Économétrie</em>, Dunod.</li>
+</ul>
+<p>La liste complète est à la fin du <a href="pdf/Econometrie-I.pdf">manuel</a>.</p>
 
 
 </section>

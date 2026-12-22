@@ -6,9 +6,9 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
-<meta name="description" content="R de base suffit pour tout le semestre. Aucun package à installer.">
+<meta name="description" content="Neuf études sur des données réelles. Chacune utilise la méthode d’un chapitre pour répondre à une vraie question.">
 
-<title>R pour ce cours – Économétrie I · L3 EA</title>
+<title>Applications – Économétrie I · L3 EA</title>
 <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -20,40 +20,6 @@ ul.task-list li input[type="checkbox"] {
   width: 0.8em;
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
-}
-/* CSS for syntax highlighting */
-pre > code.sourceCode { white-space: pre; position: relative; }
-pre > code.sourceCode > span { line-height: 1.25; }
-pre > code.sourceCode > span:empty { height: 1.2em; }
-.sourceCode { overflow: visible; }
-code.sourceCode > span { color: inherit; text-decoration: inherit; }
-div.sourceCode { margin: 1em 0; }
-pre.sourceCode { margin: 0; }
-@media screen {
-div.sourceCode { overflow: auto; }
-}
-@media print {
-pre > code.sourceCode { white-space: pre-wrap; }
-pre > code.sourceCode > span { display: inline-block; text-indent: -5em; padding-left: 5em; }
-}
-pre.numberSource code
-  { counter-reset: source-line 0; }
-pre.numberSource code > span
-  { position: relative; left: -4em; counter-increment: source-line; }
-pre.numberSource code > span > a:first-child::before
-  { content: counter(source-line);
-    position: relative; left: -1em; text-align: right; vertical-align: baseline;
-    border: none; display: inline-block;
-    -webkit-touch-callout: none; -webkit-user-select: none;
-    -khtml-user-select: none; -moz-user-select: none;
-    -ms-user-select: none; user-select: none;
-    padding: 0 4px; width: 4em;
-  }
-pre.numberSource { margin-left: 3em;  padding-left: 4px; }
-div.sourceCode
-  {   }
-@media screen {
-pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
 }
 </style>
 
@@ -75,8 +41,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-e56162eb7cb0487cf4283c95f7c43c47.css" rel="prefetch" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-0ed447d0ddae8587bb635271576daedc.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-8d9ff6c18a349d243193f03885ba6245.min.css" rel="prefetch" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-6687f3d2028c50c441f0bba656aa71d1.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-ab7c8370bc864056f48020086b6c070f.min.css" rel="prefetch" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -124,16 +90,13 @@ window.MathJax = {
 
 </head>
 
-<body class="nav-fixed page-simple">
+<body class="nav-fixed page-simple page-large">
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
-    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+    <nav class="navbar navbar-expand-xl " data-bs-theme="dark">
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
-    <a href="./index.html" class="navbar-brand navbar-brand-logo">
-    <img src="./images/icone.svg" alt="Une droite et trois points" class="navbar-logo">
-    </a>
     <a class="navbar-brand" href="./index.html">
     <span class="navbar-title">Économétrie I</span>
     </a>
@@ -144,11 +107,20 @@ window.MathJax = {
 </button>
           <div class="collapse navbar-collapse" id="navbarCollapse">
             <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="./programme.html"> 
+<span class="menu-text">Programme</span></a>
+  </li>  
   <li class="nav-item dropdown ">
     <a class="nav-link dropdown-toggle" href="#" id="nav-menu-cours" role="link" data-bs-toggle="dropdown" aria-expanded="false">
- <span class="menu-text">β Cours</span>
+ <span class="menu-text">Cours</span>
     </a>
     <ul class="dropdown-menu" aria-labelledby="nav-menu-cours">    
+        <li>
+    <a class="dropdown-item" href="./cours/index.html">
+ <span class="dropdown-text">Tous les supports (PDF, Beamers, animés)</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
         <li>
     <a class="dropdown-item" href="./cours/ch01.html">
  <span class="dropdown-text">1. Introduction à l’économétrie</span></a>
@@ -189,13 +161,23 @@ window.MathJax = {
     <a class="dropdown-item" href="./cours/ch10.html">
  <span class="dropdown-text">10. Mener une étude</span></a>
   </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li>
+    <a class="dropdown-item" href="./laboratoire.html">
+ <span class="dropdown-text">Outils interactifs</span></a>
+  </li>  
     </ul>
   </li>
   <li class="nav-item dropdown ">
-    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-exercices" role="link" data-bs-toggle="dropdown" aria-expanded="false">
- <span class="menu-text">ε Exercices</span>
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-td-et-tp" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">TD et TP</span>
     </a>
-    <ul class="dropdown-menu" aria-labelledby="nav-menu-exercices">    
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-td-et-tp">    
+        <li>
+    <a class="dropdown-item" href="./exercices/index.html">
+ <span class="dropdown-text">Les dix séries (PDF et pages)</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
         <li>
     <a class="dropdown-item" href="./exercices/serie00.html">
  <span class="dropdown-text">Série n°00&nbsp;: révision et premiers pas dans R</span></a>
@@ -239,20 +221,47 @@ window.MathJax = {
     </ul>
   </li>
   <li class="nav-item">
-    <a class="nav-link" href="./laboratoire.html"> 
-<span class="menu-text">ŷ Laboratoire</span></a>
+    <a class="nav-link active" href="./applications.html" aria-current="page"> 
+<span class="menu-text">Applications</span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="./donnees.html"> 
-<span class="menu-text">X Données</span></a>
+<span class="menu-text">Données</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link active" href="./r.html" aria-current="page"> 
-<span class="menu-text">R</span></a>
+    <a class="nav-link" href="./environnement.html"> 
+<span class="menu-text">Environnement</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-valuation" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Évaluation</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-valuation">    
+        <li>
+    <a class="dropdown-item" href="./evaluation/index.html">
+ <span class="dropdown-text">Vue d’ensemble</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./evaluation/projets.html">
+ <span class="dropdown-text">Trente projets à remettre</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./evaluation/index.html#interrogations">
+ <span class="dropdown-text">Interrogations types (1 heure)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./evaluation/index.html#examens">
+ <span class="dropdown-text">Examens types</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link" href="./avancee.html"> 
+<span class="menu-text">Économétrie avancée</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="./documents.html"> 
-<span class="menu-text">Documents</span></a>
+    <a class="nav-link" href="./enseignant.html"> 
+<span class="menu-text">L’enseignant</span></a>
   </li>  
 </ul>
           </div> <!-- /navcollapse -->
@@ -263,38 +272,26 @@ window.MathJax = {
     </nav>
 </header>
 <!-- content -->
-<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-full page-navbar">
 <!-- sidebar -->
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" class="toc-active" data-toc-expanded="1">
-    <h2 id="toc-title">Dans cette page</h2>
-   
-  <ul>
-  <li><a href="#installer-en-trois-étapes" id="toc-installer-en-trois-étapes" class="nav-link active" data-scroll-target="#installer-en-trois-étapes">Installer, en trois étapes</a></li>
-  <li><a href="#vérifier-que-tout-marche" id="toc-vérifier-que-tout-marche" class="nav-link" data-scroll-target="#vérifier-que-tout-marche">Vérifier que tout marche</a></li>
-  <li><a href="#les-fonctions-du-cours" id="toc-les-fonctions-du-cours" class="nav-link" data-scroll-target="#les-fonctions-du-cours">Les fonctions du cours</a></li>
-  <li><a href="#les-commandes-qui-reviennent-toujours" id="toc-les-commandes-qui-reviennent-toujours" class="nav-link" data-scroll-target="#les-commandes-qui-reviennent-toujours">Les commandes qui reviennent toujours</a></li>
-  <li><a href="#trois-erreurs-fréquentes" id="toc-trois-erreurs-fréquentes" class="nav-link" data-scroll-target="#trois-erreurs-fréquentes">Trois erreurs fréquentes</a></li>
-  </ul>
-</nav>
-    </div>
+    
 <!-- main -->
-<main class="content" id="quarto-document-content">
+<main class="content column-page" id="quarto-document-content">
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">R pour ce cours</h1>
+<h1 class="title">Applications</h1>
 </div>
 
 <div>
   <div class="description">
-    R de base suffit pour tout le semestre. Aucun package à installer.
+    Neuf études sur des données réelles. Chacune utilise la méthode d’un chapitre pour répondre à une vraie question.
   </div>
 </div>
 
 
-<div class="quarto-title-meta">
+<div class="quarto-title-meta column-page">
 
     
   
@@ -306,135 +303,71 @@ window.MathJax = {
 </header>
 
 
-<section id="installer-en-trois-étapes" class="level2">
-<h2 class="anchored" data-anchor-id="installer-en-trois-étapes">Installer, en trois étapes</h2>
-<ol type="1">
-<li>Installez <strong>R</strong>&nbsp;: <a href="https://cran.r-project.org/">cran.r-project.org</a>.</li>
-<li>Installez <strong>RStudio Desktop</strong> (gratuit)&nbsp;: <a href="https://posit.co/download/rstudio-desktop/">posit.co/download/rstudio-desktop</a>.</li>
-<li>Téléchargez le <a href="pdf/dossier_etudiant.zip">dossier de l’étudiant (ZIP)</a> et décompressez-le, par exemple dans <code>Documents/econometrie</code>.</li>
-</ol>
-<p>Dans RStudio&nbsp;: <em>File &gt; New Project &gt; Existing Directory</em>, puis choisissez ce dossier. Les chemins comme <code>data/huit_pays.csv</code> marchent alors tout de suite.</p>
-</section>
-<section id="vérifier-que-tout-marche" class="level2">
-<h2 class="anchored" data-anchor-id="vérifier-que-tout-marche">Vérifier que tout marche</h2>
-<div class="bloc-r">
-<div class="r-code">
-<div class="r-nom">
-essai.R
-</div>
-<div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>menages <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"data/menages4.csv"</span>)</span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">coef</span>(<span class="fu">lm</span>(consommation <span class="sc">~</span> revenu, <span class="at">data =</span> menages))</span></code><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></pre></div>
-</div>
-<div class="r-sortie">
-<div class="r-nom">
-R répond
-</div>
-<div class="cell-output cell-output-stdout">
-<pre><code>(Intercept)      revenu 
-      20.00        0.78 </code></pre>
-</div>
-</div>
-</div>
-<p>Si vous voyez 20 et 0.78, vous êtes prêt. C’est la droite du chapitre 1.</p>
-</section>
-<section id="les-fonctions-du-cours" class="level2">
-<h2 class="anchored" data-anchor-id="les-fonctions-du-cours">Les fonctions du cours</h2>
-<p>Dans les séries, on écrit parfois les formules soi-même. Ces fonctions courtes sont en R de base&nbsp;: ouvrez-les, lisez-les.</p>
-<table class="caption-top table">
+<table class="t-formats caption-top table" data-quarto-postprocess="true">
 <thead>
 <tr class="header">
-<th>Fichier</th>
-<th>Chapitres</th>
-<th>Ce qu’il contient</th>
+<th data-quarto-table-cell-role="th">N°</th>
+<th data-quarto-table-cell-role="th">Étude</th>
+<th data-quarto-table-cell-role="th">Supports</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td><a href="R/fonctions_mco.R">fonctions_mco.R</a></td>
-<td>2, 3</td>
-<td>les moindres carrés avec des matrices, la prévision</td>
+<td>1</td>
+<td><strong>La consommation et le revenu dans 175 pays</strong><span class="small">Keynes avait-il raison ? Chapitre 2. Données : <a href="data/pays_2019.csv" download="">pays_2019.csv</a></span></td>
+<td><span class="formats"><a href="pdf/applications/application_1_clair.pdf" class="f f-cours">Diapos claires</a><a href="pdf/applications/application_1_sombre.pdf" class="f f-sombre">Diapos sombres</a><a href="R/applications/application_1.R" class="f">Script R</a><a href="pdf/cours/chapitre_02.pdf" class="f">Cours, ch. 2</a><a href="animes/anime_ch02.html#données-réelles-175-pays" class="f f-anime" target="_blank" rel="noopener">▶ Animé</a></span></td>
 </tr>
 <tr class="even">
-<td><a href="R/fonctions_diag.R">fonctions_diag.R</a></td>
+<td>2</td>
+<td><strong>La richesse, le capital et le travail</strong><span class="small">Pourquoi un pays produit-il plus qu'un autre ? Chapitre 3. Données : <a href="data/pays_2019.csv" download="">pays_2019.csv</a></span></td>
+<td><span class="formats"><a href="pdf/applications/application_2_clair.pdf" class="f f-cours">Diapos claires</a><a href="pdf/applications/application_2_sombre.pdf" class="f f-sombre">Diapos sombres</a><a href="R/applications/application_2.R" class="f">Script R</a><a href="pdf/cours/chapitre_03.pdf" class="f">Cours, ch. 3</a><a href="animes/anime_ch03.html#données-réelles-175-pays" class="f f-anime" target="_blank" rel="noopener">▶ Animé</a></span></td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td><strong>Peut-on croire la droite des 175 pays ?</strong><span class="small">Quels pays faussent le résultat ? Chapitre 4. Données : <a href="data/pays_2019.csv" download="">pays_2019.csv</a></span></td>
+<td><span class="formats"><a href="pdf/applications/application_3_clair.pdf" class="f f-cours">Diapos claires</a><a href="pdf/applications/application_3_sombre.pdf" class="f f-sombre">Diapos sombres</a><a href="R/applications/application_3.R" class="f">Script R</a><a href="pdf/cours/chapitre_04.pdf" class="f">Cours, ch. 4</a><a href="animes/anime_ch04.html#données-réelles" class="f f-anime" target="_blank" rel="noopener">▶ Animé</a></span></td>
+</tr>
+<tr class="even">
 <td>4</td>
-<td>VIF, Breusch–Pagan, erreurs-types robustes, RESET, Jarque–Bera</td>
+<td><strong>L'écart de salaire entre femmes et hommes</strong><span class="small">Quelle part reste après les études et l'expérience ? Chapitre 5. Données : <a href="data/salaires_1976.csv" download="">salaires_1976.csv</a></span></td>
+<td><span class="formats"><a href="pdf/applications/application_4_clair.pdf" class="f f-cours">Diapos claires</a><a href="pdf/applications/application_4_sombre.pdf" class="f f-sombre">Diapos sombres</a><a href="R/applications/application_4.R" class="f">Script R</a><a href="pdf/cours/chapitre_05.pdf" class="f">Cours, ch. 5</a><a href="animes/anime_ch05.html#données-réelles-526-salaires" class="f f-anime" target="_blank" rel="noopener">▶ Animé</a></span></td>
 </tr>
 <tr class="odd">
-<td><a href="R/fonctions_select.R">fonctions_select.R</a></td>
+<td>5</td>
+<td><strong>Choisir entre quatre modèles de salaire</strong><span class="small">Le plus gros modèle est-il le meilleur ? Chapitre 6. Données : <a href="data/salaires_1976.csv" download="">salaires_1976.csv</a></span></td>
+<td><span class="formats"><a href="pdf/applications/application_5_clair.pdf" class="f f-cours">Diapos claires</a><a href="pdf/applications/application_5_sombre.pdf" class="f f-sombre">Diapos sombres</a><a href="R/applications/application_5.R" class="f">Script R</a><a href="pdf/cours/chapitre_06.pdf" class="f">Cours, ch. 6</a><a href="animes/anime_ch06.html#données-réelles-526-salaires" class="f f-anime" target="_blank" rel="noopener">▶ Animé</a></span></td>
+</tr>
+<tr class="even">
 <td>6</td>
-<td>AIC, BIC, validation croisée</td>
-</tr>
-<tr class="even">
-<td><a href="R/fonctions_iv.R">fonctions_iv.R</a></td>
-<td>7, 8</td>
-<td>doubles moindres carrés, test de Sargan</td>
+<td><strong>Le rendement des études</strong><span class="small">Étudier fait-il vraiment gagner plus ? Chapitre 7. Données : <a href="data/card_1976.csv" download="">card_1976.csv</a></span></td>
+<td><span class="formats"><a href="pdf/applications/application_6_clair.pdf" class="f f-cours">Diapos claires</a><a href="pdf/applications/application_6_sombre.pdf" class="f f-sombre">Diapos sombres</a><a href="R/applications/application_6.R" class="f">Script R</a><a href="pdf/cours/chapitre_07.pdf" class="f">Cours, ch. 7</a><a href="animes/anime_ch07.html#données-réelles-3-010-salaires" class="f f-anime" target="_blank" rel="noopener">▶ Animé</a></span></td>
 </tr>
 <tr class="odd">
-<td><a href="R/fonctions_st.R">fonctions_st.R</a></td>
+<td>7</td>
+<td><strong>Un petit modèle de Keynes pour l'Algérie</strong><span class="small">De combien une dépense augmente-t-elle le revenu ? Chapitre 8. Données : <a href="data/algerie_1960_2019.csv" download="">algerie_1960_2019.csv</a></span></td>
+<td><span class="formats"><a href="pdf/applications/application_7_clair.pdf" class="f f-cours">Diapos claires</a><a href="pdf/applications/application_7_sombre.pdf" class="f f-sombre">Diapos sombres</a><a href="R/applications/application_7.R" class="f">Script R</a><a href="pdf/cours/chapitre_08.pdf" class="f">Cours, ch. 8</a><a href="animes/anime_ch08.html#lalgérie-20122019" class="f f-anime" target="_blank" rel="noopener">▶ Animé</a></span></td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td><strong>La consommation et le PIB de l'Algérie</strong><span class="small">Une relation presque parfaite : peut-on y croire ? Chapitre 9. Données : <a href="data/algerie_1960_2019.csv" download="">algerie_1960_2019.csv</a></span></td>
+<td><span class="formats"><a href="pdf/applications/application_8_clair.pdf" class="f f-cours">Diapos claires</a><a href="pdf/applications/application_8_sombre.pdf" class="f f-sombre">Diapos sombres</a><a href="R/applications/application_8.R" class="f">Script R</a><a href="pdf/cours/chapitre_09.pdf" class="f">Cours, ch. 9</a><a href="animes/anime_ch09.html#lalgérie-19602019" class="f f-anime" target="_blank" rel="noopener">▶ Animé</a></span></td>
+</tr>
+<tr class="odd">
 <td>9</td>
-<td>Durbin–Watson, Breusch–Godfrey, Dickey–Fuller</td>
-</tr>
-<tr class="even">
-<td><a href="R/fonctions_etude.R">fonctions_etude.R</a></td>
-<td>10</td>
-<td>effets fixes, cointégration, tableau de modèles, ridge</td>
+<td><strong>Une étude complète, du début à la fin</strong><span class="small">Comment passe-t-on d'une question à une conclusion ? Chapitre 10. Données : <a href="data/salaires_1976.csv" download="">salaires_1976.csv</a></span></td>
+<td><span class="formats"><a href="pdf/applications/application_9_clair.pdf" class="f f-cours">Diapos claires</a><a href="pdf/applications/application_9_sombre.pdf" class="f f-sombre">Diapos sombres</a><a href="R/applications/application_9.R" class="f">Script R</a><a href="pdf/cours/chapitre_10.pdf" class="f">Cours, ch. 10</a><a href="animes/anime_ch10.html#une-étude-réelle-le-salaire" class="f f-anime" target="_blank" rel="noopener">▶ Animé</a></span></td>
 </tr>
 </tbody>
 </table>
-<div class="sourceCode" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="st">"R/fonctions_mco.R"</span>)   <span class="co"># à écrire une fois, en haut du script</span></span></code><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></pre></div>
-</section>
-<section id="les-commandes-qui-reviennent-toujours" class="level2">
-<h2 class="anchored" data-anchor-id="les-commandes-qui-reviennent-toujours">Les commandes qui reviennent toujours</h2>
-<table class="caption-top table">
-<thead>
-<tr class="header">
-<th>Je veux…</th>
-<th>J’écris</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>lire un fichier</td>
-<td><code>d &lt;- read.csv("data/nom.csv")</code></td>
-</tr>
-<tr class="even">
-<td>le regarder</td>
-<td><code>str(d)</code>, <code>summary(d)</code></td>
-</tr>
-<tr class="odd">
-<td>tracer un nuage</td>
-<td><code>plot(y ~ x, data = d)</code></td>
-</tr>
-<tr class="even">
-<td>estimer une droite</td>
-<td><code>m &lt;- lm(y ~ x, data = d)</code></td>
-</tr>
-<tr class="odd">
-<td>voir le résultat</td>
-<td><code>summary(m)</code></td>
-</tr>
-<tr class="even">
-<td>les intervalles</td>
-<td><code>confint(m)</code></td>
-</tr>
-<tr class="odd">
-<td>les résidus</td>
-<td><code>residuals(m)</code></td>
-</tr>
-<tr class="even">
-<td>prévoir</td>
-<td><code>predict(m, data.frame(x = 10), interval = "prediction")</code></td>
-</tr>
-</tbody>
-</table>
-</section>
-<section id="trois-erreurs-fréquentes" class="level2">
-<h2 class="anchored" data-anchor-id="trois-erreurs-fréquentes">Trois erreurs fréquentes</h2>
-<ul>
-<li><strong><code>cannot open file 'data/...'</code></strong>&nbsp;: R n’est pas dans le bon dossier. Ouvrez le projet, puis vérifiez avec <code>getwd()</code>.</li>
-<li><strong><code>object 'x' not found</code></strong>&nbsp;: la ligne qui crée l’objet n’a pas été exécutée, ou le nom est mal écrit. R distingue <code>Revenu</code> et <code>revenu</code>.</li>
-<li><strong><code>could not find function "vif_base"</code></strong>&nbsp;: il manque <code>source("R/fonctions_diag.R")</code>.</li>
-</ul>
+<section id="refaire-une-étude-chez-soi" class="level2">
+<h2 class="anchored" data-anchor-id="refaire-une-étude-chez-soi">Refaire une étude chez soi</h2>
+<ol type="1">
+<li>Téléchargez le <a href="pdf/dossier_etudiant.zip">dossier de l’étudiant (ZIP)</a> et décompressez-le.</li>
+<li>Ouvrez ce dossier comme projet dans RStudio.</li>
+<li>Ouvrez un script de <code>R/applications/</code> et lancez-le ligne par ligne.</li>
+<li>Changez une chose à la fois&nbsp;: un pays, une année, une variable. Regardez ce qui bouge.</li>
+</ol>
+<p>Pour aller plus loin, choisissez un des <a href="./evaluation/projets.html">trente projets</a>. Les travaux pratiques des <a href="./exercices/index.html">séries</a> contiennent aussi des données réelles.</p>
 
 
 </section>

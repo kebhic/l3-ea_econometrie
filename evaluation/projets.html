@@ -1,0 +1,1061 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="fr" xml:lang="fr"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.6.42">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="description" content="On choisit un projet. Le modèle de départ est seulement un début&nbsp;: la partie intéressante est la question difficile.">
+
+<title>Trente projets à faire et à remettre – Économétrie I · L3 EA</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../images/icone.svg" rel="icon" type="image/svg+xml">
+<script src="../site_libs/quarto-html/quarto.js"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-d3171720e8545d602b215ccc65b338b8.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-e56162eb7cb0487cf4283c95f7c43c47.css" rel="prefetch" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-6687f3d2028c50c441f0bba656aa71d1.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-ab7c8370bc864056f48020086b6c070f.min.css" rel="prefetch" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "language": {
+    "search-no-results-text": "Pas de résultats",
+    "search-matching-documents-text": "documents trouvés",
+    "search-copy-link-title": "Copier le lien vers la recherche",
+    "search-hide-matches-text": "Cacher les correspondances additionnelles",
+    "search-more-match-text": "correspondance de plus dans ce document",
+    "search-more-matches-text": "correspondances de plus dans ce document",
+    "search-clear-button-title": "Effacer",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Annuler",
+    "search-submit-button-title": "Envoyer",
+    "search-label": "Recherche"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+<script>
+window.MathJax = {
+  loader: {load: ['[tex]/html']},
+  tex: {
+    inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']], packages: {'[+]': ['html']},
+    macros: {
+      cy: ['\\class{cy}{#1}', 1], cc: ['\\class{cc}{#1}', 1], cg: ['\\class{cg}{#1}', 1], cp: ['\\class{cp}{#1}', 1], cv: ['\\class{cv}{#1}', 1],
+      R: '\\mathbb{R}', E: '\\operatorname{E}', Var: '\\operatorname{Var}', Cov: '\\operatorname{Cov}', se: '\\widehat{\\mathrm{se}}', Tr: '\\operatorname{tr}', tr: "'",
+      symbf: ['\\boldsymbol{#1}', 1], mI: '\\mathbf{I}', mX: '\\mathbf{X}', mZ: '\\mathbf{Z}', mB: '\\mathbf{B}', vy: '\\mathbf{y}', ve: '\\mathbf{e}', vx: '\\mathbf{x}',
+      vbeta: '\\boldsymbol{\\beta}', veps: '\\boldsymbol{\\varepsilon}', mOmega: '\\boldsymbol{\\Omega}', mPi: '\\boldsymbol{\\Pi}', mGam: '\\boldsymbol{\\Gamma}',
+      SCT: '\\mathrm{SCT}', SCE: '\\mathrm{SCE}', SCR: '\\mathrm{SCR}'
+    }
+  },
+  chtml: {scale: 1.02, displayAlign: 'center'}, options: {enableMenu: false}
+};
+</script>
+
+
+</head>
+
+<body class="nav-fixed page-simple">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-xl " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../index.html">
+    <span class="navbar-title">Économétrie I</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Recherche"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Basculer la navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../programme.html"> 
+<span class="menu-text">Programme</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-cours" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Cours</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-cours">    
+        <li>
+    <a class="dropdown-item" href="../cours/index.html">
+ <span class="dropdown-text">Tous les supports (PDF, Beamers, animés)</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li>
+    <a class="dropdown-item" href="../cours/ch01.html">
+ <span class="dropdown-text">1. Introduction à l’économétrie</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../cours/ch02.html">
+ <span class="dropdown-text">2. La régression simple</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../cours/ch03.html">
+ <span class="dropdown-text">3. La régression multiple</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../cours/ch04.html">
+ <span class="dropdown-text">4. Les diagnostics</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../cours/ch05.html">
+ <span class="dropdown-text">5. Indicatrices et formes</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../cours/ch06.html">
+ <span class="dropdown-text">6. Choisir un modèle</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../cours/ch07.html">
+ <span class="dropdown-text">7. Les variables instrumentales</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../cours/ch08.html">
+ <span class="dropdown-text">8. Plusieurs équations</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../cours/ch09.html">
+ <span class="dropdown-text">9. Les séries temporelles</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../cours/ch10.html">
+ <span class="dropdown-text">10. Mener une étude</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li>
+    <a class="dropdown-item" href="../laboratoire.html">
+ <span class="dropdown-text">Outils interactifs</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-td-et-tp" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">TD et TP</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-td-et-tp">    
+        <li>
+    <a class="dropdown-item" href="../exercices/index.html">
+ <span class="dropdown-text">Les dix séries (PDF et pages)</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li>
+    <a class="dropdown-item" href="../exercices/serie00.html">
+ <span class="dropdown-text">Série n°00&nbsp;: révision et premiers pas dans R</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../exercices/serie01.html">
+ <span class="dropdown-text">Série n°01&nbsp;: la régression simple</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../exercices/serie02.html">
+ <span class="dropdown-text">Série n°02&nbsp;: la régression multiple</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../exercices/serie03.html">
+ <span class="dropdown-text">Série n°03&nbsp;: les diagnostics</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../exercices/serie04.html">
+ <span class="dropdown-text">Série n°04&nbsp;: indicatrices et formes</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../exercices/serie05.html">
+ <span class="dropdown-text">Série n°05&nbsp;: choisir un modèle</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../exercices/serie06.html">
+ <span class="dropdown-text">Série n°06&nbsp;: les variables instrumentales</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../exercices/serie07.html">
+ <span class="dropdown-text">Série n°07&nbsp;: les équations simultanées</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../exercices/serie08.html">
+ <span class="dropdown-text">Série n°08&nbsp;: les séries temporelles</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../exercices/serie09.html">
+ <span class="dropdown-text">Série n°09&nbsp;: mener une étude complète</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link" href="../applications.html"> 
+<span class="menu-text">Applications</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../donnees.html"> 
+<span class="menu-text">Données</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../environnement.html"> 
+<span class="menu-text">Environnement</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-valuation" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Évaluation</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-valuation">    
+        <li>
+    <a class="dropdown-item" href="../evaluation/index.html">
+ <span class="dropdown-text">Vue d’ensemble</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../evaluation/projets.html">
+ <span class="dropdown-text">Trente projets à remettre</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../evaluation/index.html#interrogations">
+ <span class="dropdown-text">Interrogations types (1 heure)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../evaluation/index.html#examens">
+ <span class="dropdown-text">Examens types</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link" href="../avancee.html"> 
+<span class="menu-text">Économétrie avancée</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../enseignant.html"> 
+<span class="menu-text">L’enseignant</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Basculer le mode sombre"><i class="bi"></i></a>
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active" data-toc-expanded="1">
+    <h2 id="toc-title">Dans cette page</h2>
+   
+  <ul>
+  <li><a href="#le-travail-demandé" id="toc-le-travail-demandé" class="nav-link active" data-scroll-target="#le-travail-demandé">Le travail demandé</a></li>
+  <li><a href="#lalgérie-wilaya-par-wilaya" id="toc-lalgérie-wilaya-par-wilaya" class="nav-link" data-scroll-target="#lalgérie-wilaya-par-wilaya">L’Algérie, wilaya par wilaya</a></li>
+  <li><a href="#lalgérie-dans-le-temps" id="toc-lalgérie-dans-le-temps" class="nav-link" data-scroll-target="#lalgérie-dans-le-temps">L’Algérie dans le temps</a></li>
+  <li><a href="#comparer-des-pays" id="toc-comparer-des-pays" class="nav-link" data-scroll-target="#comparer-des-pays">Comparer des pays</a></li>
+  <li><a href="#travail-ménages-entreprises" id="toc-travail-ménages-entreprises" class="nav-link" data-scroll-target="#travail-ménages-entreprises">Travail, ménages, entreprises</a></li>
+  <li><a href="#prix-et-marchés" id="toc-prix-et-marchés" class="nav-link" data-scroll-target="#prix-et-marchés">Prix et marchés</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Trente projets à faire et à remettre</h1>
+</div>
+
+<div>
+  <div class="description">
+    On choisit un projet. Le modèle de départ est seulement un début&nbsp;: la partie intéressante est la question difficile.
+  </div>
+</div>
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>Tout imprimer&nbsp;: <a href="../pdf/evaluation/projets_econometrie.pdf">les trente projets en PDF</a>. Les données et les fonctions R sont dans le <a href="../pdf/dossier_etudiant.zip">dossier de l’étudiant (ZIP)</a>.</p>
+<section id="le-travail-demandé" class="level2">
+<h2 class="anchored" data-anchor-id="le-travail-demandé">Le travail demandé</h2>
+<ol type="1">
+<li><strong>La question.</strong> L’écrire en une phrase. Dire quel signe on attend, et pourquoi.</li>
+<li><strong>Les données.</strong> Source, unités, nombre d’observations, statistiques, un ou deux graphiques.</li>
+<li><strong>La théorie.</strong> Le modèle, les hypothèses et la formule des estimateurs.</li>
+<li><strong>Un calcul à la main.</strong> Cinq à huit observations et une calculatrice.</li>
+<li><strong>L’estimation avec R.</strong> Un tableau clair, puis la lecture économique de chaque coefficient.</li>
+<li><strong>Les diagnostics.</strong> Au moins trois tests ou graphiques.</li>
+<li><strong>La question difficile</strong> du sujet.</li>
+<li><strong>La conclusion.</strong> Trois phrases de réponse, puis ce que l’on <strong>ne peut pas</strong> conclure.</li>
+</ol>
+<p>On remet un rapport en PDF (8 à 12 pages), le script R et les données. Le script doit marcher sur un autre ordinateur. Si vous avez utilisé une IA, dites où et comment.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Barème proposé</th>
+<th>Points</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Question et données</td>
+<td>4</td>
+</tr>
+<tr class="even">
+<td>Théorie et calcul à la main</td>
+<td>4</td>
+</tr>
+<tr class="odd">
+<td>Estimation et lecture</td>
+<td>4</td>
+</tr>
+<tr class="even">
+<td>Diagnostics</td>
+<td>3</td>
+</tr>
+<tr class="odd">
+<td>Question difficile</td>
+<td>3</td>
+</tr>
+<tr class="even">
+<td>Conclusion, rédaction, script</td>
+<td>2</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="lalgérie-wilaya-par-wilaya" class="level2">
+<h2 class="anchored" data-anchor-id="lalgérie-wilaya-par-wilaya">L’Algérie, wilaya par wilaya</h2>
+<div class="projet" id="projet-1"><h4 class="anchored">1. L'alphabétisation dans les 48 wilayas</h4><p>Les wilayas plus urbaines sont-elles plus alphabétisées, à taille de ménage égale ?</p><p class="d">Données : <a href="../data/wilayas_2008.csv" download="">wilayas_2008.csv</a>. Chapitres 3 et 4.</p><pre>d &lt;- read.csv("data/wilayas_2008.csv")
+m &lt;- lm(taux_alphabetisation ~ taux_urbanisation + taille_menage, data = d)</pre><p><strong>La question difficile.</strong> Ajouter le taux de scolarisation. L'effet de la ville change-t-il ? Pourquoi ?</p></div>
+<div class="projet" id="projet-2"><h4 class="anchored">2. La taille des ménages</h4><p>Pourquoi les ménages sont-ils plus grands dans certaines wilayas ?</p><p class="d">Données : <a href="../data/wilayas_2008.csv" download="">wilayas_2008.csv</a>. Chapitres 3 et 4.</p><pre>d &lt;- read.csv("data/wilayas_2008.csv")
+m &lt;- lm(taille_menage ~ taux_urbanisation + taux_alphabetisation + taux_activite, data = d)</pre><p><strong>La question difficile.</strong> Calculer les VIF et chercher les wilayas influentes. Que devient le résultat sans elles ?</p></div>
+<div class="projet" id="projet-3"><h4 class="anchored">3. La scolarisation des 6-15 ans</h4><p>L'école va-t-elle moins bien là où la population est dispersée ?</p><p class="d">Données : <a href="../data/wilayas_2008.csv" download="">wilayas_2008.csv</a>. Chapitres 4 et 5.</p><pre>d &lt;- read.csv("data/wilayas_2008.csv")
+m &lt;- lm(taux_scolarisation_6_15 ~ log(densite_hab_km2) + taux_urbanisation, data = d)</pre><p><strong>La question difficile.</strong> Justifier le logarithme de la densité avec un graphique et le test RESET.</p></div>
+<div class="projet" id="projet-4"><h4 class="anchored">4. Le logement surpeuplé</h4><p>Qu'est-ce qui explique le nombre de personnes par logement ?</p><p class="d">Données : <a href="../data/wilayas_2008.csv" download="">wilayas_2008.csv</a>. Chapitres 3 et 6.</p><pre>d &lt;- read.csv("data/wilayas_2008.csv")
+m &lt;- lm(pers_par_logement ~ taille_menage + part_logements_vacants + taux_urbanisation, data = d)</pre><p><strong>La question difficile.</strong> Deux variables se ressemblent beaucoup. Laquelle garder, et avec quel argument ?</p></div>
+<div class="projet" id="projet-5"><h4 class="anchored">5. La mortalité infantile et les médecins</h4><p>Y a-t-il moins de mortalité infantile là où il y a plus de médecins ?</p><p class="d">Données : <a href="../data/wilayas_2012.csv" download="">wilayas_2012.csv</a>. Chapitres 3 et 7.</p><pre>d &lt;- read.csv("data/wilayas_2012.csv")
+d &lt;- d[d$wilaya != 'Alger', ]
+d$medecins &lt;- d$physicians_dsp_per_10000_pop2008 + d$physicians_private_per_10000_pop2008
+m &lt;- lm(infant_mortality_rate ~ medecins + crude_birth_rate_pop2008, data = d)</pre><p><strong>La question difficile.</strong> Les grands hôpitaux reçoivent les naissances difficiles des wilayas voisines. Expliquer ce que cela change. (La ligne d'Alger est erronée à la source : l'exclure et le dire.)</p></div>
+<div class="projet" id="projet-6"><h4 class="anchored">6. Les classes chargées</h4><p>Où y a-t-il beaucoup d'élèves par enseignant ?</p><p class="d">Données : <a href="../data/wilayas_2012.csv" download="">wilayas_2012.csv</a>. Chapitres 3 et 6.</p><pre>d &lt;- read.csv("data/wilayas_2012.csv")
+d &lt;- d[d$wilaya != 'Alger', ]
+m &lt;- lm(pupil_teacher_ratio_primary ~ pupils_per_primary_school + crude_birth_rate_pop2008, data = d)</pre><p><strong>La question difficile.</strong> Comparer deux modèles avec l'AIC, le BIC et la validation croisée.</p></div>
+</section>
+<section id="lalgérie-dans-le-temps" class="level2">
+<h2 class="anchored" data-anchor-id="lalgérie-dans-le-temps">L’Algérie dans le temps</h2>
+<div class="projet" id="projet-7"><h4 class="anchored">7. La consommation suit-elle le PIB ?</h4><p>De combien de % la consommation augmente-t-elle quand le PIB augmente de 1 % ?</p><p class="d">Données : <a href="../data/algerie_1960_2019.csv" download="">algerie_1960_2019.csv</a>. Chapitres 9 et 10.</p><pre>d &lt;- read.csv("data/algerie_1960_2019.csv")
+d &lt;- d[d$annee &gt;= 1970, ]
+m &lt;- lm(diff(log(conso)) ~ diff(log(pib)), data = d)</pre><p><strong>La question difficile.</strong> Comparer avec la régression en niveau : R², Durbin-Watson, tests de racine unitaire. Changer ensuite la date de départ.</p></div>
+<div class="projet" id="projet-8"><h4 class="anchored">8. Une fonction de production pour l'Algérie</h4><p>La croissance vient-elle du capital ou du travail ?</p><p class="d">Données : <a href="../data/algerie_1960_2019.csv" download="">algerie_1960_2019.csv</a>. Chapitres 3 et 9.</p><pre>d &lt;- read.csv("data/algerie_1960_2019.csv")
+d &lt;- d[d$annee &gt;= 1970, ]
+m &lt;- lm(diff(log(pib)) ~ diff(log(capital)) + diff(log(emploi)), data = d)</pre><p><strong>La question difficile.</strong> Tester les rendements constants. Le résultat est-il précis ? Dire ce que l'on ne peut pas conclure.</p></div>
+<div class="projet" id="projet-9"><h4 class="anchored">9. Le PIB en dollars et le prix du pétrole</h4><p>Le PIB en dollars courants dépend-il du prix du Brent ?</p><p class="d">Données : <a href="../data/macro_algerie.csv" download="">macro_algerie.csv</a>. Chapitres 5 et 9.</p><pre>d &lt;- read.csv("data/macro_algerie.csv")
+d &lt;- na.omit(d[, c('annee', 'pib_usd', 'brent')])
+m &lt;- lm(diff(log(pib_usd)) ~ diff(log(brent)), data = d)</pre><p><strong>La question difficile.</strong> Refaire l'étude avec le PIB réel. Pourquoi le résultat est-il si différent ?</p></div>
+<div class="projet" id="projet-10"><h4 class="anchored">10. L'inflation a-t-elle de la mémoire ?</h4><p>L'inflation d'une année aide-t-elle à prévoir celle de l'année suivante ?</p><p class="d">Données : <a href="../data/inflation_algerie.csv" download="">inflation_algerie.csv</a>. Chapitres 6 et 9.</p><pre>d &lt;- read.csv("data/inflation_algerie.csv")
+n &lt;- nrow(d)
+d &lt;- data.frame(y = d$valeur[-1], x = d$valeur[-n])
+m &lt;- lm(y ~ x, data = d)</pre><p><strong>La question difficile.</strong> Garder les cinq dernières années pour tester la prévision. Comparer avec la prévision naïve.</p></div>
+<div class="projet" id="projet-11"><h4 class="anchored">11. Le dinar et le pétrole</h4><p>Le taux de change effectif réel du dinar suit-il le prix du pétrole ?</p><p class="d">Données : <a href="../data/change_dinar_mensuel.csv" download="">change_dinar_mensuel.csv</a> et <a href="../data/brent_mensuel.csv" download="">brent_mensuel.csv</a>. Chapitres 9.</p><pre>d &lt;- read.csv("data/change_dinar_mensuel.csv")
+b &lt;- read.csv('data/brent_mensuel.csv')
+d &lt;- merge(d, b, by = 'date')
+m &lt;- lm(diff(log(tcer)) ~ diff(log(brent)), data = d)</pre><p><strong>La question difficile.</strong> Ajouter le prix du mois précédent, puis des erreurs-types de Newey-West.</p></div>
+<div class="projet" id="projet-12"><h4 class="anchored">12. Le CO<sub>2</sub> et l'énergie en Algérie</h4><p>Les émissions augmentent-elles au même rythme que l'énergie consommée ?</p><p class="d">Données : <a href="../data/macro_algerie.csv" download="">macro_algerie.csv</a>. Chapitres 4 et 9.</p><pre>d &lt;- read.csv("data/macro_algerie.csv")
+d &lt;- na.omit(d[, c('annee', 'co2_mt', 'conso_energie_twh')])
+m &lt;- lm(diff(log(co2_mt)) ~ diff(log(conso_energie_twh)), data = d)</pre><p><strong>La question difficile.</strong> Chercher les années atypiques et expliquer leur poids dans le résultat.</p></div>
+</section>
+<section id="comparer-des-pays" class="level2">
+<h2 class="anchored" data-anchor-id="comparer-des-pays">Comparer des pays</h2>
+<div class="projet" id="projet-13"><h4 class="anchored">13. La fonction de production du monde</h4><p>Quelle part du revenu va au capital, dans 175 pays ?</p><p class="d">Données : <a href="../data/pays_2019.csv" download="">pays_2019.csv</a>. Chapitres 3 et 5.</p><pre>d &lt;- read.csv("data/pays_2019.csv")
+m &lt;- lm(log(pib / emploi) ~ log(capital / emploi), data = d)</pre><p><strong>La question difficile.</strong> Ajouter le capital humain. Attention : combien de pays perd-on, et lesquels ?</p></div>
+<div class="projet" id="projet-14"><h4 class="anchored">14. Quelle part du PIB consomme-t-on ?</h4><p>Un pays qui a beaucoup de capital consomme-t-il une plus petite part de son PIB ?</p><p class="d">Données : <a href="../data/pays_2019.csv" download="">pays_2019.csv</a>. Chapitres 3 et 4.</p><pre>d &lt;- read.csv("data/pays_2019.csv")
+m &lt;- lm(I(conso_hab / pib_hab) ~ log(pib_hab) + log(capital / population), data = d)</pre><p><strong>La question difficile.</strong> Trouver les cinq pays les plus influents (distance de Cook) et expliquer chacun.</p></div>
+<div class="projet" id="projet-15"><h4 class="anchored">15. Pourquoi certains pays grandissent plus vite</h4><p>L'investissement et l'école expliquent-ils la croissance de 1960 à 1985 ?</p><p class="d">Données : <a href="../data/croissance_pays_1985.csv" download="">croissance_pays_1985.csv</a>. Chapitres 3 et 5.</p><pre>d &lt;- read.csv("data/croissance_pays_1985.csv")
+d &lt;- d[d$petrolier == 'non', ]
+m &lt;- lm(croissance_pib ~ log(pib_actif_1960) + log(investissement) + log(scolarisation) + croissance_pop, data = d)</pre><p><strong>La question difficile.</strong> Le coefficient du revenu de départ est-il négatif ? Expliquer la « convergence ».</p></div>
+<div class="projet" id="projet-16"><h4 class="anchored">16. Richesse et CO<sub>2</sub> dans dix pays de la région</h4><p>Quand un pays s'enrichit, ses émissions par habitant augmentent-elles ?</p><p class="d">Données : <a href="../data/mena_panel.csv" download="">mena_panel.csv</a>. Chapitres 5 et 10.</p><pre>d &lt;- read.csv("data/mena_panel.csv")
+m &lt;- lm(log(co2_hab) ~ log(pib_hab) + factor(pays), data = d)</pre><p><strong>La question difficile.</strong> Comparer les données ensemble et les effets fixes. Lire la différence sur un graphique.</p></div>
+<div class="projet" id="projet-17"><h4 class="anchored">17. Le capital en Afrique du Nord</h4><p>Le capital par habitant explique-t-il le PIB par habitant, dans chaque pays ?</p><p class="d">Données : <a href="../data/afrique_nord_1990_2019.csv" download="">afrique_nord_1990_2019.csv</a>. Chapitres 10.</p><pre>d &lt;- read.csv("data/afrique_nord_1990_2019.csv")
+m &lt;- lm(log(pib_hab) ~ log(capital_hab) + factor(pays), data = d)</pre><p><strong>La question difficile.</strong> Ajouter le capital humain et des effets d'année. Écrire une conclusion prudente.</p></div>
+<div class="projet" id="projet-18"><h4 class="anchored">18. La fécondité en Suisse en 1888</h4><p>Les familles sont-elles plus petites là où l'on étudie davantage ?</p><p class="d">Données : <a href="../data/suisse_1888.csv" download="">suisse_1888.csv</a>. Chapitres 3 et 6.</p><pre>d &lt;- read.csv("data/suisse_1888.csv")
+m &lt;- lm(fecondite ~ education + agriculture + catholiques + mortalite_infantile, data = d)</pre><p><strong>La question difficile.</strong> Comparer toutes les étapes : une variable, puis deux, puis quatre. Quel signe change ?</p></div>
+</section>
+<section id="travail-ménages-entreprises" class="level2">
+<h2 class="anchored" data-anchor-id="travail-ménages-entreprises">Travail, ménages, entreprises</h2>
+<div class="projet" id="projet-19"><h4 class="anchored">19. Combien rapporte une année d'études ?</h4><p>De combien de % le salaire est-il plus élevé avec une année d'études de plus ?</p><p class="d">Données : <a href="../data/salaires_1976.csv" download="">salaires_1976.csv</a>. Chapitres 5.</p><pre>d &lt;- read.csv("data/salaires_1976.csv")
+m &lt;- lm(log(salaire) ~ educ + exper + I(exper^2) + femme + urbain, data = d)</pre><p><strong>La question difficile.</strong> Tester si le rendement est le même pour les femmes et pour les hommes (interaction).</p></div>
+<div class="projet" id="projet-20"><h4 class="anchored">20. Le syndicat et le salaire</h4><p>Les salariés syndiqués gagnent-ils plus, à études et expérience égales ?</p><p class="d">Données : <a href="../data/salaires_1985.csv" download="">salaires_1985.csv</a>. Chapitres 5.</p><pre>d &lt;- read.csv("data/salaires_1985.csv")
+m &lt;- lm(log(salaire_horaire) ~ education + experience + sexe + syndique, data = d)</pre><p><strong>La question difficile.</strong> Lire exactement le coefficient d'une indicatrice en logarithme. Ajouter la profession : que devient l'effet ?</p></div>
+<div class="projet" id="projet-21"><h4 class="anchored">21. L'université proche comme instrument</h4><p>L'effet des études sur le salaire est-il causal ?</p><p class="d">Données : <a href="../data/card_1976.csv" download="">card_1976.csv</a>. Chapitres 7.</p><pre>d &lt;- read.csv("data/card_1976.csv")
+m &lt;- lm(lsalaire ~ educ + exper + I(exper^2) + noir + sud + urbain, data = d)</pre><p><strong>La question difficile.</strong> Utiliser la proximité d'une université comme instrument. Discuter sa force et sa validité.</p></div>
+<div class="projet" id="projet-22"><h4 class="anchored">22. Le travail des femmes mariées</h4><p>Le salaire et les enfants changent-ils le nombre d'heures travaillées ?</p><p class="d">Données : <a href="../data/femmes_actives_1975.csv" download="">femmes_actives_1975.csv</a>. Chapitres 7.</p><pre>d &lt;- read.csv("data/femmes_actives_1975.csv")
+m &lt;- lm(heures ~ lsalaire + educ + enfants6 + age, data = d)</pre><p><strong>La question difficile.</strong> Le salaire est peut-être endogène. Utiliser l'expérience comme instrument et comparer.</p></div>
+<div class="projet" id="projet-23"><h4 class="anchored">23. Le prix d'une maison</h4><p>Combien ajoute une chambre, un garage ou une salle de bain ?</p><p class="d">Données : <a href="../data/maisons_windsor.csv" download="">maisons_windsor.csv</a>. Chapitres 4 et 5.</p><pre>d &lt;- read.csv("data/maisons_windsor.csv")
+m &lt;- lm(log(prix) ~ log(surface_terrain) + chambres + salles_bain + climatisation + garages + quartier_prefere, data = d)</pre><p><strong>La question difficile.</strong> Prévoir le prix d'une maison de votre choix, avec un intervalle.</p></div>
+<div class="projet" id="projet-24"><h4 class="anchored">24. Des classes plus petites, de meilleures notes ?</h4><p>Le nombre d'élèves par enseignant change-t-il les résultats scolaires ?</p><p class="d">Données : <a href="../data/ecoles_californie.csv" download="">ecoles_californie.csv</a>. Chapitres 3 et 7.</p><pre>d &lt;- read.csv("data/ecoles_californie.csv")
+m &lt;- lm(score ~ eleves_par_enseignant + part_repas_aides + part_allophones, data = d)</pre><p><strong>La question difficile.</strong> Montrer que l'effet simple est trompeur. Quelle variable absente l'explique ?</p></div>
+<div class="projet" id="projet-25"><h4 class="anchored">25. Taxer le tabac</h4><p>De combien de % la consommation baisse-t-elle quand le prix augmente de 1 % ?</p><p class="d">Données : <a href="../data/cigarettes_usa.csv" download="">cigarettes_usa.csv</a>. Chapitres 5 et 7.</p><pre>d &lt;- read.csv("data/cigarettes_usa.csv")
+d$px &lt;- d$prix / d$ipc
+d$rv &lt;- d$revenu / d$population / d$ipc
+d$tx &lt;- d$taxe_avec_vente / d$ipc
+d &lt;- d[d$annee == 1995, ]
+m &lt;- lm(log(paquets_par_hab) ~ log(px) + log(rv), data = d)</pre><p><strong>La question difficile.</strong> Utiliser les taxes comme instruments. Tester leur force et la suridentification.</p></div>
+<div class="projet" id="projet-26"><h4 class="anchored">26. Produire l'électricité en grand</h4><p>Le coût moyen baisse-t-il quand la production augmente ?</p><p class="d">Données : <a href="../data/electricite_1970.csv" download="">electricite_1970.csv</a>. Chapitres 5.</p><pre>d &lt;- read.csv("data/electricite_1970.csv")
+m &lt;- lm(log(cout) ~ log(production) + I(log(production)^2) + log(prix_travail) + log(prix_capital) + log(prix_combustible), data = d)</pre><p><strong>La question difficile.</strong> Trouver la taille où le coût moyen est le plus bas. Combien d'entreprises la dépassent ?</p></div>
+<div class="projet" id="projet-27"><h4 class="anchored">27. L'investissement de onze entreprises</h4><p>Une entreprise mieux cotée investit-elle davantage ?</p><p class="d">Données : <a href="../data/investissement_grunfeld.csv" download="">investissement_grunfeld.csv</a>. Chapitres 10.</p><pre>d &lt;- read.csv("data/investissement_grunfeld.csv")
+m &lt;- lm(investissement ~ valeur + capital + factor(entreprise), data = d)</pre><p><strong>La question difficile.</strong> Comparer avec et sans effets fixes. Tester leur utilité avec un test F.</p></div>
+</section>
+<section id="prix-et-marchés" class="level2">
+<h2 class="anchored" data-anchor-id="prix-et-marchés">Prix et marchés</h2>
+<div class="projet" id="projet-28"><h4 class="anchored">28. Le blé et le maïs</h4><p>Les deux prix bougent-ils ensemble à long terme ?</p><p class="d">Données : <a href="../data/prix_ble.csv" download="">prix_ble.csv</a> et <a href="../data/prix_mais.csv" download="">prix_mais.csv</a>. Chapitres 9 et 10.</p><pre>d &lt;- read.csv("data/prix_ble.csv")
+b &lt;- read.csv('data/prix_mais.csv')
+d &lt;- merge(d, b, by = 'date')
+m &lt;- lm(diff(log(ble)) ~ diff(log(mais)), data = d)</pre><p><strong>La question difficile.</strong> Tester la cointégration en niveau. Si elle existe, écrire le modèle à correction d'erreur.</p></div>
+<div class="projet" id="projet-29"><h4 class="anchored">29. L'or est-il un refuge ?</h4><p>Le prix de l'or monte-t-il quand celui du cuivre baisse ?</p><p class="d">Données : <a href="../data/prix_or.csv" download="">prix_or.csv</a> et <a href="../data/prix_cuivre.csv" download="">prix_cuivre.csv</a>. Chapitres 4 et 9.</p><pre>d &lt;- read.csv("data/prix_or.csv")
+b &lt;- read.csv('data/prix_cuivre.csv')
+d &lt;- merge(d, b, by = 'date')
+m &lt;- lm(diff(log(or)) ~ diff(log(cuivre)), data = d)</pre><p><strong>La question difficile.</strong> Refaire l'étude avant et après 2008 (test de Chow). La relation est-elle stable ?</p></div>
+<div class="projet" id="projet-30"><h4 class="anchored">30. Prévoir le prix du pétrole</h4><p>Peut-on prévoir le Brent mieux qu'en disant « demain sera comme aujourd'hui » ?</p><p class="d">Données : <a href="../data/brent_mensuel.csv" download="">brent_mensuel.csv</a>. Chapitres 6 et 9.</p><pre>d &lt;- read.csv("data/brent_mensuel.csv")
+r &lt;- diff(log(d$brent))
+n &lt;- length(r)
+d &lt;- data.frame(y = r[-1], x = r[-n])
+m &lt;- lm(y ~ x, data = d)</pre><p><strong>La question difficile.</strong> Estimer un AR(1) sur les variations. Prévoir les 12 derniers mois et comparer les erreurs.</p></div>
+
+
+</section>
+
+<a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Retour au sommet</a></main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+window.document.addEventListener("DOMContentLoaded", function (event) {
+  const toggleBodyColorMode = (bsSheetEl) => {
+    const mode = bsSheetEl.getAttribute("data-mode");
+    const bodyEl = window.document.querySelector("body");
+    if (mode === "dark") {
+      bodyEl.classList.add("quarto-dark");
+      bodyEl.classList.remove("quarto-light");
+    } else {
+      bodyEl.classList.add("quarto-light");
+      bodyEl.classList.remove("quarto-dark");
+    }
+  }
+  const toggleBodyColorPrimary = () => {
+    const bsSheetEl = window.document.querySelector("link#quarto-bootstrap");
+    if (bsSheetEl) {
+      toggleBodyColorMode(bsSheetEl);
+    }
+  }
+  toggleBodyColorPrimary();  
+  const disableStylesheet = (stylesheets) => {
+    for (let i=0; i < stylesheets.length; i++) {
+      const stylesheet = stylesheets[i];
+      stylesheet.rel = 'prefetch';
+    }
+  }
+  const enableStylesheet = (stylesheets) => {
+    for (let i=0; i < stylesheets.length; i++) {
+      const stylesheet = stylesheets[i];
+      stylesheet.rel = 'stylesheet';
+    }
+  }
+  const manageTransitions = (selector, allowTransitions) => {
+    const els = window.document.querySelectorAll(selector);
+    for (let i=0; i < els.length; i++) {
+      const el = els[i];
+      if (allowTransitions) {
+        el.classList.remove('notransition');
+      } else {
+        el.classList.add('notransition');
+      }
+    }
+  }
+  const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+    const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+    const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+    let newTheme = '';
+    if(darkModeDefault) {
+      newTheme = isAlternate ? baseTheme : alternateTheme;
+    } else {
+      newTheme = isAlternate ? alternateTheme : baseTheme;
+    }
+    const changeGiscusTheme = () => {
+      // From: https://github.com/giscus/giscus/issues/336
+      const sendMessage = (message) => {
+        const iframe = document.querySelector('iframe.giscus-frame');
+        if (!iframe) return;
+        iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+      }
+      sendMessage({
+        setConfig: {
+          theme: newTheme
+        }
+      });
+    }
+    const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+    if (isGiscussLoaded) {
+      changeGiscusTheme();
+    }
+  }
+  const toggleColorMode = (alternate) => {
+    // Switch the stylesheets
+    const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+    manageTransitions('#quarto-margin-sidebar .nav-link', false);
+    if (alternate) {
+      enableStylesheet(alternateStylesheets);
+      for (const sheetNode of alternateStylesheets) {
+        if (sheetNode.id === "quarto-bootstrap") {
+          toggleBodyColorMode(sheetNode);
+        }
+      }
+    } else {
+      disableStylesheet(alternateStylesheets);
+      toggleBodyColorPrimary();
+    }
+    manageTransitions('#quarto-margin-sidebar .nav-link', true);
+    // Switch the toggles
+    const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+    for (let i=0; i < toggles.length; i++) {
+      const toggle = toggles[i];
+      if (toggle) {
+        if (alternate) {
+          toggle.classList.add("alternate");     
+        } else {
+          toggle.classList.remove("alternate");
+        }
+      }
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455)
+    if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+      manageTransitions("body", false);
+      window.scrollTo(0, 1);
+      setTimeout(() => {
+        window.scrollTo(0, 0);
+        manageTransitions("body", true);
+      }, 40);  
+    }
+  }
+  const isFileUrl = () => { 
+    return window.location.protocol === 'file:';
+  }
+  const hasAlternateSentinel = () => {  
+    let styleSentinel = getColorSchemeSentinel();
+    if (styleSentinel !== null) {
+      return styleSentinel === "alternate";
+    } else {
+      return false;
+    }
+  }
+  const setStyleSentinel = (alternate) => {
+    const value = alternate ? "alternate" : "default";
+    if (!isFileUrl()) {
+      window.localStorage.setItem("quarto-color-scheme", value);
+    } else {
+      localAlternateSentinel = value;
+    }
+  }
+  const getColorSchemeSentinel = () => {
+    if (!isFileUrl()) {
+      const storageValue = window.localStorage.getItem("quarto-color-scheme");
+      return storageValue != null ? storageValue : localAlternateSentinel;
+    } else {
+      return localAlternateSentinel;
+    }
+  }
+  const darkModeDefault = false;
+  let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+  // Dark / light mode switch
+  window.quartoToggleColorScheme = () => {
+    // Read the current dark / light value 
+    let toAlternate = !hasAlternateSentinel();
+    toggleColorMode(toAlternate);
+    setStyleSentinel(toAlternate);
+    toggleGiscusIfUsed(toAlternate, darkModeDefault);
+  };
+  // Ensure there is a toggle, if there isn't float one in the top right
+  if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+    const a = window.document.createElement('a');
+    a.classList.add('top-right');
+    a.classList.add('quarto-color-scheme-toggle');
+    a.href = "";
+    a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+    const i = window.document.createElement("i");
+    i.classList.add('bi');
+    a.appendChild(i);
+    window.document.body.appendChild(a);
+  }
+  // Switch to dark mode if need be
+  if (hasAlternateSentinel()) {
+    toggleColorMode(true);
+  } else {
+    toggleColorMode(false);
+  }
+  const icon = "";
+  const anchorJS = new window.AnchorJS();
+  anchorJS.options = {
+    placement: 'right',
+    icon: icon
+  };
+  anchorJS.add('.anchored');
+  const isCodeAnnotation = (el) => {
+    for (const clz of el.classList) {
+      if (clz.startsWith('code-annotation-')) {                     
+        return true;
+      }
+    }
+    return false;
+  }
+  const onCopySuccess = function(e) {
+    // button target
+    const button = e.trigger;
+    // don't keep focus
+    button.blur();
+    // flash "checked"
+    button.classList.add('code-copy-button-checked');
+    var currentTitle = button.getAttribute("title");
+    button.setAttribute("title", "Copié");
+    let tooltip;
+    if (window.bootstrap) {
+      button.setAttribute("data-bs-toggle", "tooltip");
+      button.setAttribute("data-bs-placement", "left");
+      button.setAttribute("data-bs-title", "Copié");
+      tooltip = new bootstrap.Tooltip(button, 
+        { trigger: "manual", 
+          customClass: "code-copy-button-tooltip",
+          offset: [0, -8]});
+      tooltip.show();    
+    }
+    setTimeout(function() {
+      if (tooltip) {
+        tooltip.hide();
+        button.removeAttribute("data-bs-title");
+        button.removeAttribute("data-bs-toggle");
+        button.removeAttribute("data-bs-placement");
+      }
+      button.setAttribute("title", currentTitle);
+      button.classList.remove('code-copy-button-checked');
+    }, 1000);
+    // clear code selection
+    e.clearSelection();
+  }
+  const getTextToCopy = function(trigger) {
+      const codeEl = trigger.previousElementSibling.cloneNode(true);
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+  }
+  const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+    text: getTextToCopy
+  });
+  clipboard.on('success', onCopySuccess);
+  if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+    const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+      text: getTextToCopy,
+      container: window.document.getElementById('quarto-embedded-source-code-modal')
+    });
+    clipboardModal.on('success', onCopySuccess);
+  }
+    var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+    var mailtoRegex = new RegExp(/^mailto:/);
+      var filterRegex = new RegExp("https:\/\/kebhic\.github\.io\/l3-ea_econometrie");
+    var isInternal = (href) => {
+        return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+    }
+    // Inspect non-navigation links and adorn them if external
+ 	var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+    for (var i=0; i<links.length; i++) {
+      const link = links[i];
+      if (!isInternal(link.href)) {
+        // undo the damage that might have been done by quarto-nav.js in the case of
+        // links that we want to consider external
+        if (link.dataset.originalHref !== undefined) {
+          link.href = link.dataset.originalHref;
+        }
+          // target, if specified
+          link.setAttribute("target", "_blank");
+          if (link.getAttribute("rel") === null) {
+            link.setAttribute("rel", "noopener");
+          }
+      }
+    }
+  function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+    const config = {
+      allowHTML: true,
+      maxWidth: 500,
+      delay: 100,
+      arrow: false,
+      appendTo: function(el) {
+          return el.parentElement;
+      },
+      interactive: true,
+      interactiveBorder: 10,
+      theme: 'quarto',
+      placement: 'bottom-start',
+    };
+    if (contentFn) {
+      config.content = contentFn;
+    }
+    if (onTriggerFn) {
+      config.onTrigger = onTriggerFn;
+    }
+    if (onUntriggerFn) {
+      config.onUntrigger = onUntriggerFn;
+    }
+    window.tippy(el, config); 
+  }
+  const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+  for (var i=0; i<noterefs.length; i++) {
+    const ref = noterefs[i];
+    tippyHover(ref, function() {
+      // use id or data attribute instead here
+      let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+      try { href = new URL(href).hash; } catch {}
+      const id = href.replace(/^#\/?/, "");
+      const note = window.document.getElementById(id);
+      if (note) {
+        return note.innerHTML;
+      } else {
+        return "";
+      }
+    });
+  }
+  const xrefs = window.document.querySelectorAll('a.quarto-xref');
+  const processXRef = (id, note) => {
+    // Strip column container classes
+    const stripColumnClz = (el) => {
+      el.classList.remove("page-full", "page-columns");
+      if (el.children) {
+        for (const child of el.children) {
+          stripColumnClz(child);
+        }
+      }
+    }
+    stripColumnClz(note)
+    if (id === null || id.startsWith('sec-')) {
+      // Special case sections, only their first couple elements
+      const container = document.createElement("div");
+      if (note.children && note.children.length > 2) {
+        container.appendChild(note.children[0].cloneNode(true));
+        for (let i = 1; i < note.children.length; i++) {
+          const child = note.children[i];
+          if (child.tagName === "P" && child.innerText === "") {
+            continue;
+          } else {
+            container.appendChild(child.cloneNode(true));
+            break;
+          }
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(container);
+        }
+        return container.innerHTML
+      } else {
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        return note.innerHTML;
+      }
+    } else {
+      // Remove any anchor links if they are present
+      const anchorLink = note.querySelector('a.anchorjs-link');
+      if (anchorLink) {
+        anchorLink.remove();
+      }
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(note);
+      }
+      if (note.classList.contains("callout")) {
+        return note.outerHTML;
+      } else {
+        return note.innerHTML;
+      }
+    }
+  }
+  for (var i=0; i<xrefs.length; i++) {
+    const xref = xrefs[i];
+    tippyHover(xref, undefined, function(instance) {
+      instance.disable();
+      let url = xref.getAttribute('href');
+      let hash = undefined; 
+      if (url.startsWith('#')) {
+        hash = url;
+      } else {
+        try { hash = new URL(url).hash; } catch {}
+      }
+      if (hash) {
+        const id = hash.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note !== null) {
+          try {
+            const html = processXRef(id, note.cloneNode(true));
+            instance.setContent(html);
+          } finally {
+            instance.enable();
+            instance.show();
+          }
+        } else {
+          // See if we can fetch this
+          fetch(url.split('#')[0])
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.getElementById(id);
+            if (note !== null) {
+              const html = processXRef(id, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      } else {
+        // See if we can fetch a full url (with no hash to target)
+        // This is a special case and we should probably do some content thinning / targeting
+        fetch(url)
+        .then(res => res.text())
+        .then(html => {
+          const parser = new DOMParser();
+          const htmlDoc = parser.parseFromString(html, "text/html");
+          const note = htmlDoc.querySelector('main.content');
+          if (note !== null) {
+            // This should only happen for chapter cross references
+            // (since there is no id in the URL)
+            // remove the first header
+            if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+              note.children[0].remove();
+            }
+            const html = processXRef(null, note);
+            instance.setContent(html);
+          } 
+        }).finally(() => {
+          instance.enable();
+          instance.show();
+        });
+      }
+    }, function(instance) {
+    });
+  }
+      let selectedAnnoteEl;
+      const selectorForAnnotation = ( cell, annotation) => {
+        let cellAttr = 'data-code-cell="' + cell + '"';
+        let lineAttr = 'data-code-annotation="' +  annotation + '"';
+        const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+        return selector;
+      }
+      const selectCodeLines = (annoteEl) => {
+        const doc = window.document;
+        const targetCell = annoteEl.getAttribute("data-target-cell");
+        const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+        const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+        const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+        const lineIds = lines.map((line) => {
+          return targetCell + "-" + line;
+        })
+        let top = null;
+        let height = null;
+        let parent = null;
+        if (lineIds.length > 0) {
+            //compute the position of the single el (top and bottom and make a div)
+            const el = window.document.getElementById(lineIds[0]);
+            top = el.offsetTop;
+            height = el.offsetHeight;
+            parent = el.parentElement.parentElement;
+          if (lineIds.length > 1) {
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+            height = bottom - top;
+          }
+          if (top !== null && height !== null && parent !== null) {
+            // cook up a div (if necessary) and position it 
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            div.style.top = top - 2 + "px";
+            div.style.height = height + 4 + "px";
+            div.style.left = 0;
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            gutterDiv.style.top = top - 2 + "px";
+            gutterDiv.style.height = height + 4 + "px";
+          }
+          selectedAnnoteEl = annoteEl;
+        }
+      };
+      const unselectCodeLines = () => {
+        const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+        elementsIds.forEach((elId) => {
+          const div = window.document.getElementById(elId);
+          if (div) {
+            div.remove();
+          }
+        });
+        selectedAnnoteEl = undefined;
+      };
+        // Handle positioning of the toggle
+    window.addEventListener(
+      "resize",
+      throttle(() => {
+        elRect = undefined;
+        if (selectedAnnoteEl) {
+          selectCodeLines(selectedAnnoteEl);
+        }
+      }, 10)
+    );
+    function throttle(fn, ms) {
+    let throttle = false;
+    let timer;
+      return (...args) => {
+        if(!throttle) { // first call gets through
+            fn.apply(this, args);
+            throttle = true;
+        } else { // all the others get throttled
+            if(timer) clearTimeout(timer); // cancel #2
+            timer = setTimeout(() => {
+              fn.apply(this, args);
+              timer = throttle = false;
+            }, ms);
+        }
+      };
+    }
+      // Attach click handler to the DT
+      const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+      for (const annoteDlNode of annoteDls) {
+        annoteDlNode.addEventListener('click', (event) => {
+          const clickedEl = event.target;
+          if (clickedEl !== selectedAnnoteEl) {
+            unselectCodeLines();
+            const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+            if (activeEl) {
+              activeEl.classList.remove('code-annotation-active');
+            }
+            selectCodeLines(clickedEl);
+            clickedEl.classList.add('code-annotation-active');
+          } else {
+            // Unselect the line
+            unselectCodeLines();
+            clickedEl.classList.remove('code-annotation-active');
+          }
+        });
+      }
+  const findCites = (el) => {
+    const parentEl = el.parentElement;
+    if (parentEl) {
+      const cites = parentEl.dataset.cites;
+      if (cites) {
+        return {
+          el,
+          cites: cites.split(' ')
+        };
+      } else {
+        return findCites(el.parentElement)
+      }
+    } else {
+      return undefined;
+    }
+  };
+  var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+  for (var i=0; i<bibliorefs.length; i++) {
+    const ref = bibliorefs[i];
+    const citeInfo = findCites(ref);
+    if (citeInfo) {
+      tippyHover(citeInfo.el, function() {
+        var popup = window.document.createElement('div');
+        citeInfo.cites.forEach(function(cite) {
+          var citeDiv = window.document.createElement('div');
+          citeDiv.classList.add('hanging-indent');
+          citeDiv.classList.add('csl-entry');
+          var biblioDiv = window.document.getElementById('ref-' + cite);
+          if (biblioDiv) {
+            citeDiv.innerHTML = biblioDiv.innerHTML;
+          }
+          popup.appendChild(citeDiv);
+        });
+        return popup.innerHTML;
+      });
+    }
+  }
+});
+</script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>Dr.&nbsp;Hicham Kebieche · FSECSG, Université Abderrahmane Mira de Béjaïa · 2026-2027</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    </div>
+    <div class="nav-footer-right">
+<p><a href="mailto:hicham.kebieche@univ-bejaia.dz">hicham.kebieche@univ-bejaia.dz</a></p>
+</div>
+  </div>
+</footer>
+<script>
+(function () {
+  var m = document.querySelector('meta[name="quarto:offset"]'), o = m ? m.content : './';
+  ['mathjax/tex-chtml-full.js', 'labo.js'].forEach(function (f) { var s = document.createElement('script'); s.src = o + f; s.async = f[0] === 'm'; document.head.appendChild(s); });
+})();
+</script>
+
+
+
+
+<script src="../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>
