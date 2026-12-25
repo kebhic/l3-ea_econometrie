@@ -235,7 +235,7 @@
     "href": "evaluation/projets.html#le-travail-demandé",
     "title": "Trente projets à faire et à remettre",
     "section": "Le travail demandé",
-    "text": "Le travail demandé\n\nLa question. L’écrire en une phrase. Dire quel signe on attend, et pourquoi.\nLes données. Source, unités, nombre d’observations, statistiques, un ou deux graphiques.\nLa théorie. Le modèle, les hypothèses et la formule des estimateurs.\nUn calcul à la main. Cinq à huit observations et une calculatrice.\nL’estimation avec R. Un tableau clair, puis la lecture économique de chaque coefficient.\nLes diagnostics. Au moins trois tests ou graphiques.\nLa question difficile du sujet.\nLa conclusion. Trois phrases de réponse, puis ce que l’on ne peut pas conclure.\n\nOn remet un rapport en PDF (8 à 12 pages), le script R et les données. Le script doit marcher sur un autre ordinateur. Si vous avez utilisé une IA, dites où et comment.\n\n\n\nBarème proposé\nPoints\n\n\n\n\nQuestion et données\n4\n\n\nThéorie et calcul à la main\n4\n\n\nEstimation et lecture\n4\n\n\nDiagnostics\n3\n\n\nQuestion difficile\n3\n\n\nConclusion, rédaction, script\n2"
+    "text": "Le travail demandé\n\nLa question. L’écrire en une phrase. Dire quel signe on attend, et pourquoi.\nLes données. Source, unités, nombre d’observations, statistiques, un ou deux graphiques.\nLa théorie. Le modèle, les hypothèses et la formule des estimateurs.\nUn calcul à la main. Cinq à huit observations et une calculatrice.\nL’estimation avec R. Un tableau clair, puis la lecture économique de chaque coefficient.\nLes diagnostics. Au moins trois tests ou graphiques.\nLa question difficile du sujet.\nLa conclusion. Trois phrases de réponse, puis ce que l’on ne peut pas conclure.\n\nOn remet un rapport en PDF (6 à 8 pages, sans compter les annexes : tableaux complets, sorties R), le script R et les données. Le script doit marcher sur un autre ordinateur. Si vous avez utilisé une IA, dites où et comment.\nL’oral. Il dure cinq minutes. Deux ou trois questions : ce que veut dire un coefficient, refaire un petit calcul, expliquer le choix d’un test. Il n’y a pas de diaporama à préparer. Il faut seulement bien connaître son propre travail.\n\n\n\nBarème proposé\nPoints\n\n\n\n\nQuestion et données\n3\n\n\nThéorie et calcul à la main\n4\n\n\nEstimation et lecture\n4\n\n\nDiagnostics\n2\n\n\nQuestion difficile\n2\n\n\nConclusion, rédaction, script\n2\n\n\nOral de cinq minutes\n3\n\n\nTotal\n20"
   },
   {
     "objectID": "evaluation/projets.html#lalgérie-wilaya-par-wilaya",
@@ -1250,14 +1250,14 @@
     "href": "evaluation/index.html",
     "title": "Évaluation",
     "section": "",
-    "text": "Trente projets, sur des données réelles : l’Algérie et ses wilayas, le pétrole, l’Afrique du Nord, les salaires, le logement, les matières premières. On en choisit un.\nOn remet un rapport, un script R et les données. Le plan demandé et le barème proposé sont sur la page des projets, et dans le document à imprimer (PDF)."
+    "text": "Trente projets, sur des données réelles : l’Algérie et ses wilayas, le pétrole, l’Afrique du Nord, les salaires, le logement, les matières premières. On en choisit un.\nOn remet un rapport, un script R et les données, puis on répond à deux ou trois questions pendant cinq minutes. Le plan demandé et le barème proposé sont sur la page des projets, et dans le document à imprimer (PDF)."
   },
   {
     "objectID": "evaluation/index.html#les-travaux-à-remettre",
     "href": "evaluation/index.html#les-travaux-à-remettre",
     "title": "Évaluation",
     "section": "",
-    "text": "Trente projets, sur des données réelles : l’Algérie et ses wilayas, le pétrole, l’Afrique du Nord, les salaires, le logement, les matières premières. On en choisit un.\nOn remet un rapport, un script R et les données. Le plan demandé et le barème proposé sont sur la page des projets, et dans le document à imprimer (PDF)."
+    "text": "Trente projets, sur des données réelles : l’Algérie et ses wilayas, le pétrole, l’Afrique du Nord, les salaires, le logement, les matières premières. On en choisit un.\nOn remet un rapport, un script R et les données, puis on répond à deux ou trois questions pendant cinq minutes. Le plan demandé et le barème proposé sont sur la page des projets, et dans le document à imprimer (PDF)."
   },
   {
     "objectID": "evaluation/index.html#interrogations",
