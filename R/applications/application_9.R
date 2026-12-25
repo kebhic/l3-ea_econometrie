@@ -1,25 +1,37 @@
-# Application 9 (chapitre 10) : Une étude réelle : le salaire
+# Application 9 (chapitre 10) : Une étude complète, du début à la fin
 # Économétrie I, L3 EA. À lancer depuis le dossier de l'étudiant (data/ et R/).
-for (f in list.files("R", "^fonctions_.*[.]R$", full.names = TRUE)) source(f)   # fonctions du cours
+# Lire d'abord le cours PDF de l'application, et faire le calcul à la main. Ce script vient après.
+for (f in list.files("R", "^fonctions_.*[.]R$", full.names = TRUE)) source(f, encoding = "UTF-8")   # fonctions du cours
 
-# --- Phase 2 : préparer ---
+# --- Phase 2. Préparer ---
 sal <- read.csv("data/salaires_1976.csv")
 sapply(sal[, c("salaire", "educ", "exper")], range)
-c(manquantes = sum(is.na(sal)), femmes = sum(sal$femme))
+c(n = nrow(sal), manquantes = sum(is.na(sal)), femmes = sum(sal$femme),
+  moins_de_6_ans = sum(sal$educ < 6))
 
-# --- Phase 3 : estimer pas à pas ---
+# --- Phase 3. Estimer, pas à pas ---
 m1 <- lm(log(salaire) ~ educ, data = sal)
 m2 <- update(m1, . ~ . + exper + I(exper^2))
 m3 <- update(m2, . ~ . + femme + marie + urbain)
-m4 <- update(m3, . ~ . + anciennete)
-round(tableau("educ", m1, m2, m3, m4), 3)
+round(tableau("educ", m1, m2, m3), 3)
+c(SCR2 = deviance(m2), SCR3 = deviance(m3))
 
-# --- Phase 3 : diagnostiquer ---
-p <- c(RESET = reset_base(m3)[["p"]], BP = bp_base(m3)[["p"]],
-       JB = jb_base(m3)[["p"]])
-round(p, 4)
+round(c(RESET = reset_base(m3)[["p"]], BP = bp_base(m3)[["p"]],
+        JB = jb_base(m3)[["p"]]), 4)
 
-# --- Et l'Algérie ? Le long terme ---
+# --- On revient en arrière ---
+m4 <- update(m3, . ~ . + I(educ^2) + femme:marie)
+round(c(RESET = reset_base(m4)[["p"]], R2 = summary(m4)$r.squared), 3)
+b <- coef(m4); se <- se_robuste(m4)
+round(cbind(b, se, t = b / se), 4)
+
+# --- Réponse de l'exercice 3 (chercher d'abord seul) ---
+rendement <- function(m, e) coef(m)[["educ"]] + 2 * coef(m)[["I(educ^2)"]] * e
+m5 <- update(m4, subset = educ >= 6)
+round(rbind(tous = rendement(m4, c(12, 16)),
+            "six ans ou plus" = rendement(m5, c(12, 16))), 3)
+
+# --- Dans les diapositives, en plus : l'Algérie, le long terme (cointégration) ---
 dz <- read.csv("data/algerie_1960_2019.csv")
 f <- function(debut) { k <- dz[dz$annee >= debut, ]
   c(long_terme = coef(lm(log(conso) ~ log(pib), k))[[2]],
